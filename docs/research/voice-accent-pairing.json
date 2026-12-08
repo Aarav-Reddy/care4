@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "syntheticOnly": true,
+  "rows": [
+    {
+      "arm": "openvoice-two",
+      "source": "indian",
+      "sentence": 0,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-two",
+      "source": "indian",
+      "sentence": 1,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-two",
+      "source": "nigerian",
+      "sentence": 0,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-two",
+      "source": "nigerian",
+      "sentence": 1,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-two",
+      "source": "hong-kong",
+      "sentence": 0,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-two",
+      "source": "hong-kong",
+      "sentence": 1,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-six",
+      "source": "indian",
+      "sentence": 0,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-six",
+      "source": "indian",
+      "sentence": 1,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-six",
+      "source": "nigerian",
+      "sentence": 0,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-six",
+      "source": "nigerian",
+      "sentence": 1,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-six",
+      "source": "hong-kong",
+      "sentence": 0,
+      "status": "unavailable"
+    },
+    {
+      "arm": "openvoice-six",
+      "source": "hong-kong",
+      "sentence": 1,
+      "status": "unavailable"
+    },
+    {
+      "arm": "qwen-two",
+      "source": "indian",
+      "sentence": 0,
+      "matched": 3.7840828571737415,
+      "exchanged": 3.8825538793723813,
+      "advantage": 0.09847102219863979,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-two",
+      "source": "indian",
+      "sentence": 1,
+      "matched": 2.7438674863247385,
+      "exchanged": 2.786937508394184,
+      "advantage": 0.043070022069445546,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-two",
+      "source": "nigerian",
+      "sentence": 0,
+      "matched": 3.043028282574372,
+      "exchanged": 3.1514708531311224,
+      "advantage": 0.10844257055675044,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-two",
+      "source": "nigerian",
+      "sentence": 1,
+      "matched": 2.9292195075885816,
+      "exchanged": 3.079905775013879,
+      "advantage": 0.15068626742529734,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-two",
+      "source": "hong-kong",
+      "sentence": 0,
+      "matched": 3.190614800645177,
+      "exchanged": 3.1650635965985554,
+      "advantage": -0.02555120404662148,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-two",
+      "source": "hong-kong",
+      "sentence": 1,
+      "matched": 3.0576612574760995,
+      "exchanged": 3.0479744598001206,
+      "advantage": -0.009686797675978909,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-six",
+      "source": "indian",
+      "sentence": 0,
+      "matched": 4.013514876970657,
+      "exchanged": 4.299195290667869,
+      "advantage": 0.28568041369721264,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-six",
+      "source": "indian",
+      "sentence": 1,
+      "matched": 3.6254568286187925,
+      "exchanged": 3.7452839323468416,
+      "advantage": 0.11982710372804917,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-six",
+      "source": "nigerian",
+      "sentence": 0,
+      "matched": 3.446729671866607,
+      "exchanged": 3.8431873432007952,
+      "advantage": 0.3964576713341881,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-six",
+      "source": "nigerian",
+      "sentence": 1,
+      "matched": 3.0528586892883984,
+      "exchanged": 2.7644504736268933,
+      "advantage": -0.2884082156615051,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-six",
+      "source": "hong-kong",
+      "sentence": 0,
+      "matched": 3.352592563324545,
+      "exchanged": 3.395236654369114,
+      "advantage": 0.04264409104456934,
+      "status": "scored"
+    },
+    {
+      "arm": "qwen-six",
+      "source": "hong-kong",
+      "sentence": 1,
+      "matched": 3.3237504635753243,
+      "exchanged": 3.188831394746128,
+      "advantage": -0.13491906882919613,
+      "status": "scored"
+    }
+  ]
+}

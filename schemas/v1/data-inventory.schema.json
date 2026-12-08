@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/data-inventory.schema.json",
+  "title": "Care4 Data Inventory 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_id",
+    "inventory_version",
+    "default_data_root",
+    "cloud_backup_managed",
+    "data_classes"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/data-inventory.schema.json"
+    },
+    "inventory_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "default_data_root": {
+      "type": "string",
+      "const": ".care4/"
+    },
+    "cloud_backup_managed": {
+      "type": "boolean",
+      "const": false
+    },
+    "data_classes": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "owner",
+          "purpose",
+          "storage_location",
+          "encryption_status",
+          "sensitive",
+          "default_retention_days",
+          "maximum_retention_days",
+          "deletion_trigger",
+          "deletion_verification",
+          "export_behavior",
+          "backup_limitation",
+          "audit_treatment"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "owner": {
+            "type": "string",
+            "enum": [
+              "CUSTOMER_ORGANIZATION",
+              "LOCAL_OPERATOR",
+              "CARE4_SYSTEM"
+            ]
+          },
+          "purpose": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "storage_location": {
+            "type": "string",
+            "pattern": "^\\.care4/(?:db\\.sqlite3|vault/|exports/|reports/|secrets\\.env|bootstrap-credentials\\.txt)$",
+            "maxLength": 64
+          },
+          "encryption_status": {
+            "type": "string",
+            "enum": [
+              "APPLICATION_AES_256_GCM",
+              "TENANT_KEY_WRAPPED_AES_256_GCM",
+              "HASH_CHAIN_ONLY_NOT_CONFIDENTIAL",
+              "NON_SENSITIVE_METADATA",
+              "PASSWORD_HASHED_AND_DATABASE_METADATA",
+              "DATABASE_ACCESS_CONTROLLED_NOT_FIELD_ENCRYPTED",
+              "LOCAL_SECRET_FILE_RESTRICTIVE_PERMISSIONS",
+              "SIGNED_AND_APPLICATION_AES_256_GCM"
+            ]
+          },
+          "sensitive": {
+            "type": "boolean"
+          },
+          "default_retention_days": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3650
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maximum_retention_days": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3650
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deletion_trigger": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "deletion_verification": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "export_behavior": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "backup_limitation": {
+            "type": "string",
+            "const": "Operating-system snapshots, external backup software, and manually copied exports are outside application deletion."
+          },
+          "audit_treatment": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          }
+        }
+      }
+    }
+  }
+}

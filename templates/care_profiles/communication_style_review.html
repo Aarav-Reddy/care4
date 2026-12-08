@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Communication-style review{% endblock %}
+{% block content %}
+<h1>Communication-style review</h1>
+<p>{{ profile.recipient.display_code }} · Communication-style version {{ version.version_number }} · {{ version.get_state_display }}</p>
+<p>Bound to immutable care-profile version {{ profile.version_number }} and {{ version.consent_grant.get_purpose_display|lower }} permission ({{ version.consent_grant.get_status_display|lower }}).</p>
+<details class="technical-details"><summary>Technical consent reference</summary><code>{{ version.consent_grant_id|stringformat:"s"|slice:":8" }}</code></details>
+<div class="notice">
+  <h2>Human-reviewed presentation boundary</h2>
+  <p>These characteristics approximate representative pace, pauses, latency, vocabulary, repetition, and conversational patterns. They are not the care recipient’s real voice and do not reproduce identity, accent, timbre, emotion, diagnosis, or protected characteristics.</p>
+  <p>Publishing authorizes optional presentation only. It cannot alter canonical dialogue, care-plan rules, simulation state, rubric findings, or employment decisions.</p>
+</div>
+{% if not organization_enabled %}
+<div class="error-summary" role="alert">
+  <h2>Organization feature disabled</h2>
+  <p>This record remains available for accountable review, but it cannot be published or used while the organization’s local synthetic-speech feature is disabled.</p>
+</div>
+{% endif %}
+{% if profile.state != 'PUBLISHED' %}
+<div class="error-summary" role="alert">
+  <h2>Source profile is not published</h2>
+  <p>Publish the new care-profile version after human review before publishing this copied communication-style draft.</p>
+</div>
+{% endif %}
+<section>
+  <h2>Manually entered characteristics</h2>
+  <dl>
+    <dt>Preferred language</dt><dd>{{ payload.preferred_language }}</dd>
+    <dt>Pace category</dt><dd>{{ payload.speech_pace_category }}</dd>
+    <dt>Derived bounded rate</dt><dd>{{ payload.playback_rate }}</dd>
+    <dt>Initial response latency</dt><dd>{{ payload.initial_response_latency_ms.minimum }}–{{ payload.initial_response_latency_ms.maximum }} milliseconds</dd>
+    <dt>Clause pause</dt><dd>{{ payload.between_clause_pause_ms }} milliseconds</dd>
+    <dt>Sentence pause</dt><dd>{{ payload.between_sentence_pause_ms }} milliseconds</dd>
+    <dt>Repetition</dt><dd>{{ payload.repetition_frequency }}; maximum {{ payload.repetition_maximum }}</dd>
+    <dt>Common sentence length</dt><dd>{{ payload.common_sentence_length }}</dd>
+    <dt>Structured unfinished-sentence presentation</dt><dd>{{ payload.unfinished_sentence_presentation_mode|default:"NONE (legacy version)" }}</dd>
+    <dt>Conversational turn length</dt><dd>{{ payload.conversational_turn_length }}</dd>
+    <dt>One instruction at a time</dt><dd>{{ payload.one_instruction_at_a_time|yesno:"Preferred,Not recorded as preferred" }}</dd>
+    <dt>Overall simulation presentation use</dt><dd>{{ payload.may_use_in_simulation|yesno:"Permitted,Excluded" }}</dd>
+  </dl>
+  <h3>Permitted repeated phrases</h3>
+  {% if payload.permitted_repeated_phrases %}<ul>{% for value in payload.permitted_repeated_phrases %}<li>{{ value }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
+  <h3>Permitted repeated questions</h3>
+  {% if payload.permitted_repeated_questions %}<ul>{% for value in payload.permitted_repeated_questions %}<li>{{ value }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
+  <h3>Preferred vocabulary</h3>
+  {% if payload.preferred_vocabulary %}<ul>{% for value in payload.preferred_vocabulary %}<li>{{ value }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
+  <h3>Forms of address</h3>
+  {% if payload.forms_of_address %}<ul>{% for value in payload.forms_of_address %}<li>{{ value }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
+  <h3>Acknowledgement phrases</h3>
+  {% if payload.acknowledgement_phrases %}<ul>{% for value in payload.acknowledgement_phrases %}<li>{{ value }}</li>{% endfor %}</ul>{% else %}<p>None recorded.</p>{% endif %}
+  <h3>Observed unfinished-sentence pattern</h3>
+  <p>{% if payload.observed_unfinished_sentence_pattern %}{{ payload.observed_unfinished_sentence_pattern }}{% else %}None recorded.{% endif %} This encrypted observation never becomes synthetic presentation without the separate structured field and an applicable published expert-authored variant.</p>
+</section>
+<section>
+  <h2>Per-characteristic provenance</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Characteristic</th><th>Source label</th><th>Verification</th><th>Reviewer</th><th>Presentation use</th></tr></thead>
+      <tbody>
+      {% for characteristic, provenance in payload.characteristic_provenance.items %}
+        <tr>
+          <td>{{ characteristic }}</td>
+          <td>{{ provenance.source_label }}</td>
+          <td>{{ provenance.verification_state }}</td>
+          <td>{% if provenance.reviewer_pseudonymous_id %}<details class="technical-details"><summary>Recorded authorized reviewer</summary><code>{{ provenance.reviewer_pseudonymous_id|slice:":8" }}</code></details>{% else %}Not recorded{% endif %}</td>
+          <td>{{ provenance.may_use_in_simulation|yesno:"Permitted,Excluded" }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% if is_draft %}
+<section>
+  <h2>Publish after review</h2>
+  <p>Published communication-style versions are immutable. A future change requires a new care-profile draft and a newly reviewed style version.</p>
+  <p><a href="{% url 'care_profiles:communication_style_edit' version.id %}">Edit this encrypted draft</a></p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" name="action" value="publish"{% if not organization_enabled or profile.state != 'PUBLISHED' %} disabled{% endif %}>Publish communication-style version</button>
+  </form>
+</section>
+{% elif version.state == 'PUBLISHED' and can_revise_profile %}
+<section>
+  <h2>Revise without rewriting history</h2>
+  <p>A revision requires a new, effective profile-contribution grant. Choose it on the care-profile review screen; this published version remains immutable.</p>
+  <p><a href="{% url 'care_profiles:profile_review' profile.id %}">Review profile and create a governed revision</a></p>
+</section>
+{% endif %}
+<p><a href="{% url 'care_profiles:profile_review' profile.id %}">Open bound care-profile review</a></p>
+{% endblock %}

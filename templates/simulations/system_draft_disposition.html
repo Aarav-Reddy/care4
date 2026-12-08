@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Review system-drafted observation{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Human assessment review</p><h1>Review system-drafted observation</h1><p>The draft points only to a structured state transition. It does not assign a grade.</p></div></header>
+<article class="card">
+  <h2>{{ observation.criterion_code|title }}</h2>
+  <p>{{ draft.explanation }}</p>
+  <dl><dt>Structured action</dt><dd>{{ draft.structured_evidence.action_codes|join:", " }}</dd><dt>Transition</dt><dd>{{ draft.structured_evidence.state_before }} → {{ draft.structured_evidence.state_after }}</dd><dt>Reason</dt><dd>{{ draft.reason_code|title }}</dd></dl>
+  <div class="notice"><p>Free text, voice, speed, pauses, writing style, and accommodation use were not read by this rule.</p></div>
+</article>
+{% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" autofocus><h2>Disposition was not saved</h2>{{ form.non_field_errors }}</div>{% endif %}
+{% if can_submit %}
+<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Record human disposition</button></form>
+{% else %}<div class="notice"><p>This draft is already dispositioned or the primary review is locked.</p></div>{% endif %}
+<p><a href="{% url 'simulations:assessment_review' observation.assessment_id %}">Back to assessment review</a></p>
+{% endblock %}

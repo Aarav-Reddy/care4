@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/ontology-version.schema.json",
+  "title": "Care4 Scenario Ontology Version 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_id",
+    "ontology_id",
+    "ontology_version",
+    "name",
+    "status",
+    "effective_date",
+    "policy_version",
+    "rubric_version",
+    "limitations",
+    "templates"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/ontology-version.schema.json"
+    },
+    "ontology_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+    },
+    "ontology_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "name": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "EXPERT_REVIEWED",
+        "PUBLISHED",
+        "RETIRED"
+      ]
+    },
+    "effective_date": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/date"
+    },
+    "policy_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+      }
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/scenario-template.schema.json"
+      }
+    }
+  }
+}

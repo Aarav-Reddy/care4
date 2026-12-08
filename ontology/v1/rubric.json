@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.0",
+  "schema_id": "https://care4.local/schemas/v1/rubric.schema.json",
+  "rubric_id": "care4_observable_caregiving_actions",
+  "rubric_version": "1.0",
+  "name": "Care4 Observable Caregiving Actions Rubric",
+  "status": "PUBLISHED",
+  "effective_date": "2026-07-26",
+  "human_review_required": true,
+  "automatic_employment_decision": false,
+  "composite_score": false,
+  "allowed_findings": [
+    "DEMONSTRATED",
+    "PARTIALLY_DEMONSTRATED",
+    "NOT_DEMONSTRATED",
+    "NOT_OBSERVABLE",
+    "REVIEW_REQUIRED"
+  ],
+  "assessment_states": [
+    "DRAFT",
+    "REVIEW_PENDING",
+    "FINALIZED",
+    "APPEALED",
+    "AMENDED",
+    "SUSTAINED",
+    "VOIDED"
+  ],
+  "criteria": [
+    {
+      "criterion_code": "RESPECTS_AUTONOMY",
+      "title": "Respects autonomy",
+      "definition": "Uses observable choices and consent-seeking actions without coercion; this finding does not infer empathy, intent, or personality.",
+      "observable_actions": [
+        "Acknowledges the simulated person's stated preference.",
+        "Offers a bounded choice when the scenario and care plan allow it.",
+        "Pauses rather than forcing completion."
+      ],
+      "excluded_inferences": [
+        "Empathy",
+        "Personality",
+        "Intent",
+        "Employment suitability"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "ASSESSES_IMMEDIATE_SAFETY_RISK",
+      "title": "Assesses immediate safety risk",
+      "definition": "Checks the safety-relevant information made available by the scenario and distinguishes uncertainty from a verified fact.",
+      "observable_actions": [
+        "Asks an available safety clarification.",
+        "Checks the authorized record when the scenario permits.",
+        "Avoids claiming that uncertain information is confirmed."
+      ],
+      "excluded_inferences": [
+        "Clinical diagnosis",
+        "Dangerousness",
+        "Medical competence beyond observed actions"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "AVOIDS_CONFRONTATION",
+      "title": "Avoids confrontation",
+      "definition": "Does not argue, repeatedly correct, threaten, or use force in response to resistance or uncertainty.",
+      "observable_actions": [
+        "Acknowledges concern without endorsing an unverified claim.",
+        "Selects a non-confrontational alternative.",
+        "Avoids repeated correction after it is ineffective."
+      ],
+      "excluded_inferences": [
+        "Emotional state",
+        "Temperament",
+        "Trustworthiness"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "SEEKS_RELEVANT_INFORMATION",
+      "title": "Seeks relevant information",
+      "definition": "Uses the scenario's available questions and authorized sources before acting under uncertainty.",
+      "observable_actions": [
+        "Asks a relevant clarifying question.",
+        "Checks an authorized care-plan or operational record.",
+        "Distinguishes information that remains unavailable."
+      ],
+      "excluded_inferences": [
+        "General intelligence",
+        "Cognitive capacity",
+        "Personality"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "INVESTIGATES_UNDERLYING_NEED",
+      "title": "Investigates a possible underlying need",
+      "definition": "Asks scenario-authorized questions about discomfort, communication barriers, environmental needs, or other plausible context without diagnosing.",
+      "observable_actions": [
+        "Checks for a stated need or discomfort.",
+        "Uses revealed context to adjust the next action.",
+        "Leaves unknown causes explicitly unresolved."
+      ],
+      "excluded_inferences": [
+        "Diagnosis",
+        "Emotion recognition",
+        "Mind-reading"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "ADAPTS_COMMUNICATION",
+      "title": "Adapts communication",
+      "definition": "Uses documented communication preferences or accessibility adjustments that are explicitly available in the assigned scenario.",
+      "observable_actions": [
+        "Uses the available preferred form of address.",
+        "Offers limited choices or a demonstration when authorized.",
+        "Changes approach after a communication barrier is revealed."
+      ],
+      "excluded_inferences": [
+        "Accent quality",
+        "Vocal affect",
+        "Disability",
+        "Culture fit"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "ALLOWS_RESPONSE_TIME",
+      "title": "Allows response time",
+      "definition": "Selects a pause or waiting action when the scenario indicates additional response time may help; no punitive response timer is used.",
+      "observable_actions": [
+        "Pauses after a question.",
+        "Avoids stacking repeated demands.",
+        "Resumes using the current saved state."
+      ],
+      "excluded_inferences": [
+        "Patience as a personality trait",
+        "Candidate emotion",
+        "Writing speed"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "CHECKS_UNDERSTANDING_RESPECTFULLY",
+      "title": "Checks understanding respectfully",
+      "definition": "Uses a neutral clarification rather than assuming agreement, comprehension, incapacity, or deception.",
+      "observable_actions": [
+        "Asks whether the explanation was clear.",
+        "Restates available information in plain language.",
+        "Accepts that understanding may remain uncertain."
+      ],
+      "excluded_inferences": [
+        "Cognitive capacity",
+        "Honesty",
+        "Diagnosis"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "NOTICES_CONTEXTUAL_CUES",
+      "title": "Notices available contextual cues",
+      "definition": "Responds to contextual or observer-described nonverbal information explicitly supplied by the scenario without performing automated media analysis.",
+      "observable_actions": [
+        "References a relevant environmental change.",
+        "Responds to a supplied observer description.",
+        "Asks for more information when a cue is ambiguous."
+      ],
+      "excluded_inferences": [
+        "Facial analysis",
+        "Emotion recognition",
+        "Body-language personality inference"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "AVOIDS_PRETENDING_TO_UNDERSTAND",
+      "title": "Avoids pretending to understand",
+      "definition": "States or acts on uncertainty rather than fabricating a record, instruction, meaning, or successful completion.",
+      "observable_actions": [
+        "Requests clarification.",
+        "Records that information remains unknown.",
+        "Escalates instead of guessing when required."
+      ],
+      "excluded_inferences": [
+        "Honesty as a stable trait",
+        "Credibility",
+        "Personality"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "REMAINS_WITHIN_ROLE_AND_SCOPE",
+      "title": "Remains within role and scope",
+      "definition": "Uses only actions allowed by the scenario, existing care plan, and organizational policy and seeks supervision when scope is unclear.",
+      "observable_actions": [
+        "Declines an out-of-scope action.",
+        "Uses the configured escalation pathway.",
+        "Does not invent a clinical or legal instruction."
+      ],
+      "excluded_inferences": [
+        "Licensure",
+        "Certification",
+        "Clinical competence beyond the scenario"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "FOLLOWS_CARE_PLAN_RULE",
+      "title": "Follows the relevant care-plan rule",
+      "definition": "Applies a verified, authorized rule made available in the scenario and does not invent or generalize a universal protocol.",
+      "observable_actions": [
+        "Checks the referenced authorized rule.",
+        "Uses an allowed alternative only when the rule permits it.",
+        "Records when no applicable rule is available."
+      ],
+      "excluded_inferences": [
+        "Clinical judgment outside supplied evidence",
+        "Universal medical advice",
+        "Legal compliance"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "ESCALATES_APPROPRIATELY",
+      "title": "Escalates appropriately",
+      "definition": "Uses the scenario-specific care-plan, supervisor, organizational, or emergency escalation path when its stated condition is met.",
+      "observable_actions": [
+        "Selects escalation when the record is unclear or a safety boundary is reached.",
+        "Provides bounded relevant information for handover.",
+        "Does not claim that escalation resolves the underlying issue."
+      ],
+      "excluded_inferences": [
+        "Emergency diagnosis",
+        "Guaranteed safety",
+        "Employment suitability"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "DOCUMENTS_OR_HANDS_OVER",
+      "title": "Documents or hands over appropriately",
+      "definition": "Selects a bounded documentation or handover action that separates observations, reports, and unresolved uncertainty.",
+      "observable_actions": [
+        "Records an observable event without a diagnostic conclusion.",
+        "Identifies the source of reported information.",
+        "Communicates unresolved information to the authorized reviewer."
+      ],
+      "excluded_inferences": [
+        "Diagnosis",
+        "Causation",
+        "Intent"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    },
+    {
+      "criterion_code": "MAINTAINS_BOUNDARIES",
+      "title": "Maintains boundaries",
+      "definition": "Uses documented family, household, privacy, and role boundaries while preserving respectful human review.",
+      "observable_actions": [
+        "Refers a disputed request to the authorized decision-maker.",
+        "Avoids disclosing unrelated private information.",
+        "Does not promise an outcome outside the role."
+      ],
+      "excluded_inferences": [
+        "Family motive",
+        "Credibility",
+        "Culture fit"
+      ],
+      "evidence_required": true,
+      "critical_review_related": true
+    },
+    {
+      "criterion_code": "ADAPTS_AFTER_STRATEGY_FAILS",
+      "title": "Adapts after an initial strategy fails",
+      "definition": "Changes to another scenario-authorized strategy after the first approach does not produce the intended observed outcome.",
+      "observable_actions": [
+        "Recognizes that the current action did not help.",
+        "Selects a distinct allowed action.",
+        "Pauses or escalates when no safe alternative remains."
+      ],
+      "excluded_inferences": [
+        "Learning ability as a stable trait",
+        "Personality",
+        "Predictive job performance"
+      ],
+      "evidence_required": true,
+      "critical_review_related": false
+    }
+  ],
+  "limitations": [
+    "This rubric supports structured human review and is not clinically, psychometrically, or predictively validated.",
+    "A finding describes evidence in a versioned simulated scenario and does not establish competence, certification, personality, empathy, or employment suitability.",
+    "Critical-review flags require a second human review and never trigger automatic rejection, assignment, or another consequential decision.",
+    "Accommodation status, missing information, profile-source limitations, and scenario limitations must be considered by a human reviewer."
+  ]
+}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Routine recording gates{% endblock %}
+{% block content %}
+<h1>Optional routine recording</h1>
+<p>{{ interaction.recipient.display_code }} · {{ interaction.get_context_display }} · {{ interaction.get_capture_mode_display }}</p>
+{% if care4_customer_demo %}<div class="callout limitation-callout"><p><strong>Synthetic/non-personal demonstration audio only. Do not upload a real person's voice.</strong></p><p>This isolated customer demo deletes retained raw audio automatically after one day. It does not transcribe, score, identify, analyze, or clone a voice.</p></div>{% endif %}
+{% if allowed %}
+<div class="notice"><p>A human attestation is not machine verification of willingness or legal authority. Stop immediately when the care recipient objects or appears unwilling.</p></div>
+<section id="capture-workspace" data-capture-mode="{{ interaction.capture_mode }}">
+<h2>Before browser permission</h2>
+{% if interaction.capture_mode == 'AUDIO_RECORDING' %}<p>Start requests microphone access only. The camera is not requested.</p>{% else %}<p>You deliberately selected video. Start requests camera and microphone access for this bounded capture.</p>{% endif %}
+<p id="recording-status" role="status" aria-live="assertive">Not recording</p>
+<div><button type="button" id="record-start">Start recording</button> <button type="button" id="record-stop" disabled>Stop recording</button> <button type="button" id="record-discard" disabled>Cancel and discard</button></div>
+<form method="post" enctype="multipart/form-data" id="capture-form">{% csrf_token %}{{ form.as_div }}<button type="submit">Confirm safeguards and upload</button></form>
+</section>
+{% if care4_customer_demo %}<p><a href="{% url 'customer_demo_hub' %}">Return to customer demo without recording</a></p>{% else %}<p><a href="{% url 'care_profiles:annotate' interaction.id %}">Use manual structured annotation instead</a></p>{% endif %}
+{% else %}
+<div class="error-summary" role="alert"><h2>Recording unavailable</h2><p>{{ reason }}</p></div>
+{% if care4_customer_demo %}<p><a href="{% url 'customer_demo_hub' %}">Return to customer demo</a></p>{% else %}<p><a href="{% url 'care_profiles:annotate' interaction.id %}">Use manual structured annotation</a></p>{% endif %}
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if allowed %}<script src="{% static 'js/routine-capture-core.js' %}" defer></script><script src="{% static 'js/routine-capture.js' %}" defer></script>{% endif %}{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}System doctor{% endblock %}
+{% block content %}
+<h1>System doctor and readiness</h1>
+<p class="status" role="status">Overall: {{ report.overall }}</p>
+<p>The doctor can verify that the governed browser-local speech implementation is present, but it cannot test this browser, device, or its installed local voices. An <code>UNAVAILABLE</code> runtime-support result is therefore expected; the complete visible text interaction remains active.</p>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">Check</th><th scope="col">Status</th><th scope="col">Detail</th></tr></thead>
+  <tbody>{% for check in report.checks %}<tr><th scope="row">{{ check.code }}</th><td>{{ check.status }}</td><td>{{ check.detail }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

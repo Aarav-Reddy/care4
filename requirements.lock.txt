@@ -1,0 +1,33 @@
+# Exact environment resolved from requirements-dev.in on 2026-09-03.
+# Source index used during the authorized install phase: https://pypi.org/simple
+argon2-cffi==25.1.0
+argon2-cffi-bindings==25.1.0
+asgiref==3.12.1
+ast_serialize==0.6.0
+attrs==26.1.0
+bandit==1.9.4
+cffi==2.1.0
+coverage==7.15.2
+cryptography==48.0.1
+Django==5.2.17
+django-stubs==5.2.9
+django-stubs-ext==6.0.7
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+librt==0.13.0
+markdown-it-py==4.2.0
+mdurl==0.1.2
+mypy==2.3.0
+mypy_extensions==1.1.0
+pathspec==1.1.1
+pycparser==3.0
+Pygments==2.20.0
+PyYAML==6.0.3
+referencing==0.37.0
+rich==15.0.0
+rpds-py==2026.6.3
+ruff==0.16.0
+sqlparse==0.5.5
+stevedore==5.9.0
+types-PyYAML==6.0.12.20260724
+typing_extensions==4.16.0

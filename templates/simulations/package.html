@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Signed assessment package{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Human-reviewed result</p><h1>Signed assessment package</h1></div><span class="status-chip">{{ package.get_state_display }}</span></header>
+<p class="status" role="status">Signature verified · {{ package.signature_algorithm }} key version {{ package.signing_key_version }}</p>
+{% if not is_current_package %}<div class="notice"><p>This package remains verifiable history, but it is not the current exportable result. Pending appeal, reconciliation, or a newer result version may apply.</p></div>{% elif not can_export_current %}<div class="notice"><p>This is the current verified result. Export is available only to an authorized privacy role.</p></div>{% endif %}
+<dl><dt>Mode</dt><dd>{{ payload.operational_mode }}</dd><dt>Result version</dt><dd>{{ payload.assessment_result_version|default:"Legacy/unclassified" }}</dd><dt>Profile version</dt><dd>{{ payload.profile_version }}</dd><dt>Rubric</dt><dd>{{ payload.rubric_version }}</dd><dt>Human outcome</dt><dd>{{ payload.human_review_outcome }}</dd></dl>
+<details><summary>Technical signature details</summary><p class="break-anywhere"><strong>Package:</strong> {{ payload.package_id }}</p><p class="break-anywhere"><strong>Digest:</strong> <code>{{ payload.content_digest }}</code></p></details>
+<div class="notice"><p>Exports contain sensitive information and leave Care4-controlled retention and access controls. Raw routine recordings, biometrics, full profile content, keys, and unrelated family data are excluded.</p></div>
+{% if can_publish_result %}<section class="card"><p class="eyebrow">Recipient/family access</p><h2>Make a redacted result available in Care4</h2><p>This creates a separate least-data view from the current human-reviewed result. Both the fictional recipient and candidate need active, purpose-specific result-sharing permission. No external delivery occurs.</p><form method="post" action="{% url 'simulations:publish_recipient_result' package.id %}">{% csrf_token %}<button type="submit">Make redacted result available</button></form></section>{% endif %}
+{% if form.errors %}<div class="error-summary" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+{% if can_export_current %}<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Export current verified package</button></form>{% endif %}
+{% endblock %}

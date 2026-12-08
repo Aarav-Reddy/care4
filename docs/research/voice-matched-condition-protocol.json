@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "One synthetic comparison of matched-condition transfer against the current consensus-conditioned converter.",
+  "speakers": ["Kokoro Isabella", "Kitten mix 0.35 plus three semitones", "Kitten expr-voice-4-m"],
+  "sentences": [
+    "Set the white cup beside my bed.",
+    "The small clock is near the window.",
+    "Do not turn the light off.",
+    "Where should I keep these shoes?"
+  ],
+  "negativeSentenceIndex": 2,
+  "design": [
+    "Fit from six offered public synthetic prompt recordings. Require both core readings and at least one verified extra.",
+    "Require the count of independently verified extra readings to agree with the app. Use the same accepted input pairs in both arms.",
+    "Use the fitted pitch, rate and frequency response to produce dry speech. Keep each novel dry waveform fixed across both arms.",
+    "Do not use the held-out text, verification embeddings, transcripts or scores to fit the converter.",
+    "For each of the 12 test clips, compare its VoxCeleb embedding with the three other reference sentences per speaker.",
+    "Subtract the strongest wrong-speaker mean cosine from the intended-speaker mean cosine. Require a strict win for first place.",
+    "Count recognized words with local Wav2Vec2. Count missing negations separately on the one fixed negative sentence.",
+    "Use one final run. Report all conditions even if the candidate fails."
+  ],
+  "accept": {
+    "completePairedOutputs": 12,
+    "minimumMeanCrossTextMarginGain": 0.02,
+    "minimumAdditionalFirstPlaceCalls": 1,
+    "minimumFirstPlaceChangePerGeneratorFamily": 0,
+    "maximumAdditionalRecognizedWordErrors": 0,
+    "maximumAdditionalLostNegations": 0
+  }
+}

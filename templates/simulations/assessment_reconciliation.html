@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Assessment reconciliation{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Independent human review</p><h1>Reconcile reviewer disagreement</h1><p>The prior disagreement reopened this assessment. Package signing remains blocked until an accountable human records a resolution.</p></div><span class="status-chip">{{ reconciliation.get_state_display }}</span></header>
+{% if resolution %}<article class="card"><h2>Recorded resolution</h2><p dir="auto">{{ resolution.human_explanation }}</p><p><strong>Outcome:</strong> {{ resolution.outcome|title }}</p><p dir="auto"><strong>Uncertainty:</strong> {{ resolution.uncertainty_or_missing_information|default:"None recorded" }}</p><p><strong>Recorded by:</strong> {{ reconciliation.resolved_by.display_label }} · <time datetime="{{ reconciliation.resolved_at|date:'c' }}">{{ reconciliation.resolved_at }}</time></p></article>
+{% else %}
+  <div class="notice"><p>Review both prior judgments, the exact structured evidence, profile-source limits, and accommodation status. This is not an automatic or employment decision.</p></div>
+  {% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" autofocus><h2>Reconciliation was not saved</h2>{{ form.non_field_errors }}</div>{% endif %}
+  <form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Complete human reconciliation</button></form>
+{% endif %}
+<p><a href="{% url 'simulations:assessment_review' assessment.id %}">Back to assessment review</a></p>
+{% endblock %}

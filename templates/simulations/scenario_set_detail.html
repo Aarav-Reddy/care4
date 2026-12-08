@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Scenario review{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div><p class="eyebrow">Build the challenge</p><h1>Recipient-specific scenario review</h1>
+  <p>Review the deterministic scenarios and fixed assessment criteria before publication.</p></div>
+  <span class="status-chip">{{ scenario_set.get_state_display }}</span>
+</header>
+<dl class="metadata-grid">
+  <div><dt>Care recipient</dt><dd>{{ scenario_set.profile_version.recipient.display_code }}</dd></div>
+  <div><dt>Profile version</dt><dd>{{ scenario_set.profile_version.version_number }}</dd></div>
+  <div><dt>Scenario count</dt><dd>{{ instances|length }}</dd></div>
+  <div><dt>Ontology / rubric</dt><dd>{{ scenario_set.ontology_version }} / {{ scenario_set.rubric_version }}</dd></div>
+</dl>
+<div class="notice"><p>Plausible synthetic scenarios are pinned to reviewed source versions. They are not exact predictions of a person.</p></div>
+
+<section aria-labelledby="plan-heading">
+  <h2 id="plan-heading">Recipient-specific assessment plan</h2>
+  {% if assessment_plan_payload %}
+    <p>This snapshot selects only applicable criteria from the fixed human-authored rubric. It is not a newly generated or validated instrument.</p>
+    <div class="card-grid">
+      {% for criterion in assessment_plan_payload.selected_criteria %}
+        <article class="card">
+          <span class="status-chip">Included</span>
+          <h3>{{ criterion.title }}</h3>
+          <p>{{ criterion.description }}</p>
+          <p><strong>Why it applies:</strong> {{ criterion.selection_reason }}</p>
+          <p><strong>Scenario links:</strong> {% for ref in criterion.scenario_references %}Scenario {{ ref.scenario_ordinal }} · {{ ref.category|title }}{% if not forloop.last %}; {% endif %}{% endfor %}</p>
+          <p><strong>Authorized profile context:</strong></p><ul>{% for fact in criterion.fact_references %}<li>Scenario {{ fact.scenario_ordinal }} · {{ fact.dimension|title }} · {{ fact.source_label|title }} · {{ fact.verification_status|title }} · {{ fact.use_classification|title }}</li>{% empty %}<li>No profile fact was necessary for this criterion mapping.</li>{% endfor %}</ul>
+        </article>
+      {% endfor %}
+    </div>
+    <details>
+      <summary>Excluded criteria, facts, uncertainty, and technical versions</summary>
+      <h3>Excluded criteria</h3>
+      <ul>{% for criterion in assessment_plan_payload.excluded_criteria %}<li><strong>{{ criterion.title }}</strong> — {{ criterion.exclusion_reason }}</li>{% empty %}<li>None.</li>{% endfor %}</ul>
+      <h3>Excluded profile facts</h3>
+      <ul>{% for fact in assessment_plan_payload.excluded_fact_references %}<li>Scenario {{ fact.scenario_ordinal }} · {{ fact.dimension|title }} · {{ fact.verification_status|title }} · {{ fact.exclusion_reason_code|title }}</li>{% empty %}<li>None.</li>{% endfor %}</ul>
+      <h3>Known uncertainty</h3>
+      <ul>{% for item in assessment_plan_payload.known_uncertainties %}<li>{{ item }}</li>{% empty %}<li>No additional scenario-specific uncertainty recorded.</li>{% endfor %}</ul>
+      <p><strong>Plan version:</strong> {{ assessment_plan.plan_version }} · <strong>Generator:</strong> {{ assessment_plan.generator_version }}</p>
+      <p class="break-anywhere"><strong>Compiler digest:</strong> <code>{{ assessment_plan.compiler_digest }}</code></p>
+    </details>
+  {% else %}
+    <div class="error-summary" role="alert"><p>The assessment-plan snapshot is unavailable. This set cannot be assigned until repaired and reviewed.</p></div>
+  {% endif %}
+</section>
+
+<section aria-labelledby="scenarios-heading"><h2 id="scenarios-heading">Representative scenarios</h2>
+{% for item in instances %}
+  <article class="card">
+    <p class="eyebrow">Scenario {{ item.row.ordinal }}</p>
+    <h3>{{ item.payload.prompt }}</h3>
+    <p><strong>Category:</strong> {{ item.row.category|title }}</p>
+    <p><strong>Safety boundary:</strong> {{ item.payload.safety_boundary }}</p>
+    <p><strong>Included facts:</strong> {{ item.payload.recorded_source_facts|length }} · <strong>Excluded facts:</strong> {{ item.payload.recorded_excluded_facts|length }}</p>
+    <details><summary>Assumptions and transition preview</summary>
+      <p><strong>Assumptions:</strong> {{ item.payload.explicit_assumptions|join:"; "|default:"None" }}</p>
+      <ol>{% for transition in item.payload.transition_table|slice:":4" %}<li><code>{{ transition.from_state }}</code> → <code>{{ transition.to_state }}</code> for {{ transition.action_codes|join:", " }}</li>{% endfor %}</ol>
+    </details>
+  </article>
+{% endfor %}</section>
+{% if can_publish %}{% if scenario_set.state == 'GENERATED' or scenario_set.state == 'UNDER_REVIEW' %}<form method="post">{% csrf_token %}<button type="submit">Publish scenarios and assessment plan</button></form>{% endif %}{% endif %}
+{% endblock %}

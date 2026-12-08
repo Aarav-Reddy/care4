@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Local metrics{% endblock %}
+{% block content %}<h1>Local descriptive metrics</h1><p>{{ metrics.caveat }}</p><dl><dt>Denominator</dt><dd>{{ metrics.denominator }}</dd><dt>Missing-data count</dt><dd>{{ metrics.missing_data_count }}</dd><dt>Date range</dt><dd>{% if metrics.date_range %}{{ metrics.date_range.from }} to {{ metrics.date_range.to }}{% else %}No observations{% endif %}</dd></dl><h2>Category counts</h2><ul>{% for code, count in metrics.category_counts.items %}<li>{{ code }}: {{ count }}</li>{% empty %}<li>No categories observed.</li>{% endfor %}</ul>{% endblock %}
+

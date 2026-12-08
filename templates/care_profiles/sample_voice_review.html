@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Sample voice permissions{% endblock %}
+{% block content %}
+<h1>Sample voice permissions</h1>
+<p>{{ version.style_profile.recipient.display_code }} · Local practice profile</p>
+<p>Choose how a stock voice presents ordinary dialogue. Care4 keeps these choices in server memory for up to one hour. Restarting Care4 clears them.</p>
+<p>A separate reviewer checks the selected recording. Candidates hear only the stock voice. The sample follows its existing recording retention period.</p>
+{% if can_authorize %}
+<h2>Authorize a sample and choose its use</h2>
+<p>Select an authorized recording of this speaker. Use only fictional audio in the demo. You can withdraw at any time.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button name="action" value="authorize">Authorize these choices</button></form>
+{% endif %}
+{% if permission %}
+<h2>Current selection</h2>
+<ul>{% for choice in selection_labels %}<li>{{ choice }}</li>{% endfor %}</ul>
+<p>{% if approved %}The review is active.{% else %}Separate review is pending or the source is unavailable.{% endif %}</p>
+{% if can_review and sample %}
+<form method="post" target="_blank" rel="noopener">{% csrf_token %}<input type="hidden" name="token" value="{{ permission.token }}">
+<button name="action" value="listen">Open the authorized sample in a new tab</button></form>
+<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ permission.token }}">
+<label><input type="checkbox" name="heard" value="yes" required> I heard one speaker. I listened to this sample and confirmed the speaker’s selected settings.</label>
+<button name="action" value="review">Confirm sample review</button></form>
+<form method="post">{% csrf_token %}<input type="hidden" name="token" value="{{ permission.token }}">
+<button name="action" value="reject">Reject unsupported choices</button></form>
+{% endif %}
+<form method="post">{% csrf_token %}<button name="action" value="withdraw">Withdraw sample permission and clear choices</button></form>
+{% endif %}
+{% endblock %}

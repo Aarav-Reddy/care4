@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/candidate-assessment-export.schema.json",
+  "title": "Care4 Candidate-Owned Assessment Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "assessment_id",
+    "organization_id",
+    "candidate_pseudonymous_id",
+    "rubric_version",
+    "state",
+    "human_review_outcome",
+    "critical_review_required",
+    "second_review_decision",
+    "amendment_number",
+    "result_version",
+    "findings",
+    "appeals",
+    "system_drafts",
+    "reconciliation",
+    "finalized_at",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "assessment_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "organization_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "candidate_pseudonymous_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "rubric_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"},
+    "state": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "human_review_outcome": {
+      "oneOf": [
+        {"type": "string", "minLength": 1, "maxLength": 80},
+        {"type": "null"}
+      ]
+    },
+    "critical_review_required": {"type": "boolean"},
+    "second_review_decision": {
+      "oneOf": [
+        {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+        {"type": "null"}
+      ]
+    },
+    "amendment_number": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "result_version": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+    "findings": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "criterion_code", "finding", "critical_flag", "reviewed_at", "amendment_number"],
+        "properties": {
+          "finding_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+          "criterion_code": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+          "finding": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+          "critical_flag": {"type": "boolean"},
+          "reviewed_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+          "amendment_number": {"type": "integer", "minimum": 0, "maximum": 65535}
+        }
+      }
+    },
+    "appeals": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["appeal_id", "state", "narrative_included", "created_at", "updated_at"],
+        "properties": {
+          "appeal_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+          "state": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+          "narrative_included": {"type": "boolean", "const": false},
+          "created_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+          "updated_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"}
+        }
+      }
+    },
+    "system_drafts": {
+      "type": "array",
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "draft_id",
+          "turn_id",
+          "criterion_code",
+          "structured_evidence",
+          "reason_code",
+          "explanation",
+          "generator_version",
+          "rule_version",
+          "uncertainty_and_limitations",
+          "disposition",
+          "resulting_finding",
+          "human_free_text_included",
+          "disposed_at"
+        ],
+        "properties": {
+          "draft_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+          "turn_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+          "criterion_code": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+          "structured_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["action_codes", "state_before", "state_after", "transition_code", "critical_human_review"],
+            "properties": {
+              "action_codes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 3,
+                "uniqueItems": true,
+                "items": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"}
+              },
+              "state_before": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+              "state_after": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+              "transition_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}:[A-Z][A-Z0-9_]{1,79}$", "maxLength": 161},
+              "critical_human_review": {"type": "boolean"}
+            }
+          },
+          "reason_code": {"type": "string", "enum": ["STRUCTURED_TRANSITION_OBSERVED", "STRUCTURED_CRITICAL_TRANSITION"]},
+          "explanation": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"},
+          "generator_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"},
+          "rule_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"},
+          "uncertainty_and_limitations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "uniqueItems": true,
+            "items": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"}
+          },
+          "disposition": {"type": "string", "enum": ["PENDING", "ACCEPTED", "AMENDED", "DISMISSED", "VOIDED"]},
+          "resulting_finding": {
+            "oneOf": [
+              {"type": "null"},
+              {"type": "string", "enum": ["DEMONSTRATED", "PARTIALLY_DEMONSTRATED", "NOT_DEMONSTRATED", "NOT_OBSERVABLE", "REVIEW_REQUIRED"]}
+            ]
+          },
+          "human_free_text_included": {"type": "boolean", "const": false},
+          "disposed_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"}
+        }
+      }
+    },
+    "reconciliation": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reconciliation_id", "state", "opened_at", "resolved_outcome", "resolved_at", "human_free_text_included"],
+          "properties": {
+            "reconciliation_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+            "state": {"type": "string", "enum": ["OPEN", "RESOLVED"]},
+            "opened_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+            "resolved_outcome": {
+              "oneOf": [
+                {"type": "null"},
+                {"type": "string", "enum": ["TRAINING_DISCUSSION", "ASSIGNMENT_DISCUSSION_SUPPORT", "SECOND_REVIEW_REQUIRED", "NO_OUTCOME_RECORDED"]}
+              ]
+            },
+            "resolved_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+            "human_free_text_included": {"type": "boolean", "const": false}
+          }
+        }
+      ]
+    },
+    "finalized_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "created_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+    "updated_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"}
+  }
+}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Capability status{% endblock %}
+{% block content %}
+<h1>Capability status</h1>
+<p>This page reads the same canonical capability manifest as the operator doctor and policy checker.</p>
+<div class="notice">
+  <h2>Optional local synthetic speech</h2>
+  <p><code>non_identifying_local_synthetic_speech</code> is an active, opt-in presentation layer for already-visible simulated dialogue. Browser and device support cannot be verified by the server, and an installed local-only voice may be unavailable. The complete text interaction remains active.</p>
+  <p>The C-201 rehearsal also offers optional local dictation. Each spoken turn requires consent and a reviewed action. Audio and draft words stay in browser memory. Remote text-to-speech, exact voice cloning, voiceprints, raw-audio playback to candidates, and generated voice export remain prohibited.</p>
+</div>
+<div class="table-scroll"><table>
+  <thead><tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Data flow</th><th scope="col">Runtime support</th><th scope="col">Fallback</th><th scope="col">Boundary</th></tr></thead>
+  <tbody>
+  {% for item in manifest.capabilities %}
+    <tr><th scope="row"><code>{{ item.code }}</code></th><td><span class="status">{{ item.status }}</span></td><td>{{ item.data_flow }}</td><td>{{ item.runtime_support|default:"Not applicable" }}</td><td>{% if item.fallback_capability %}<code>{{ item.fallback_capability }}</code>{% else %}None declared{% endif %}</td><td>{{ item.description }} {{ item.governance_note }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

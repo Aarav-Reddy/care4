@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Guided profile intake{% endblock %}
+{% block content %}
+<header class="page-header">
+  <p class="eyebrow">Consent-first intake · fictional data for this demo</p>
+  <h1>Understand {{ profile.recipient.display_code }}</h1>
+  <p>Profile version {{ profile.version_number }} is a private draft. Save one source-labelled statement at a time, leave and resume whenever needed, then ask an independent reviewer to check it. There is no timer.</p>
+</header>
+
+{% if not consent_ok %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h2>Profile contribution is blocked</h2><p>A currently effective, authority-reviewed profile-contribution grant for this recipient is required. Existing content remains unchanged and unavailable uses stay blocked.</p></div>{% endif %}
+{% if bound_consent_grant %}<aside class="notice" aria-label="Consent binding"><h2>Purpose-specific consent</h2><p>This version is permanently bound to an effective care-profile contribution grant under notice {{ bound_consent_grant.notice_version }}. Care4 revalidates that exact grant before each write and publication.</p><details><summary>Technical details</summary><p>Grant reference {{ bound_consent_grant.id }}</p></details></aside>{% endif %}
+
+<section aria-labelledby="coverage-heading">
+  <h2 id="coverage-heading">Intake guide</h2>
+  <p>Each category explains why it is collected and how it may influence a bounded representative simulation. A report is never silently promoted to a verified fact.</p>
+  {% for section in intake_sections %}
+  <details{% if forloop.first %} open{% endif %}>
+    <summary><strong>{{ section.title }}</strong> · {{ section.items|length }} saved</summary>
+    <p>{{ section.why }}</p>
+    {% if section.items %}
+    <ul class="evidence-list">
+      {% for item in section.items %}
+      <li>
+        <strong>{{ item.row.get_dimension_display }}</strong>
+        <span class="status-chip">{{ item.row.get_verification_status_display }}</span>
+        <p dir="auto">{{ item.payload.content }}</p>
+        <p>{{ item.row.get_source_label_display }} · {% if item.row.may_use_for_scenarios %}eligible for reviewed scenario mapping{% else %}excluded from scenario generation{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}<p>No statement saved in this category yet. It is fine to leave a category unknown.</p>{% endif %}
+  </details>
+  {% endfor %}
+</section>
+
+<section aria-labelledby="statement-heading">
+  <h2 id="statement-heading">Save a supported statement</h2>
+  <p>Use the source's own words where practical. Uncertainty, refusals, boundaries, and disagreement are useful evidence—not missing polish.</p>
+  {% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h3>Statement was not saved</h3><p>Review the linked fields below. Valid input has been preserved.</p>{{ form.non_field_errors }}</div>{% endif %}
+  <form method="post" data-submit-once>
+    {% csrf_token %}
+    <fieldset><legend>Consent and category</legend>
+      <div>{{ form.contribution_consent_grant.as_field_group }}</div>
+      <div>{{ form.dimension.as_field_group }}</div>
+      <div>{{ form.source_label.as_field_group }}</div>
+      <div>{{ form.source_date.as_field_group }}</div>
+      <div>{{ form.review_by.as_field_group }}</div>
+    </fieldset>
+    <fieldset><legend>Statement and provenance</legend>
+      <div>{{ form.content.as_field_group }}</div>
+      <div>{{ form.source_reference.as_field_group }}</div>
+      <div>{{ form.applicable_context.as_field_group }}</div>
+    </fieldset>
+    <fieldset><legend>Uncertainty and bounded reuse</legend>
+      <div>{{ form.verification_status.as_field_group }}</div>
+      <div>{{ form.conflict_group.as_field_group }}</div>
+      <div>{{ form.may_use_for_scenarios.as_field_group }}</div>
+    </fieldset>
+    <button type="submit"{% if not consent_ok %} disabled{% endif %}>Save draft statement</button>
+  </form>
+</section>
+{% if care4_customer_demo %}
+<nav aria-label="Profile workflow"><a class="button button-secondary" href="{% url 'customer_demo_hub' %}">Save and return to customer demo</a></nav>
+<p class="muted">These synthetic reports remain unverified. Independent review is a separate governed step and is not simulated by this customer login.</p>
+{% else %}
+<nav aria-label="Profile workflow"><a class="button secondary" href="{% url 'care_profiles:profile_review' profile.id %}">Review sources, conflicts, and publication</a> <a href="{% url 'care_profiles:recipient_detail' profile.recipient.id %}">Save and leave</a></nav>
+{% endif %}
+{% endblock %}

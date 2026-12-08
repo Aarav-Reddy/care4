@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/consent-grant.schema.json",
+  "title": "Care4 Purpose-Specific Consent Grant 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_id",
+    "organization_id",
+    "subject_pseudonymous_id",
+    "grantor_pseudonymous_id",
+    "notice_id",
+    "notice_version",
+    "contract_version",
+    "subject_kind",
+    "claimed_authority_basis",
+    "authority_verification_status",
+    "purpose",
+    "scope",
+    "collection_types",
+    "retention_terms",
+    "state",
+    "effective_at",
+    "expires_at",
+    "revoked_at",
+    "reviewer_pseudonymous_id",
+    "encrypted_supporting_details_reference",
+    "audit_event_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "grant_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "subject_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "grantor_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "notice_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "notice_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "contract_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "subject_kind": {
+      "type": "string",
+      "enum": ["CARE_RECIPIENT", "CARE_WORKER_CANDIDATE"]
+    },
+    "claimed_authority_basis": {
+      "type": "string",
+      "enum": [
+        "SUBJECT_SELF",
+        "CUSTOMER_REVIEWED_REPRESENTATIVE",
+        "CUSTOMER_POLICY_AUTHORITY",
+        "OTHER_CLAIM_REQUIRES_REVIEW"
+      ]
+    },
+    "authority_verification_status": {
+      "type": "string",
+      "enum": [
+        "NOT_REVIEWED",
+        "PENDING",
+        "ACCEPTED_BY_CUSTOMER",
+        "REJECTED_BY_CUSTOMER"
+      ]
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "PROFILE_CONTRIBUTION",
+        "ROUTINE_RECORDING",
+        "ROUTINE_RETENTION",
+        "SCENARIO_USE",
+        "SIMULATION",
+        "CANDIDATE_PARTICIPATION",
+        "ASSESSMENT_RETENTION",
+        "TRAINING",
+        "ASSIGNMENT_SUPPORT",
+        "OUTCOME_FOLLOW_UP",
+        "EXPORT",
+        "RECIPIENT_RESULT_SHARING",
+        "NON_IDENTIFYING_SYNTHETIC_SPEECH_PRESENTATION"
+      ]
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "PURPOSE_SPECIFIC_MINIMUM",
+          "CUSTOMER_REVIEWED_LIMITED_SCOPE",
+          "CUSTOMER_POLICY_SCOPE"
+        ]
+      }
+    },
+    "collection_types": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "STRUCTURED_PROFILE",
+          "SYNTHETIC_SPEECH_CHARACTERISTICS",
+          "STRUCTURED_ANNOTATION",
+          "AUDIO_MEDIA",
+          "VIDEO_MEDIA",
+          "SCENARIO_RECORD",
+          "SIMULATION_RESPONSE",
+          "ACCOMMODATION_REQUEST",
+          "ASSESSMENT_RECORD",
+          "TRAINING_RECORD",
+          "ASSIGNMENT_RECORD",
+          "OUTCOME_RECORD",
+          "REDACTED_RESULT_SUMMARY",
+          "EXPORT_PACKAGE"
+        ]
+      }
+    },
+    "retention_terms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_days",
+        "maximum_days",
+        "delete_on_revocation",
+        "backup_limitation_acknowledged"
+      ],
+      "properties": {
+        "default_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "maximum_days": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        },
+        "delete_on_revocation": {
+          "type": "boolean"
+        },
+        "backup_limitation_acknowledged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PENDING_REVIEW",
+        "ACTIVE",
+        "REVOKED",
+        "EXPIRED",
+        "REJECTED"
+      ]
+    },
+    "effective_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "expires_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "revoked_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "reviewer_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "encrypted_supporting_details_reference": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "maxLength": 128
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audit_event_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "ACTIVE"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "authority_verification_status": {
+            "const": "ACCEPTED_BY_CUSTOMER"
+          },
+          "effective_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          },
+          "reviewer_pseudonymous_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "REVOKED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "revoked_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          }
+        }
+      }
+    }
+  ]
+}

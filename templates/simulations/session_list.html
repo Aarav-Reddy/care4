@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Simulations{% endblock %}
+{% block content %}
+<h1>Candidate simulations</h1>
+<p>Untimed, representative exercises with a complete text route. Optional non-identifying browser-local synthetic speech is presentation only. Free-form rationale and presentation choices are never automatically scored.</p>
+{% if can_assign %}<p><a class="button" href="{% url 'simulations:assign' %}">Assign a new attempt</a></p>{% endif %}
+{% if sessions %}<div class="table-scroll" tabindex="0" role="region" aria-label="Simulation attempts"><table><thead><tr><th scope="col">Candidate</th><th scope="col">Recipient</th><th scope="col">Current or last scenario</th><th scope="col">Status</th><th scope="col">Next step</th></tr></thead><tbody>{% for item in sessions %}<tr><td>{{ item.candidate.display_label|default:item.candidate.username }}</td><td>{{ item.recipient.display_code }}</td><td>Scenario {{ item.current_ordinal }} · {{ item.current_scenario_label }}</td><td>{{ item.get_state_display }}</td><td>{% if candidate_mode %}<a href="{% if item.notice_acceptance_id or item.state == 'ABANDONED' or item.state == 'INVALIDATED' %}{% url 'simulations:session' item.id %}{% else %}{% url 'simulations:candidate_notice' item.id %}{% endif %}">{% if item.state == 'ABANDONED' or item.state == 'INVALIDATED' %}View attempt status{% elif item.state == 'COMPLETED' %}View completion{% elif item.notice_acceptance_id %}Continue my attempt{% else %}Review notice{% endif %}</a>{% else %}<span class="status">Candidate-owned interaction</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No simulation assignments.</p>{% endif %}
+{% endblock %}

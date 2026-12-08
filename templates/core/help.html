@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Help and limitations{% endblock %}
+{% block content %}
+<h1>Accessible help and limitations</h1>
+<h2>What Care4 observes</h2>
+<p>Only explicit structured caregiving actions, questions, pauses, escalation choices, and reviewer evidence tied to simulation turns.</p>
+<h2>What Care4 excludes</h2>
+<p>Facial expression, vocal emotion, accent, appearance, eye contact, personality, protected characteristics, diagnosis, and automatic free-text classification.</p>
+<h2>Accommodation and review</h2>
+<p>Complete text use, keyboard operation, pauses, untimed completion, accommodation requests, correction, appeal, export, and deletion are available. Optional browser-local speech is never required or assessment evidence. Contact the customer’s human coordinator for support.</p>
+{% if navigation_access.privacy_requests %}<p><a href="{% url 'governance:candidate_privacy_requests' %}">Review or submit my candidate privacy requests</a>.</p>{% endif %}
+<h2>Validation boundary</h2>
+<p>This pilot is not clinically, psychometrically, predictively, legally, or independently fairness validated. Automated checks do not establish WCAG conformance.</p>
+{% endblock %}

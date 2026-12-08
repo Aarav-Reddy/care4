@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Human assessments{% endblock %}
+{% block content %}
+<h1>Human assessment review</h1>
+<p>No composite, empathy, personality, trustworthiness, emotion, accent, facial, culture-fit, suitability, hire, or reject score exists.</p>
+{% if assessments %}<ul>{% for item in assessments %}<li><a href="{% url 'simulations:assessment_review' item.id %}">{{ item.session.recipient.display_code }} · {{ item.session.candidate.display_label|default:item.session.candidate.username }}</a> — {{ item.get_state_display }}{% if item.critical_review_required %} · critical second review required{% endif %}<details class="technical-details"><summary>Technical reference</summary><code>{{ item.id|stringformat:"s"|slice:":8" }}</code></details></li>{% endfor %}</ul>{% else %}<p>No assessments.</p>{% endif %}
+{% endblock %}

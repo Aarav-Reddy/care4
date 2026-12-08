@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Shared results{% endblock %}
+{% block content %}
+<header class="page-header"><div><p class="eyebrow">Recipient-scoped access</p><h1>Shared results</h1><p>Only current, human-reviewed redacted results for your specifically authorized fictional recipient are shown.</p></div></header>
+{% if shares %}
+<div class="card-grid">
+  {% for share in shares %}
+  <article class="card">
+    <span class="status-chip">Available in Care4</span>
+    <h2>{{ share.recipient.display_code }}</h2>
+    <p>Fictional candidate result · finalized version {{ share.assessment_result_version }}</p>
+    <p><a class="button" href="{% url 'simulations:recipient_result_detail' share.id %}">Read redacted result</a></p>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<section class="notice"><h2>No result is currently available</h2><p>A result appears here only while the exact recipient and candidate permissions, current signed human review, candidate notice, and your recipient mapping remain valid.</p></section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,114 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}Care4{% endblock %} · Care4</title>
+  <link rel="stylesheet" href="{% static 'css/care4.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="app-header">
+    <div class="header-primary">
+      <a class="brand" href="{% if care4_customer_demo %}{% url 'customer_demo_hub' %}{% else %}{% url 'dashboard' %}{% endif %}" aria-label="Care4 home">
+        <span class="brand-mark" aria-hidden="true">C4</span>
+        <span><strong>Care4</strong><small>Representative practice</small></span>
+      </a>
+      <div class="context-cluster">
+        {% if request.resolver_match.url_name == "private_voice" %}
+          <span class="mode-badge">Private self-practice</span>
+        {% elif operational_mode == "DEMO" %}
+          <span class="demo-badge"><span aria-hidden="true">●</span> DEMO • FICTIONAL DATA ONLY</span>
+        {% else %}
+          <span class="mode-badge">{{ operational_mode }}</span>
+        {% endif %}
+        {% if user.is_authenticated %}
+          <details class="account-menu">
+            <summary>
+              <span class="avatar" aria-hidden="true">{{ user.username|first|upper }}</span>
+              <span>{{ user.username }}<small>{{ request.active_membership.get_role_display|default:"Authorized user" }}</small></span>
+            </summary>
+            <div class="account-popover">
+              {% if active_organization %}<p><strong>Organization</strong><br>{{ active_organization.display_name }}</p>{% endif %}
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="button button-quiet" type="submit">Sign out</button>
+              </form>
+            </div>
+          </details>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if user.is_authenticated %}
+      <div class="header-secondary">
+        <nav class="primary-nav" aria-label="Primary navigation">
+          {% if care4_customer_demo %}
+          <a href="{% url 'customer_demo_hub' %}"{% if request.resolver_match.url_name == "customer_demo_hub" %} aria-current="page"{% endif %}>Customer demo</a>
+          <a href="{% url 'customer_demo_intake' %}"{% if request.resolver_match.url_name == "customer_demo_intake" %} aria-current="page"{% endif %}>Sample survey</a>
+          <a href="{% url 'customer_demo_audio' %}"{% if request.resolver_match.url_name == "customer_demo_audio" %} aria-current="page"{% endif %}>Audio demo</a>
+          <a href="{% url 'customer_demo_payment' %}"{% if request.resolver_match.url_name == "customer_demo_payment" %} aria-current="page"{% endif %}>Payment preview</a>
+          <a href="{% url 'help' %}"{% if request.resolver_match.url_name == "help" %} aria-current="page"{% endif %}>Help</a>
+          {% else %}
+          <a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == "dashboard" %} aria-current="page"{% endif %}>Overview</a>
+          {% if navigation_access.profiles %}<a href="{% url 'care_profiles:recipients' %}"{% if request.resolver_match.app_name == "care_profiles" %} aria-current="page"{% endif %}>Recipients</a>{% endif %}
+          {% if navigation_access.scenarios %}<a href="{% url 'simulations:ontology' %}"{% if request.resolver_match.app_name == "simulations" and request.resolver_match.url_name != "sessions" %} aria-current="page"{% endif %}>Scenarios &amp; review</a>{% endif %}
+          {% if navigation_access.simulations %}<a href="{% url 'simulations:sessions' %}"{% if request.resolver_match.url_name == "sessions" %} aria-current="page"{% endif %}>Sessions</a>{% endif %}
+          {% if navigation_access.results %}<a href="{% url 'simulations:recipient_results' %}"{% if request.resolver_match.url_name == "recipient_results" or request.resolver_match.url_name == "recipient_result_detail" %} aria-current="page"{% endif %}>Shared results</a>{% endif %}
+          {% if navigation_access.workforce %}<a href="{% url 'workforce:index' %}"{% if request.resolver_match.app_name == "workforce" %} aria-current="page"{% endif %}>Workforce</a>{% endif %}
+          {% if navigation_access.privacy %}<a href="{% url 'governance:privacy_center' %}"{% if request.resolver_match.app_name == "governance" %} aria-current="page"{% endif %}>Privacy</a>{% endif %}
+          {% if navigation_access.privacy_requests %}<a href="{% url 'governance:candidate_privacy_requests' %}">My data</a>{% endif %}
+          {% if navigation_access.presenter %}<a class="presenter-link" href="{% url 'presenter_hub' %}"{% if request.resolver_match.url_name == "presenter_hub" %} aria-current="page"{% endif %}>Presenter Hub</a>{% endif %}
+          <a href="{% url 'help' %}"{% if request.resolver_match.url_name == "help" %} aria-current="page"{% endif %}>Help</a>
+          {% endif %}
+          {% if private_voice_available %}<a href="{% url 'private_voice' %}"{% if request.resolver_match.url_name == "private_voice" %} aria-current="page"{% endif %}>My voice</a>{% endif %}
+        </nav>
+        {% if available_organizations|length > 1 %}
+          <form class="organization-switcher" method="post" action="{% url 'organizations:switch' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'dashboard' %}">
+            <label for="organization-switch">Active organization</label>
+            <select id="organization-switch" name="organization_id">
+              {% for organization in available_organizations %}
+                <option value="{{ organization.id }}"{% if organization == active_organization %} selected{% endif %}>{{ organization.display_name }}</option>
+              {% endfor %}
+            </select>
+            <button class="button button-quiet" type="submit">Switch</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+
+  {% if messages %}
+    <div class="messages" aria-label="Notifications">
+      {% for message in messages %}
+        <p class="message {{ message.tags }}"{% if message.tags == "error" %} role="alert"{% else %} role="status" aria-live="polite"{% endif %}>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <p id="care4-ui-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>Care4 local prototype</strong>
+      <p>Decision support for fictional training and shadow assessment. Human review is required.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="{% url 'vision_vs_demo' %}">Vision versus demo</a>
+      <a href="{% url 'legal_notices' %}">Legal, privacy &amp; limitations</a>
+      <span>Build {{ care4_build_id }}</span>
+    </nav>
+  </footer>
+  <script src="{% static 'js/form-safety.js' %}" defer></script>
+  {% if cancel_synthetic_speech %}<script src="{% static 'js/synthetic-speech-cancel.js' %}" defer></script>{% endif %}
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/subject-consent-export.schema.json",
+  "title": "Care4 Subject-Redacted Consent Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "grant_id",
+    "organization_id",
+    "subject_pseudonymous_id",
+    "subject_kind",
+    "notice_version",
+    "purpose",
+    "scope_code",
+    "collection_types",
+    "status",
+    "authority_review_status",
+    "effective_at",
+    "expires_at",
+    "revoked_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "grant_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "organization_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "subject_pseudonymous_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "subject_kind": {"enum": ["CARE_RECIPIENT", "CARE_WORKER_CANDIDATE"]},
+    "notice_version": {"type": "string", "minLength": 1, "maxLength": 32},
+    "purpose": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "scope_code": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "collection_types": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"}
+    },
+    "status": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "authority_review_status": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "effective_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "expires_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "revoked_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"}
+  }
+}

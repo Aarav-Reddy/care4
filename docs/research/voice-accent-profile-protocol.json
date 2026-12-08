@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "purpose": "Measure transfer of selected pronunciation features across sentences. Experimental settings do not identify a person's origin.",
+  "sourcePreset": "Kitten expr-voice-4-f",
+  "sourceSeedRole": "challenge",
+  "sourceSpeed": 0.8,
+  "referenceTexts": ["Do not open that blue door.", "Please bring the warm water."],
+  "profiles": [
+    {"id": "control", "label": "Stock synthetic pronunciation", "description": "Kitten's stock English word pronunciations with the same speaker, timing controls, and texts as the other settings.", "words": {}},
+    {
+      "id": "indian",
+      "label": "Indian English probe",
+      "description": "Illustrative engineering setting. It requests retroflex stops in selected words and a steady long vowel in GOAT words. Regional fidelity is unverified.",
+      "words": {
+        "last":"lˈæsʈ", "task":"ʈˈæsk", "needs":"nˈiɖz", "time":"ʈˈaɪm", "ready":"ɹˈɛɖi", "today":"ʈəɖˈeː", "to":"ʈu", "close":"klˈoːz", "window":"wˈɪnɖoː",
+        "do":"ɖu", "not":"nˈɑʈ", "open":"ˈoːpən", "that":"ðæʈ", "door":"ɖˈɔɹ", "water":"wˈɔʈɚ"
+      }
+    },
+    {
+      "id": "nigerian",
+      "label": "Nigerian English probe",
+      "description": "Illustrative engineering setting. It requests steady FACE and GOAT vowels and omits postvocalic r in selected words. Regional fidelity is unverified.",
+      "words": {
+        "more":"mˈɔː", "care":"kˈɛə", "for":"fɔː", "after":"ˈæftə", "warm":"wˈɔːm", "close":"klˈoz", "window":"wˈɪndo", "today":"tədˈe",
+        "open":"ˈopən", "door":"dˈɔː", "water":"wˈɔːtə"
+      }
+    },
+    {
+      "id": "hong-kong",
+      "label": "Hong Kong English probe",
+      "description": "Illustrative engineering setting. It requests a stop in the and that, final devoicing in selected words, and a vowel ending in door and water. Regional fidelity is unverified.",
+      "words": {
+        "the":"də", "that":"dæt", "needs":"nˈits", "please":"plˈis", "is":"ɪs", "shoes":"ʃˈus", "close":"klˈoʊs", "more":"mˈɔː", "for":"fɔː", "warm":"wˈɔːm", "door":"dˈɔː", "water":"wˈɔtə"
+      }
+    }
+  ]
+}

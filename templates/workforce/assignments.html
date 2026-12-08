@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Assignment Discussion Support{% endblock %}
+{% block content %}
+<h1>Assignment Discussion Support</h1>
+<p>This workspace is neutrally ordered and does not calculate a hidden compatibility score, rank, assign, reject, or guarantee a match.</p>
+{% if can_create %}<p><a href="{% url 'workforce:assignment_create' %}">Start a human-reviewed assignment discussion</a></p>{% endif %}
+{% if reviews %}
+<ul>
+  {% for item in reviews %}
+  <li>
+    <a href="{% url 'workforce:assignment_detail' item.id %}">{{ item.recipient.display_code }} · discussion {{ item.id|stringformat:"s"|slice:":8" }}</a>
+    · {{ item.candidate_workers.count }} worker{{ item.candidate_workers.count|pluralize }}
+    · human decision: {{ item.decision_code|default:"Not recorded" }}
+    {% if item.additional_training_required %} · additional training requested{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No assignment discussions are available.</p>
+{% endif %}
+{% endblock %}

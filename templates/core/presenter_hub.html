@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Presenter Hub{% endblock %}
+{% block content %}
+<header class="page-header presenter-hero">
+  <div>
+    <p class="eyebrow">DEMO • FICTIONAL DATA ONLY</p>
+    <h1>Care4 interview journey</h1>
+    <p class="lede">Private, recipient-specific practice before a first shift, using governed representative scenarios, observable evidence, and required human review.</p>
+  </div>
+  <a class="button button-secondary" href="{% url 'vision_vs_demo' %}">Vision versus working demo</a>
+</header>
+
+<section class="readiness-panel" aria-labelledby="readiness-heading">
+  <div class="section-heading"><div><p class="eyebrow">Fast preflight</p><h2 id="readiness-heading">Demo readiness</h2></div><p>Optional speech is never required.</p></div>
+  <div class="readiness-grid">
+    {% for code, check in readiness_report.items %}
+      <article class="readiness-item readiness-{{ check.status|lower }}">
+        <span class="status-chip">{{ check.status }}</span>
+        <h3>{{ code|title }}</h3>
+        <p>{{ check.detail }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="journey-heading">
+  <div class="section-heading">
+    <div><p class="eyebrow">Accelerated walkthrough · 5–8 minutes</p><h2 id="journey-heading">Seven-stage story</h2></div>
+    <p><strong>Ready</strong> has a complete seeded record chain. <strong>Available</strong> is partial. <strong>Fallback</strong> names the safe route.</p>
+  </div>
+  <ol class="journey-list">
+    <li class="journey-card">
+      <div class="journey-time">0:00–0:45</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.frame.status|lower }}">{{ journey_statuses.frame.label }}</span>
+        <h3>Frame the problem and product</h3>
+        <p>Deterministic local prototype, all people and records fictional, no automated employment or care decision.</p>
+        <p class="fallback">{{ journey_statuses.frame.detail }}</p>
+        <a href="{% url 'dashboard' %}">Open product overview</a>
+      </div>
+    </li>
+    <li class="journey-card">
+      <div class="journey-time">0:45–1:45</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.understand.status|lower }}">{{ journey_statuses.understand.label }}</span>
+        <h3>Understand the recipient</h3>
+        <p>Recipient and authorized-family provenance, verified routines, one unresolved conflict, and one excluded speculation.</p>
+        <p class="fallback">{{ journey_statuses.understand.detail }}</p>
+        {% if recipient and presenter_access.profile %}<a href="{% url 'care_profiles:recipient_detail' recipient.id %}">Open fictional Recipient A-104</a>{% elif recipient %}<span class="prerequisite">Use the authorized presenter profile for recipient access</span>{% else %}<span class="prerequisite">Seed repair required</span>{% endif %}
+      </div>
+    </li>
+    <li class="journey-card">
+      <div class="journey-time">1:45–2:30</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.build.status|lower }}">{{ journey_statuses.build.label }}</span>
+        <h3>Build the challenge</h3>
+        <p>Eight deterministic scenarios, included and excluded facts, uncertainty, transitions, and reviewed criterion links.</p>
+        <p class="fallback">{{ journey_statuses.build.detail }}</p>
+        {% if scenario_set and presenter_access.scenario %}<a href="{% url 'simulations:scenario_set_detail' scenario_set.id %}">Open published scenario set</a>{% elif scenario_set %}<span class="prerequisite">Use the authorized presenter profile for scenario access</span>{% else %}<span class="prerequisite">Seed repair required</span>{% endif %}
+      </div>
+    </li>
+    <li class="journey-card journey-featured">
+      <div class="journey-time">2:30–4:00</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.experience.status|lower }}">{{ journey_statuses.experience.label }}</span>
+        <span class="status-chip">Candidate-owned tab</span>
+        <h3>Experience the representative simulation</h3>
+        <p>Use the preloaded fictional candidate browser profile. Resume the safe ordinary-routine attempt, then select <strong>Acknowledge concern</strong>. Speech is optional; visible text is authoritative.</p>
+        <p class="fallback">{{ journey_statuses.experience.detail }} <strong>Safe fallback:</strong> keep text-only selected and use the same structured action.</p>
+      </div>
+    </li>
+    <li class="journey-card">
+      <div class="journey-time">4:00–5:15</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.review.status|lower }}">{{ journey_statuses.review.label }}</span>
+        <h3>Review and improve</h3>
+        <p>Trace structured evidence to human-reviewed findings, training content, progress, linked practice, and the current retest basis.</p>
+        <p class="fallback">{{ journey_statuses.review.detail }}</p>
+        {% if presenter_access.assessment and assessment %}<a href="{% url 'simulations:assessment_review' assessment.id %}">Open human review</a>{% endif %}
+        {% if presenter_access.training and training %}<a href="{% url 'workforce:training_detail' training.id %}">Open C-202 training plan</a>{% endif %}
+        {% if presenter_access.training and retest %}<a href="{% url 'workforce:retest_detail' retest.id %}">Open linked practice retest</a>{% endif %}
+        {% if presenter_access.training and comparison %}<a href="{% url 'workforce:comparison_detail' comparison.id %}">Open before/after evidence</a>{% endif %}
+        {% if not presenter_access.assessment and not presenter_access.training %}<span class="prerequisite">Use the authorized presenter profile for review access</span>{% endif %}
+      </div>
+    </li>
+    <li class="journey-card">
+      <div class="journey-time">5:15–6:30</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.compare.status|lower }}">{{ journey_statuses.compare.label }}</span>
+        <h3>Compare responsibly</h3>
+        <p>Neutral evidence ordering, missingness, freshness, training, and a separate human decision—never a rank or recommendation.</p>
+        <p class="fallback">{{ journey_statuses.compare.detail }}</p>
+        {% if assignment and presenter_access.assignment %}<a href="{% url 'workforce:assignment_detail' assignment.id %}">Open neutral comparison</a>{% elif assignment %}<span class="prerequisite">Use the authorized presenter profile for assignment access</span>{% else %}<span class="prerequisite">Seed repair required</span>{% endif %}
+      </div>
+    </li>
+    <li class="journey-card">
+      <div class="journey-time">6:30–7:30</div>
+      <div>
+        <span class="status-chip status-{{ journey_statuses.rights.status|lower }}">{{ journey_statuses.rights.label }}</span>
+        <h3>Respect data rights and finish</h3>
+        <p>Purpose-specific consent, retention, audit, export/deletion controls, a current signed package, and one source-labelled synthetic follow-up.</p>
+        <p class="fallback">{{ journey_statuses.rights.detail }}</p>
+        {% if result_share and presenter_access.result %}<a href="{% url 'simulations:recipient_result_detail' result_share.id %}">Preview authorized redacted result</a>{% elif not result_share %}<span class="prerequisite">Shared-result seed repair required</span>{% endif %}
+        {% if current_package and presenter_access.assessment %}<a href="{% url 'simulations:package' current_package.id %}">Open current signed package</a>{% endif %}
+        {% if synthetic_outcome and presenter_access.outcome %}<a href="{% url 'workforce:outcomes' %}">Open synthetic post-placement outcome</a>{% endif %}
+        {% if presenter_access.privacy %}<a href="{% url 'governance:privacy_center' %}">Open privacy controls</a>{% endif %}
+        {% if presenter_access.audit %}<a href="{% url 'governance:audit_status' %}">Open audit status</a>{% endif %}
+        {% if not presenter_access.result and not presenter_access.assessment and not presenter_access.outcome and not presenter_access.privacy and not presenter_access.audit %}<span class="prerequisite">Use the authorized presenter profile for governed results and privacy access</span>{% endif %}
+        <a href="{% url 'vision_vs_demo' %}">Finish on vision versus today</a>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<aside class="callout limitation-callout">
+  <h2>Positioning</h2>
+  <p>Care4 is a privacy-first, recipient-specific readiness prototype. Today’s demo uses governed representative scenarios, optional local speech, observable evidence, and human review. Exact voice modeling, validated assessment, and real deployment are roadmap items requiring the expert, legal, clinical, accessibility, and security work the accelerator would help fund.</p>
+</aside>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}My privacy requests{% endblock %}
+{% block content %}
+<h1>My privacy requests</h1>
+<div class="notice">
+  <p>This page shows only records scoped to your pseudonymous candidate identifier in the active organization. A privacy administrator must review export generation and deletion. Submitting a request does not claim that generation or deletion has completed.</p>
+</div>
+
+<section aria-labelledby="candidate-consents">
+  <h2 id="candidate-consents">My purpose-specific grants</h2>
+  {% if consents %}
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Purpose</th><th>Status</th><th>Authority review</th><th>Notice</th><th>Expiry</th></tr></thead>
+        <tbody>
+          {% for grant in consents %}
+            <tr><td>{{ grant.get_purpose_display }}</td><td>{{ grant.get_status_display }}</td><td>{{ grant.get_authority_status_display }}</td><td>{{ grant.notice_version }}</td><td>{{ grant.expires_at|default:"Not specified" }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No purpose-specific grants are available for your candidate identifier.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="candidate-export-request">
+  <h2 id="candidate-export-request">Request an export</h2>
+  <p>An exact, currently effective export grant is required. This submits metadata for administrator review; it does not generate or download a file.</p>
+  {% if export_form.errors %}
+    <div class="error-summary" role="alert"><h3>Export was not requested</h3>{{ export_form.non_field_errors }}</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ export_form.as_div }}
+    <button type="submit" name="action" value="request_export">Submit export request</button>
+  </form>
+  <h3>Export request status</h3>
+  {% if exports %}
+    <ul>{% for item in exports %}<li>{{ item.created_at }} · {{ item.status }}</li>{% endfor %}</ul>
+  {% else %}
+    <p>No export requests.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="candidate-deletion-request">
+  <h2 id="candidate-deletion-request">Request deletion</h2>
+  <p>Select candidate-related classes for human review. External backups and manually copied exports remain outside application deletion.</p>
+  {% if deletion_form.errors %}
+    <div class="error-summary" role="alert"><h3>Deletion was not requested</h3>{{ deletion_form.non_field_errors }}</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ deletion_form.as_div }}
+    <button type="submit" name="action" value="request_deletion">Submit deletion request</button>
+  </form>
+  <h3>Deletion request status</h3>
+  {% if deletions %}
+    <ul>{% for item in deletions %}<li>{{ item.created_at }} · {{ item.get_state_display }}</li>{% endfor %}</ul>
+  {% else %}
+    <p>No deletion requests.</p>
+  {% endif %}
+</section>
+{% endblock %}

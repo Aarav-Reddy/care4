@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Fairness and validation registry{% endblock %}
+{% block content %}
+<h1>Fairness and validation registry</h1>
+<div class="notice">
+  <p>This registry does not establish bias-free AI, legal compliance, validated fairness, absence of adverse impact, or psychometric validity. Person-level demographic or disability data is not linked to candidate records.</p>
+</div>
+{% if can_import %}<p><a href="{% url 'workforce:fairness_import' %}">Import pre-aggregated descriptive counts</a></p>{% endif %}
+{% if studies %}
+<ul>
+  {% for item in studies %}
+  <li>
+    {{ item.row.validation_study_identifier }} · assessment {{ item.row.assessment_version }} · {{ item.row.get_approval_state_display }}
+    · aggregate: {% if item.aggregate %}encrypted descriptive counts present{% else %}not imported{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No validation studies. Production and validated-assessment gates remain blocked.</p>
+{% endif %}
+{% endblock %}

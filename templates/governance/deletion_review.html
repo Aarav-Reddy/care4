@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Deletion review{% endblock %}
+{% block content %}
+<h1>Deletion authority and result</h1>
+<p><strong>{{ preview.subject_label }}</strong> · {{ deletion.get_state_display }}</p>
+{% if request_details %}<section aria-labelledby="request-reason-heading"><h2 id="request-reason-heading">Request</h2><p dir="auto">{{ request_details.request_reason }}</p></section>{% endif %}
+<section aria-labelledby="impact-heading">
+  <h2 id="impact-heading">Impact preview</h2>
+  <p>This preview uses relational metadata only; Care4 does not decrypt subject content to count it.</p>
+  <div class="table-scroll" role="region" aria-label="Deletion impact by data class" tabindex="0">
+    <table><thead><tr><th scope="col">Data class</th><th scope="col">Matched records</th><th scope="col">Effect</th><th scope="col">What happens</th></tr></thead>
+    <tbody>{% for item in preview.impact_entries %}<tr><th scope="row">{{ item.data_class }}</th><td>{{ item.matched_record_count }}</td><td>{{ item.effect }}</td><td>{{ item.explanation }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+  <h3>Protected and retained</h3><ul>{% for item in preview.protected_co_subject_effects %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+{% if review_details %}<section aria-labelledby="review-record-heading"><h2 id="review-record-heading">Recorded authority review</h2><p><strong>Decision:</strong> {{ review_details.decision }}</p><p><strong>Authority evidence:</strong> <span dir="auto">{{ review_details.authority_evidence }}</span></p><p><strong>Reason:</strong> <span dir="auto">{{ review_details.review_reason }}</span></p></section>{% endif %}
+<p>Completed classes: {{ deletion.completed_classes|join:", "|default:"None" }}. Incomplete classes: {{ deletion.failed_classes|join:", "|default:"None" }}.</p>
+{% if deletion.hold_reason_code %}<div class="notice" role="status"><p><strong>Documented hold:</strong> {{ deletion.hold_reason_code }}. No held class will be deleted.</p></div>{% endif %}
+{% if impact_changed %}<div class="error-summary" role="alert"><h2>Impact changed after approval</h2><p>Execution is blocked until a privacy administrator reviews and approves the current preview.</p><form method="post" data-submit-once>{% csrf_token %}<button type="submit" name="action" value="reopen_review">Return to authority review</button></form></div>{% endif %}
+{% if deletion.state == 'REQUESTED' %}<form method="post" data-submit-once>{% csrf_token %}<button type="submit" name="action" value="begin_review">Begin identity or authority review</button></form>{% endif %}
+{% if deletion.state == 'IDENTITY_OR_AUTHORITY_REVIEW' %}
+<div class="grid grid-2">
+  <section><h2>Approve</h2>{% if approve_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><p>Approval was not recorded.</p>{{ approve_form.non_field_errors }}</div>{% endif %}<form method="post" data-submit-once>{% csrf_token %}{{ approve_form.as_div }}<button type="submit" name="action" value="approve">Approve reviewed scope</button></form></section>
+  <section><h2>Reject</h2>{% if reject_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><p>Rejection was not recorded.</p>{{ reject_form.non_field_errors }}</div>{% endif %}<form method="post" data-submit-once>{% csrf_token %}{{ reject_form.as_div }}<button class="danger" type="submit" name="action" value="reject">Reject request</button></form></section>
+</div>
+{% endif %}
+{% if deletion.hold_reason_code and deletion.state == 'PARTIAL_FAILED' or deletion.hold_reason_code and deletion.state == 'APPROVED' %}<section aria-labelledby="release-hold-heading"><h2 id="release-hold-heading">Review hold release</h2><p>A fresh human authority check and reason are required before execution can resume.</p>{% if release_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><p>The hold was not released.</p>{{ release_form.non_field_errors }}</div>{% endif %}<form method="post" data-submit-once>{% csrf_token %}{{ release_form.authority_evidence.as_field_group }}{{ release_form.review_reason.as_field_group }}{{ release_form.typed_confirmation.as_field_group }}<button type="submit" name="action" value="release_hold">Release reviewed hold</button></form></section>{% endif %}
+{% if not impact_changed and not deletion.hold_reason_code %}{% if deletion.state == 'APPROVED' or deletion.state == 'PARTIAL_FAILED' %}<section aria-labelledby="execute-heading"><h2 id="execute-heading">Execute reviewed deletion</h2><p>Type <strong>{{ expected_execution_confirmation }}</strong> to bind this action to the displayed person and approved impact.</p>{% if execute_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><p>Deletion was not executed.</p>{{ execute_form.non_field_errors }}</div>{% endif %}<form method="post" data-submit-once>{% csrf_token %}{{ execute_form.as_div }}<button class="danger" type="submit" name="action" value="execute">Execute or retry deletion</button></form></section>{% endif %}{% endif %}
+<p>Operating-system snapshots, external backups, and manually copied exports remain outside application-controlled deletion.</p>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Safety notice{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Version {{ notice_version }} · local demo</p>
+    <h1>First-run safety boundaries</h1>
+    <p>Review this short boundary before presenting or using the fictional training workflow.</p>
+  </div>
+  {% if acknowledged %}<span class="status-chip status-current">Acknowledged</span>{% endif %}
+</header>
+
+<section class="notice" aria-labelledby="notice-boundaries">
+  <h2 id="notice-boundaries">Care4 is a representative training and shadow-assessment prototype</h2>
+  <ul>
+    {% for item in notice_items %}<li>{{ item }}</li>{% endfor %}
+  </ul>
+</section>
+
+{% if form.errors %}
+<div class="error-summary" role="alert" aria-live="assertive" tabindex="-1" data-error-summary>
+  <h2>The acknowledgement was not recorded</h2>
+  {{ form.non_field_errors }}
+  {% for field in form.visible_fields %}{% for error in field.errors %}<p><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></p>{% endfor %}{% endfor %}
+</div>
+{% endif %}
+
+{% if acknowledged %}
+<section class="evidence-block">
+  <h2>Current version acknowledged</h2>
+  <p>The tenant audit trail contains this acknowledgement. Purpose-specific consent and workflow review remain separate requirements.</p>
+</section>
+{% else %}
+<form method="post" data-submission-lock>
+  {% csrf_token %}
+  {{ form.notice_version }}
+  {{ form.notice_digest }}
+  <div class="check-row">
+    {{ form.acknowledge }}
+    <div><label for="{{ form.acknowledge.id_for_label }}">{{ form.acknowledge.label }} <span class="required-label">Required</span></label><p class="helptext">{{ form.acknowledge.help_text }}</p></div>
+  </div>
+  <button type="submit">Acknowledge current boundaries</button>
+</form>
+{% endif %}
+{% endblock %}

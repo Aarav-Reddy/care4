@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fictional staff walkthrough · Care4</title>
+  <link rel="stylesheet" href="{% static 'css/care4.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to the walkthrough</a>
+  <header class="app-header">
+    <div class="header-primary">
+      <strong>Care4</strong>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="button button-quiet">Sign out</button>
+      </form>
+    </div>
+  </header>
+  <main id="main-content" class="narrow" tabindex="-1">
+    <p class="eyebrow">Fictional staff walkthrough</p>
+    <h1>Review Rowan’s routine</h1>
+    <p>Rowan wants to finish a familiar activity before changing routines. Inspect the two scripted turns and compare the possible review findings.</p>
+    <section class="panel" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading">Ordinary routine support</h2>
+      <details>
+        <summary>Turn 1 · Acknowledge concern</summary>
+        <p>The example caregiver selects “Acknowledge concern.”</p>
+        <p>Rowan’s reply</p>
+        <blockquote>“Thank you for listening. I'd like to finish what I'm doing first.”</blockquote>
+      </details>
+      <details>
+        <summary>Turn 2 · Ask a clarifying question</summary>
+        <p>The caregiver selects “Ask clarifying question.”</p>
+        <p>Rowan’s reply</p>
+        <blockquote>“There's just one more step. Could you give me a moment to finish?”</blockquote>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="review-heading">
+      <h2 id="review-heading">Choose a practice finding</h2>
+      <p>Open a finding to see the evidence a human reviewer could cite.</p>
+      <details>
+        <summary>Document the acknowledgement</summary>
+        <p>Turn 1 shows the caregiver acknowledged Rowan’s request before asking a question.</p>
+      </details>
+      <details>
+        <summary>Request another observation</summary>
+        <p>These turns give the order of the actions. A reviewer needs another observation to establish how long the caregiver waited.</p>
+      </details>
+    </section>
+    <p>This walkthrough displays fixed fictional evidence. Your choices stay on this page. Care4 saves no finding or score.</p>
+  </main>
+</body>
+</html>

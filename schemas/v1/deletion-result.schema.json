@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/deletion-result.schema.json",
+  "title": "Care4 Deletion Result 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "organization_id",
+    "subject_pseudonymous_id",
+    "state",
+    "requested_at",
+    "execution_started_at",
+    "completed_at",
+    "class_results",
+    "holds",
+    "audit_tombstone_event_id",
+    "external_backups_deleted_by_application",
+    "retry_safe"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "request_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "subject_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "REQUESTED",
+        "IDENTITY_OR_AUTHORITY_REVIEW",
+        "APPROVED",
+        "EXECUTING",
+        "COMPLETED",
+        "PARTIAL_FAILED",
+        "REJECTED"
+      ]
+    },
+    "requested_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "execution_started_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "completed_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "class_results": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data_class",
+          "status",
+          "records_deleted",
+          "files_deleted",
+          "safe_error_code"
+        ],
+        "properties": {
+          "data_class": {
+            "type": "string",
+            "enum": [
+              "CONSENT_SUPPORTING_DETAILS",
+              "PROFILE_CONTENT",
+              "ROUTINE_MEDIA",
+              "ROUTINE_ANNOTATIONS",
+              "GENERATED_SCENARIOS",
+              "SIMULATION_RESPONSES",
+              "ASSESSMENTS",
+              "ACCOMMODATIONS",
+              "TRAINING",
+              "READINESS",
+              "ASSIGNMENT_SUPPORT",
+              "OUTCOMES",
+              "EXPORTS"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "NOT_FOUND",
+              "HELD",
+              "FAILED_RETRYABLE",
+              "FAILED_REVIEW_REQUIRED"
+            ]
+          },
+          "records_deleted": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "files_deleted": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "safe_error_code": {
+            "oneOf": [
+              {
+                "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "holds": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data_class",
+          "hold_code",
+          "reviewer_pseudonymous_id"
+        ],
+        "properties": {
+          "data_class": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "hold_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "reviewer_pseudonymous_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          }
+        }
+      }
+    },
+    "audit_tombstone_event_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "external_backups_deleted_by_application": {
+      "type": "boolean",
+      "const": false
+    },
+    "retry_safe": {
+      "type": "boolean",
+      "const": true
+    }
+  }
+}

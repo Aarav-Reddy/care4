@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/candidate-readiness-export.schema.json",
+  "title": "Care4 Candidate-Owned Readiness Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "readiness_id",
+    "organization_id",
+    "candidate_pseudonymous_id",
+    "rubric_version",
+    "state",
+    "review_date",
+    "expires_at",
+    "training_plan_id",
+    "condition_change_trigger",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "readiness_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "organization_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "candidate_pseudonymous_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "rubric_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"},
+    "state": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "review_date": {"type": "string", "format": "date"},
+    "expires_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+    "training_plan_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"},
+    "condition_change_trigger": {
+      "oneOf": [
+        {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+        {"type": "null"}
+      ]
+    },
+    "created_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+    "updated_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"}
+  }
+}

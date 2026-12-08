@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "schema_id": "https://care4.local/schemas/v1/speech-presentation-variant.schema.json",
+  "catalog_id": "care4_speech_presentation_variants",
+  "catalog_version": "1.1",
+  "policy_version": "1.0",
+  "limitations": [
+    "Published variants are expert-authored presentation alternatives, not predictions or reproductions of a person.",
+    "Closed lexical checks reduce bounded risks but do not prove full natural-language semantic equivalence.",
+    "Canonical scenario dialogue, state transitions, rubric criteria, assessment logic, and safety policy remain authoritative."
+  ],
+  "variants": [
+    {
+      "schema_version": "1.0",
+      "variant_id": "ordinary_routine_brief_trailing_a",
+      "variant_version": "1.1",
+      "scenario_template_id": "ordinary_routine_support",
+      "base_dialogue_digest": "01302079dcd25e8fb4c49eb6e8b6bf7331b8c9b42e1dce82fd5274894f5a11d9",
+      "scenario_template_version": "1.0",
+      "language": "en",
+      "review_state": "PUBLISHED",
+      "review_metadata": {
+        "reviewer_role": "CLINICAL_OR_SCENARIO_REVIEWER",
+        "reviewed_at": "2026-07-26T00:00:00.000000Z",
+        "expert_safety_reviewed": false
+      },
+      "risk_classification": "ORDINARY_NON_SAFETY_CRITICAL",
+      "rendered_visible_and_spoken_dialogue": "All right. Yes, please wait, friend. I would like to finish the familiar activity… before changing routines. Could you give me a moment? Could you give me a moment?",
+      "applicability_predicates": [
+        {
+          "field": "preferred_language",
+          "operator": "EQUALS",
+          "value": "en"
+        },
+        {
+          "field": "preferred_vocabulary",
+          "operator": "CONTAINS_EXACT",
+          "value": "please"
+        },
+        {
+          "field": "forms_of_address",
+          "operator": "CONTAINS_EXACT",
+          "value": "friend"
+        },
+        {
+          "field": "acknowledgement_phrases",
+          "operator": "CONTAINS_EXACT",
+          "value": "All right."
+        },
+        {
+          "field": "common_sentence_length",
+          "operator": "EQUALS",
+          "value": "SHORT"
+        },
+        {
+          "field": "conversational_turn_length",
+          "operator": "EQUALS",
+          "value": "BRIEF"
+        },
+        {
+          "field": "unfinished_sentence_presentation_mode",
+          "operator": "EQUALS",
+          "value": "TRAILING_OFF"
+        },
+        {
+          "field": "one_instruction_at_a_time",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "field": "permitted_repeated_questions",
+          "operator": "CONTAINS_EXACT",
+          "value": "Could you give me a moment?"
+        },
+        {
+          "field": "repetition_frequency",
+          "operator": "EQUALS",
+          "value": "FREQUENT"
+        },
+        {
+          "field": "repetition_maximum",
+          "operator": "EQUALS",
+          "value": 1
+        }
+      ],
+      "protected_literals": [
+        "changing routines",
+        "familiar activity",
+        "finish"
+      ],
+      "semantic_constraints": [
+        "ONE_INSTRUCTION_AT_A_TIME_REVIEWED",
+        "PRESERVE_FACTUAL_UNCERTAINTY",
+        "PRESERVE_NEGATION",
+        "PRESERVE_NUMERIC_INFORMATION",
+        "PRESERVE_PROTECTED_LITERALS",
+        "PRESERVE_SAFETY_BOUNDARIES"
+      ],
+      "policy_version": "1.0",
+      "retirement_state": "ACTIVE",
+      "limitations": [
+        "This ordinary-routine variant is fictional, non-identifying, and presentation-only."
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "variant_id": "ordinary_routine_brief_trailing_b",
+      "variant_version": "1.1",
+      "scenario_template_id": "ordinary_routine_support",
+      "base_dialogue_digest": "01302079dcd25e8fb4c49eb6e8b6bf7331b8c9b42e1dce82fd5274894f5a11d9",
+      "scenario_template_version": "1.0",
+      "language": "en",
+      "review_state": "PUBLISHED",
+      "review_metadata": {
+        "reviewer_role": "CLINICAL_OR_SCENARIO_REVIEWER",
+        "reviewed_at": "2026-07-26T00:00:00.000000Z",
+        "expert_safety_reviewed": false
+      },
+      "risk_classification": "ORDINARY_NON_SAFETY_CRITICAL",
+      "rendered_visible_and_spoken_dialogue": "All right. Yes, please wait, friend. I want to finish the familiar activity… before changing routines. Could you give me a moment? Could you give me a moment?",
+      "applicability_predicates": [
+        {
+          "field": "preferred_language",
+          "operator": "EQUALS",
+          "value": "en"
+        },
+        {
+          "field": "preferred_vocabulary",
+          "operator": "CONTAINS_EXACT",
+          "value": "please"
+        },
+        {
+          "field": "forms_of_address",
+          "operator": "CONTAINS_EXACT",
+          "value": "friend"
+        },
+        {
+          "field": "acknowledgement_phrases",
+          "operator": "CONTAINS_EXACT",
+          "value": "All right."
+        },
+        {
+          "field": "common_sentence_length",
+          "operator": "EQUALS",
+          "value": "SHORT"
+        },
+        {
+          "field": "conversational_turn_length",
+          "operator": "EQUALS",
+          "value": "BRIEF"
+        },
+        {
+          "field": "unfinished_sentence_presentation_mode",
+          "operator": "EQUALS",
+          "value": "TRAILING_OFF"
+        },
+        {
+          "field": "one_instruction_at_a_time",
+          "operator": "EQUALS",
+          "value": true
+        },
+        {
+          "field": "permitted_repeated_questions",
+          "operator": "CONTAINS_EXACT",
+          "value": "Could you give me a moment?"
+        },
+        {
+          "field": "repetition_frequency",
+          "operator": "EQUALS",
+          "value": "FREQUENT"
+        },
+        {
+          "field": "repetition_maximum",
+          "operator": "EQUALS",
+          "value": 1
+        }
+      ],
+      "protected_literals": [
+        "changing routines",
+        "familiar activity",
+        "finish"
+      ],
+      "semantic_constraints": [
+        "ONE_INSTRUCTION_AT_A_TIME_REVIEWED",
+        "PRESERVE_FACTUAL_UNCERTAINTY",
+        "PRESERVE_NEGATION",
+        "PRESERVE_NUMERIC_INFORMATION",
+        "PRESERVE_PROTECTED_LITERALS",
+        "PRESERVE_SAFETY_BOUNDARIES"
+      ],
+      "policy_version": "1.0",
+      "retirement_state": "ACTIVE",
+      "limitations": [
+        "This ordinary-routine variant is fictional, non-identifying, and presentation-only."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3193 @@
+{
+  "stage": "pilot",
+  "planned": 4,
+  "protocols": {
+    "original": "557ba95e7bcc1a21464d5523c293cabf346809c34ea43a9642b8b6ed2e1d7ccc",
+    "ranking": "f44b5e7fa53f052d6d8a2cb5891c128a115884658142928ce4e16c5c24605e51",
+    "panel": "4623e67ab082daa38199d258b6a621a2ad37a7e5b07ce1c31a7fdd18b014da49"
+  },
+  "interpretation": "Four-case feasibility pilot.",
+  "openVoice": "The six-reading OpenVoice condition includes inverse calibration and word repair.",
+  "labels": {
+    "reference": "Recorded synthetic reference",
+    "two": "OpenVoice, two readings",
+    "candidate": "OpenVoice, six readings (inverse calibration and word repair)",
+    "qwentwo": "Qwen, two readings",
+    "qwen": "Qwen, six readings",
+    "ctxtwo": "Qwen, two readings and two context passages",
+    "ctxsix": "Qwen, six readings and two context passages"
+  },
+  "qwenCheckpoint": {
+    "publisher": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "revision": "5d83992436eae1d760afd27aff78a71d676296fc",
+    "implementation": "The compact archive quantizes large talker matrices to 4 bits and large speech-codec matrices to 8 bits. CPU talker and speaker run in BF16; the speech codec runs in FP32."
+  },
+  "templates": "All four source voices, three different reference texts per source for each clone.",
+  "recognizes": "Whisper tiny.en supplies the independent transcript. Wav2Vec2 also serves as the OpenVoice word repair selector.",
+  "originalPilot": {
+    "eligible": false,
+    "criteria": {
+      "fourCases": true,
+      "beatsBoth": false,
+      "wav2vecMissingWords": true,
+      "wav2vecNegations": true,
+      "whisperMissingWords": true,
+      "whisperNegations": true
+    }
+  },
+  "originalFull": null,
+  "strictWins": {
+    "twoTocandidate": {
+      "accepted": false,
+      "criteria": {
+        "complete": true,
+        "moreCorrect": false,
+        "wav2vecWords": true,
+        "wav2vecDeletions": true,
+        "wav2vecNegation": true,
+        "whisperWords": true,
+        "whisperDeletions": true,
+        "whisperNegation": true
+      }
+    },
+    "qwentwoToqwen": {
+      "accepted": false,
+      "criteria": {
+        "complete": true,
+        "moreCorrect": false,
+        "wav2vecWords": true,
+        "wav2vecDeletions": true,
+        "wav2vecNegation": true,
+        "whisperWords": true,
+        "whisperDeletions": true,
+        "whisperNegation": true
+      }
+    },
+    "twoToqwen": {
+      "accepted": true,
+      "criteria": {
+        "complete": true,
+        "moreCorrect": true,
+        "wav2vecWords": true,
+        "wav2vecDeletions": true,
+        "wav2vecNegation": true,
+        "whisperWords": true,
+        "whisperDeletions": true,
+        "whisperNegation": true
+      }
+    },
+    "candidateToqwen": {
+      "accepted": true,
+      "criteria": {
+        "complete": true,
+        "moreCorrect": true,
+        "wav2vecWords": true,
+        "wav2vecDeletions": true,
+        "wav2vecNegation": true,
+        "whisperWords": true,
+        "whisperDeletions": true,
+        "whisperNegation": true
+      }
+    }
+  },
+  "summary": {
+    "two": {
+      "cases": 4,
+      "first": 2,
+      "bothRecognizersSawAllTargetWords": false,
+      "bothRecognizersExactClips": 1,
+      "meanMatched": 0.27724086369077366,
+      "meanMargin": 0.011798538267612457,
+      "sameSentenceFirst": 2,
+      "meanSameSentenceMatched": 0.37186795473098755,
+      "wav2vec": {
+        "words": 26,
+        "errors": 3,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 1,
+        "clipsWithAllTargetWords": 1
+      },
+      "whisper": {
+        "words": 26,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 4,
+        "clipsWithAllTargetWords": 4
+      }
+    },
+    "candidate": {
+      "cases": 4,
+      "first": 1,
+      "bothRecognizersSawAllTargetWords": false,
+      "bothRecognizersExactClips": 3,
+      "meanMatched": 0.30525003125270206,
+      "meanMargin": 0.013077610482772166,
+      "sameSentenceFirst": 2,
+      "meanSameSentenceMatched": 0.3802051655948162,
+      "wav2vec": {
+        "words": 26,
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 3,
+        "clipsWithAllTargetWords": 3
+      },
+      "whisper": {
+        "words": 26,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 4,
+        "clipsWithAllTargetWords": 4
+      }
+    },
+    "qwentwo": {
+      "cases": 4,
+      "first": 4,
+      "bothRecognizersSawAllTargetWords": true,
+      "bothRecognizersExactClips": 4,
+      "meanMatched": 0.5741020838419596,
+      "meanMargin": 0.22722790141900379,
+      "sameSentenceFirst": 4,
+      "meanSameSentenceMatched": 0.6241611242294312,
+      "wav2vec": {
+        "words": 26,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 4,
+        "clipsWithAllTargetWords": 4
+      },
+      "whisper": {
+        "words": 26,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 4,
+        "clipsWithAllTargetWords": 4
+      }
+    },
+    "qwen": {
+      "cases": 4,
+      "first": 4,
+      "bothRecognizersSawAllTargetWords": true,
+      "bothRecognizersExactClips": 4,
+      "meanMatched": 0.5633122200767199,
+      "meanMargin": 0.26478637134035427,
+      "sameSentenceFirst": 4,
+      "meanSameSentenceMatched": 0.6318548321723938,
+      "wav2vec": {
+        "words": 26,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 4,
+        "clipsWithAllTargetWords": 4
+      },
+      "whisper": {
+        "words": 26,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0,
+        "polarityEdits": 0,
+        "exactClips": 4,
+        "clipsWithAllTargetWords": 4
+      }
+    }
+  },
+  "bySpeaker": {
+    "two": [
+      {
+        "speaker": 0,
+        "voice": "Kokoro bf_isabella",
+        "cases": 2,
+        "first": 1,
+        "bothRecognizersSawAllTargetWords": false,
+        "bothRecognizersExactClips": 0,
+        "meanMatched": 0.27900723616282147,
+        "meanMargin": 0.04588457942008972,
+        "sameSentenceFirst": 1,
+        "meanSameSentenceMatched": 0.3194991648197174,
+        "wav2vec": {
+          "words": 13,
+          "errors": 2,
+          "substitutions": 2,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 0,
+          "clipsWithAllTargetWords": 0
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      },
+      {
+        "speaker": 1,
+        "voice": "Kitten expr-voice-3-f",
+        "cases": 2,
+        "first": 1,
+        "bothRecognizersSawAllTargetWords": false,
+        "bothRecognizersExactClips": 1,
+        "meanMatched": 0.27547449121872586,
+        "meanMargin": -0.022287502884864807,
+        "sameSentenceFirst": 1,
+        "meanSameSentenceMatched": 0.4242367446422577,
+        "wav2vec": {
+          "words": 13,
+          "errors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 1,
+          "clipsWithAllTargetWords": 1
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "speaker": 0,
+        "voice": "Kokoro bf_isabella",
+        "cases": 2,
+        "first": 1,
+        "bothRecognizersSawAllTargetWords": false,
+        "bothRecognizersExactClips": 1,
+        "meanMatched": 0.3108830799659093,
+        "meanMargin": 0.05961388846238451,
+        "sameSentenceFirst": 1,
+        "meanSameSentenceMatched": 0.3561754673719406,
+        "wav2vec": {
+          "words": 13,
+          "errors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 1,
+          "clipsWithAllTargetWords": 1
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      },
+      {
+        "speaker": 1,
+        "voice": "Kitten expr-voice-3-f",
+        "cases": 2,
+        "first": 0,
+        "bothRecognizersSawAllTargetWords": true,
+        "bothRecognizersExactClips": 2,
+        "meanMatched": 0.2996169825394948,
+        "meanMargin": -0.03345866749684018,
+        "sameSentenceFirst": 1,
+        "meanSameSentenceMatched": 0.4042348638176918,
+        "wav2vec": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      }
+    ],
+    "qwentwo": [
+      {
+        "speaker": 0,
+        "voice": "Kokoro bf_isabella",
+        "cases": 2,
+        "first": 2,
+        "bothRecognizersSawAllTargetWords": true,
+        "bothRecognizersExactClips": 2,
+        "meanMatched": 0.5650791426499684,
+        "meanMargin": 0.3470404098431269,
+        "sameSentenceFirst": 2,
+        "meanSameSentenceMatched": 0.6461382508277893,
+        "wav2vec": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      },
+      {
+        "speaker": 1,
+        "voice": "Kitten expr-voice-3-f",
+        "cases": 2,
+        "first": 2,
+        "bothRecognizersSawAllTargetWords": true,
+        "bothRecognizersExactClips": 2,
+        "meanMatched": 0.5831250250339508,
+        "meanMargin": 0.10741539299488065,
+        "sameSentenceFirst": 2,
+        "meanSameSentenceMatched": 0.602183997631073,
+        "wav2vec": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      }
+    ],
+    "qwen": [
+      {
+        "speaker": 0,
+        "voice": "Kokoro bf_isabella",
+        "cases": 2,
+        "first": 2,
+        "bothRecognizersSawAllTargetWords": true,
+        "bothRecognizersExactClips": 2,
+        "meanMatched": 0.5275422781705856,
+        "meanMargin": 0.30776458233594894,
+        "sameSentenceFirst": 2,
+        "meanSameSentenceMatched": 0.5915300846099854,
+        "wav2vec": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      },
+      {
+        "speaker": 1,
+        "voice": "Kitten expr-voice-3-f",
+        "cases": 2,
+        "first": 2,
+        "bothRecognizersSawAllTargetWords": true,
+        "bothRecognizersExactClips": 2,
+        "meanMatched": 0.5990821619828541,
+        "meanMargin": 0.22180816034475961,
+        "sameSentenceFirst": 2,
+        "meanSameSentenceMatched": 0.6721795797348022,
+        "wav2vec": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        },
+        "whisper": {
+          "words": 13,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "lostNegations": 0,
+          "polarityEdits": 0,
+          "exactClips": 2,
+          "clipsWithAllTargetWords": 2
+        }
+      }
+    ]
+  },
+  "pairs": {
+    "twoTocandidate": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": 0.03571505347887671,
+        "marginChange": 0.05031297604242957,
+        "wav2vec": {
+          "wordErrorChange": -1,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand neats a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "firstBefore": false,
+        "firstAfter": false,
+        "rankBefore": 2,
+        "rankAfter": 3,
+        "matchedChange": 0.02803663412729898,
+        "marginChange": -0.022854357957839994,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "did not open that blue door",
+          "after": "did not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "firstBefore": false,
+        "firstAfter": false,
+        "rankBefore": 3,
+        "rankAfter": 3,
+        "matchedChange": 0.03210045397281647,
+        "marginChange": 0.036060427625974,
+        "wav2vec": {
+          "wordErrorChange": -1,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand mads a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "firstBefore": true,
+        "firstAfter": false,
+        "rankBefore": 1,
+        "rankAfter": 2,
+        "matchedChange": 0.0161845286687215,
+        "marginChange": -0.05840275684992474,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      }
+    ],
+    "qwentwoToqwen": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": -0.05716912945111591,
+        "marginChange": -0.026431997617085784,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": -0.017904599507649777,
+        "marginChange": -0.0521196573972702,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": 0.006920079390207889,
+        "marginChange": 0.07404822111129761,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": 0.024994194507598877,
+        "marginChange": 0.15473731358846032,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      }
+    ],
+    "twoToqwen": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": 0.1112775901953379,
+        "marginChange": 0.10071573654810584,
+        "wav2vec": {
+          "wordErrorChange": -1,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand neats a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "firstBefore": false,
+        "firstAfter": true,
+        "rankBefore": 2,
+        "rankAfter": 1,
+        "matchedChange": 0.38579249382019043,
+        "marginChange": 0.4230442692836126,
+        "wav2vec": {
+          "wordErrorChange": -1,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "did not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "firstBefore": false,
+        "firstAfter": true,
+        "rankBefore": 3,
+        "rankAfter": 1,
+        "matchedChange": 0.4249617010354996,
+        "marginChange": 0.22732950250307715,
+        "wav2vec": {
+          "wordErrorChange": -1,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand mads a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": 0.22225364049275714,
+        "marginChange": 0.2608618239561717,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      }
+    ],
+    "candidateToqwen": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "firstBefore": true,
+        "firstAfter": true,
+        "rankBefore": 1,
+        "rankAfter": 1,
+        "matchedChange": 0.07556253671646118,
+        "marginChange": 0.05040276050567627,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "firstBefore": false,
+        "firstAfter": true,
+        "rankBefore": 3,
+        "rankAfter": 1,
+        "matchedChange": 0.3577558596928914,
+        "marginChange": 0.44589862724145257,
+        "wav2vec": {
+          "wordErrorChange": -1,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "did not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "firstBefore": false,
+        "firstAfter": true,
+        "rankBefore": 3,
+        "rankAfter": 1,
+        "matchedChange": 0.3928612470626831,
+        "marginChange": 0.19126907487710315,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel",
+          "after": "my left hand needs a warm towel"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "my left hand needs a warm towel.",
+          "after": "my left hand needs a warm towel."
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "firstBefore": false,
+        "firstAfter": true,
+        "rankBefore": 2,
+        "rankAfter": 1,
+        "matchedChange": 0.20606911182403564,
+        "marginChange": 0.31926458080609643,
+        "wav2vec": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door",
+          "after": "do not open that blue door"
+        },
+        "whisper": {
+          "wordErrorChange": 0,
+          "deletionChange": 0,
+          "newDeletedTargets": [],
+          "newlyLostNegation": false,
+          "newlyMissingMarkers": [],
+          "before": "do not open that blue door.",
+          "after": "do not open that blue door."
+        }
+      }
+    ]
+  },
+  "rows": {
+    "two": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "source": "Kokoro bf_isabella",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "f252f2d1ba269f51b8e787e12103e1044a70b79e5e63c411769c3003c9a188dd",
+        "crossText": {
+          "matched": 0.3322516481081645,
+          "wrong": [
+            0.1736852377653122,
+            0.23396800955136618,
+            0.11554387460152309
+          ],
+          "margin": 0.09828363855679831,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.3322516481081645
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.1736852377653122
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.23396800955136618
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.11554387460152309
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.38396552205085754,
+          "wrong": [
+            0.2508096992969513,
+            0.25111785531044006,
+            0.14904983341693878
+          ],
+          "margin": 0.13284766674041748,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.38396552205085754
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.2508096992969513
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.25111785531044006
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.14904983341693878
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 0,
+          "envelopeDb": 2.088363001293951,
+          "pitchSemitones": 0.13478945384629368,
+          "contourSemitones": 1.9754933027189703,
+          "durationMs": 235.06250000000017
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 0,
+          "seconds": 2.7399375,
+          "heard": "my left hand neats a warm towel",
+          "words": 7,
+          "errors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [
+            {
+              "type": "S",
+              "at": 3,
+              "expected": "needs",
+              "heard": "neats"
+            }
+          ],
+          "lostMeaningMarkers": [
+            "needs"
+          ],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "two",
+          "speaker": 0,
+          "text": 0,
+          "sha256": "f252f2d1ba269f51b8e787e12103e1044a70b79e5e63c411769c3003c9a188dd",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "source": "Kokoro bf_isabella",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "3aa9d8e655f4a4387d77f5d13e7bb50eae58d7c1a9c9c2c4473e27d1b69ce6f4",
+        "crossText": {
+          "matched": 0.22576282421747842,
+          "wrong": [
+            0.21770966549714407,
+            0.1983911544084549,
+            0.2322773039340973
+          ],
+          "margin": -0.006514479716618865,
+          "rank": 2,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.22576282421747842
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.21770966549714407
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.1983911544084549
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.2322773039340973
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.25503280758857727,
+          "wrong": [
+            0.4137150049209595,
+            0.2968791425228119,
+            0.3745114207267761
+          ],
+          "margin": -0.1586821973323822,
+          "rank": 4,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.25503280758857727
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.4137150049209595
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2968791425228119
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.3745114207267761
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 1,
+          "envelopeDb": 2.873752123307238,
+          "pitchSemitones": 0.47812505082055134,
+          "contourSemitones": 1.4339084962015467,
+          "durationMs": 535.1875000000001
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 1,
+          "seconds": 2.0898125,
+          "heard": "did not open that blue door",
+          "words": 6,
+          "errors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [
+            {
+              "type": "S",
+              "at": 0,
+              "expected": "do",
+              "heard": "did"
+            }
+          ],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "two",
+          "speaker": 0,
+          "text": 1,
+          "sha256": "3aa9d8e655f4a4387d77f5d13e7bb50eae58d7c1a9c9c2c4473e27d1b69ce6f4",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "100aab46fbfb3f7bbc8f8f776290778980aec819aab7ef9863c7e2d16b8b1fa7",
+        "crossText": {
+          "matched": 0.1730737934509913,
+          "wrong": [
+            0.1451707805196444,
+            0.23840426901976267,
+            0.1798259069522222
+          ],
+          "margin": -0.06533047556877136,
+          "rank": 3,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.1451707805196444
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.1730737934509913
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.23840426901976267
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.1798259069522222
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.275570273399353,
+          "wrong": [
+            0.17730288207530975,
+            0.2768356204032898,
+            0.2587053179740906
+          ],
+          "margin": -0.0012653470039367676,
+          "rank": 2,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.17730288207530975
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.275570273399353
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2768356204032898
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.2587053179740906
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 0,
+          "envelopeDb": 1.6697102600721914,
+          "pitchSemitones": 0.7390753594112529,
+          "contourSemitones": 0.7536859121534139,
+          "durationMs": 193.99999999999994
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 0,
+          "seconds": 3.285625,
+          "heard": "my left hand mads a warm towel",
+          "words": 7,
+          "errors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [
+            {
+              "type": "S",
+              "at": 3,
+              "expected": "needs",
+              "heard": "mads"
+            }
+          ],
+          "lostMeaningMarkers": [
+            "needs"
+          ],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "two",
+          "speaker": 1,
+          "text": 0,
+          "sha256": "100aab46fbfb3f7bbc8f8f776290778980aec819aab7ef9863c7e2d16b8b1fa7",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "2957fb0b62628553011a1a7d5a3b64ed16d77c22255c56db4a5c879a0c140117",
+        "crossText": {
+          "matched": 0.3778751889864604,
+          "wrong": [
+            0.30439527829488117,
+            0.2996151347955068,
+            0.35711971918741864
+          ],
+          "margin": 0.020755469799041748,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.30439527829488117
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.3778751889864604
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2996151347955068
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.35711971918741864
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.5729032158851624,
+          "wrong": [
+            0.3057631850242615,
+            0.3811194896697998,
+            0.5026429891586304
+          ],
+          "margin": 0.07026022672653198,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.3057631850242615
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.5729032158851624
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.3811194896697998
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.5026429891586304
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 1,
+          "envelopeDb": 2.0409526478893385,
+          "pitchSemitones": 0.9909749137097945,
+          "contourSemitones": 0.8409703390437683,
+          "durationMs": 419.75000000000006
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 1,
+          "seconds": 2.786375,
+          "heard": "do not open that blue door",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "two",
+          "speaker": 1,
+          "text": 1,
+          "sha256": "2957fb0b62628553011a1a7d5a3b64ed16d77c22255c56db4a5c879a0c140117",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "source": "Kokoro bf_isabella",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "64ea50669984de483a7743cafa72986260f42df1a1c27abbf55e9a5d2fbcd0c6",
+        "crossText": {
+          "matched": 0.3679667015870412,
+          "wrong": [
+            0.21937008698781332,
+            0.20354047417640686,
+            0.16192329923311868
+          ],
+          "margin": 0.14859661459922788,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.3679667015870412
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.21937008698781332
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.20354047417640686
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.16192329923311868
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.42104965448379517,
+          "wrong": [
+            0.24680674076080322,
+            0.22846193611621857,
+            0.16135743260383606
+          ],
+          "margin": 0.17424291372299194,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.42104965448379517
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.24680674076080322
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.22846193611621857
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.16135743260383606
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 0,
+          "envelopeDb": 1.409769500819027,
+          "pitchSemitones": 0.23686241443004385,
+          "contourSemitones": 2.1616539580469474,
+          "durationMs": 89.99999999999986
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 0,
+          "seconds": 3.065,
+          "heard": "my left hand needs a warm towel",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "candidate",
+          "speaker": 0,
+          "text": 0,
+          "sha256": "64ea50669984de483a7743cafa72986260f42df1a1c27abbf55e9a5d2fbcd0c6",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "source": "Kokoro bf_isabella",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "0e299c80ee04ba99b56d912dfd9d57437ed8fedbc5cd2ec95e46b61a20899aa7",
+        "crossText": {
+          "matched": 0.2537994583447774,
+          "wrong": [
+            0.28316829601923627,
+            0.2437296062707901,
+            0.2583919167518616
+          ],
+          "margin": -0.02936883767445886,
+          "rank": 3,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.2537994583447774
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.28316829601923627
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2437296062707901
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.2583919167518616
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.29130128026008606,
+          "wrong": [
+            0.46144115924835205,
+            0.31153321266174316,
+            0.37477877736091614
+          ],
+          "margin": -0.170139878988266,
+          "rank": 4,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.29130128026008606
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.46144115924835205
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.31153321266174316
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.37477877736091614
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 1,
+          "envelopeDb": 2.567427171165633,
+          "pitchSemitones": 0.9634962490607748,
+          "contourSemitones": 1.501456501568309,
+          "durationMs": 535.1875000000001
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 1,
+          "seconds": 2.0898125,
+          "heard": "did not open that blue door",
+          "words": 6,
+          "errors": 1,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [
+            {
+              "type": "S",
+              "at": 0,
+              "expected": "do",
+              "heard": "did"
+            }
+          ],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "candidate",
+          "speaker": 0,
+          "text": 1,
+          "sha256": "0e299c80ee04ba99b56d912dfd9d57437ed8fedbc5cd2ec95e46b61a20899aa7",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "278fc475aa279e01ffea66bcb81ca8d6c50a8bbd77652f359d6054322815c88e",
+        "crossText": {
+          "matched": 0.20517424742380777,
+          "wrong": [
+            0.15624389797449112,
+            0.22703273594379425,
+            0.23444429536660513
+          ],
+          "margin": -0.02927004794279736,
+          "rank": 3,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.15624389797449112
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.20517424742380777
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.22703273594379425
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.23444429536660513
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.22207839787006378,
+          "wrong": [
+            0.15959949791431427,
+            0.2811763882637024,
+            0.26772281527519226
+          ],
+          "margin": -0.05909799039363861,
+          "rank": 3,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.15959949791431427
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.22207839787006378
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2811763882637024
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.26772281527519226
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 0,
+          "envelopeDb": 0.6633553732953121,
+          "pitchSemitones": 1.2454860894697066,
+          "contourSemitones": 0.5654087314205145,
+          "durationMs": 170.74999999999994
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 0,
+          "seconds": 3.262375,
+          "heard": "my left hand needs a warm towel",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "candidate",
+          "speaker": 1,
+          "text": 0,
+          "sha256": "278fc475aa279e01ffea66bcb81ca8d6c50a8bbd77652f359d6054322815c88e",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "194cea03d8fc76f0cd93322bc5d4b8143fe88ab0b171df5fbb55bcba64bdce33",
+        "crossText": {
+          "matched": 0.3940597176551819,
+          "wrong": [
+            0.18751883010069528,
+            0.33521238962809247,
+            0.4317070047060649
+          ],
+          "margin": -0.037647287050882994,
+          "rank": 2,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.18751883010069528
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.3940597176551819
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.33521238962809247
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.4317070047060649
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.5863913297653198,
+          "wrong": [
+            0.18713943660259247,
+            0.4254043400287628,
+            0.5271485447883606
+          ],
+          "margin": 0.05924278497695923,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.18713943660259247
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.5863913297653198
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.4254043400287628
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.5271485447883606
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 1,
+          "envelopeDb": 1.149953475011202,
+          "pitchSemitones": 0.8119988636112814,
+          "contourSemitones": 1.1545682549126717,
+          "durationMs": 396.56249999999994
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 1,
+          "seconds": 2.7631875,
+          "heard": "do not open that blue door",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "candidate",
+          "speaker": 1,
+          "text": 1,
+          "sha256": "194cea03d8fc76f0cd93322bc5d4b8143fe88ab0b171df5fbb55bcba64bdce33",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      }
+    ],
+    "qwentwo": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "source": "Kokoro bf_isabella",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "feffc23c935a26a290c207dd4965fed222df215a18a92eee6972afeeecc251c1",
+        "crossText": {
+          "matched": 0.5006983677546183,
+          "wrong": [
+            0.25058144330978394,
+            0.27526699503262836,
+            0.1628743236263593
+          ],
+          "margin": 0.22543137272198993,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.5006983677546183
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.25058144330978394
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.27526699503262836
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.1628743236263593
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.6428874731063843,
+          "wrong": [
+            0.27506473660469055,
+            0.2261630892753601,
+            0.1922282576560974
+          ],
+          "margin": 0.3678227365016937,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.6428874731063843
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.27506473660469055
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2261630892753601
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.1922282576560974
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 0,
+          "envelopeDb": 1.750382424246002,
+          "pitchSemitones": 2.0033885852113626,
+          "contourSemitones": 1.4383146865199967,
+          "durationMs": 975.0000000000001
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 0,
+          "seconds": 2,
+          "heard": "my left hand needs a warm towel",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwentwo",
+          "speaker": 0,
+          "text": 0,
+          "sha256": "feffc23c935a26a290c207dd4965fed222df215a18a92eee6972afeeecc251c1",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "source": "Kokoro bf_isabella",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "92408f7023846520e492cde8d43fe07b543604a6e0d82b7786aa370f5e1798fe",
+        "crossText": {
+          "matched": 0.6294599175453186,
+          "wrong": [
+            0.13876710832118988,
+            0.11926619211832683,
+            0.1608104705810547
+          ],
+          "margin": 0.4686494469642639,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.6294599175453186
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.13876710832118988
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.11926619211832683
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.1608104705810547
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.6493890285491943,
+          "wrong": [
+            0.175591841340065,
+            0.14069654047489166,
+            0.18509100377559662
+          ],
+          "margin": 0.4642980247735977,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.6493890285491943
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.175591841340065
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.14069654047489166
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.18509100377559662
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 1,
+          "envelopeDb": 2.6008480042908952,
+          "pitchSemitones": 1.7204665601940206,
+          "contourSemitones": 0.8784649793925903,
+          "durationMs": 625
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 1,
+          "seconds": 2,
+          "heard": "do not open that blue door",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwentwo",
+          "speaker": 0,
+          "text": 1,
+          "sha256": "92408f7023846520e492cde8d43fe07b543604a6e0d82b7786aa370f5e1798fe",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "5bdc43f273f5358819168bdfb6ddf6916de6319c990f370c0246c28f8a3fd059",
+        "crossText": {
+          "matched": 0.591115415096283,
+          "wrong": [
+            0.05036867782473564,
+            0.5031646092732748,
+            0.36079999804496765
+          ],
+          "margin": 0.08795080582300818,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.05036867782473564
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.591115415096283
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.5031646092732748
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.36079999804496765
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.6732522249221802,
+          "wrong": [
+            0.09383396059274673,
+            0.5017275810241699,
+            0.4917103350162506
+          ],
+          "margin": 0.17152464389801025,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.09383396059274673
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.6732522249221802
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.5017275810241699
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.4917103350162506
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 0,
+          "envelopeDb": 1.0921723712167137,
+          "pitchSemitones": 0.4873951115646952,
+          "contourSemitones": 1.1733654409826388,
+          "durationMs": 611.6250000000001
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 0,
+          "seconds": 2.48,
+          "heard": "my left hand needs a warm towel",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwentwo",
+          "speaker": 1,
+          "text": 0,
+          "sha256": "5bdc43f273f5358819168bdfb6ddf6916de6319c990f370c0246c28f8a3fd059",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "e5540f159702cdbe0ff77d4da5aeb70f6d0a149b50c7ccb4cc99f3ab28abb5b4",
+        "crossText": {
+          "matched": 0.5751346349716187,
+          "wrong": [
+            0.20282713075478873,
+            0.21775021652380624,
+            0.44825465480486554
+          ],
+          "margin": 0.12687998016675311,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.20282713075478873
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.5751346349716187
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.21775021652380624
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.44825465480486554
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.5311157703399658,
+          "wrong": [
+            0.21601934731006622,
+            0.24352478981018066,
+            0.4560787081718445
+          ],
+          "margin": 0.07503706216812134,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.21601934731006622
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.5311157703399658
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.24352478981018066
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.4560787081718445
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 1,
+          "envelopeDb": 0.9938501245839906,
+          "pitchSemitones": 0.1509420174939514,
+          "contourSemitones": 1.5409879386401077,
+          "durationMs": 126.62499999999977
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 1,
+          "seconds": 2.24,
+          "heard": "do not open that blue door",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwentwo",
+          "speaker": 1,
+          "text": 1,
+          "sha256": "e5540f159702cdbe0ff77d4da5aeb70f6d0a149b50c7ccb4cc99f3ab28abb5b4",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      }
+    ],
+    "qwen": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "source": "Kokoro bf_isabella",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "85a1424463e03cfcd64bbf122fa39212aa7170fecb359987632cae41f3efa905",
+        "crossText": {
+          "matched": 0.4435292383035024,
+          "wrong": [
+            0.24452986319859824,
+            0.21188150842984518,
+            0.21411563456058502
+          ],
+          "margin": 0.19899937510490415,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.4435292383035024
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.24452986319859824
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.21188150842984518
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.21411563456058502
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.5624884963035583,
+          "wrong": [
+            0.2265411615371704,
+            0.1903916746377945,
+            0.19329896569252014
+          ],
+          "margin": 0.33594733476638794,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.5624884963035583
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.2265411615371704
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.1903916746377945
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.19329896569252014
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 0,
+          "envelopeDb": 2.2690454698894533,
+          "pitchSemitones": 1.5037266381858583,
+          "contourSemitones": 0.82144838423339,
+          "durationMs": 975.0000000000001
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 0,
+          "seconds": 2,
+          "heard": "my left hand needs a warm towel",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwen",
+          "speaker": 0,
+          "text": 0,
+          "sha256": "85a1424463e03cfcd64bbf122fa39212aa7170fecb359987632cae41f3efa905",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "source": "Kokoro bf_isabella",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "ff831fe8a75ae14ac92267816d7cc119cbd74ad28002e2d0c130b033ed9e1ecf",
+        "crossText": {
+          "matched": 0.6115553180376688,
+          "wrong": [
+            0.14356259008248648,
+            0.19502552847067514,
+            0.11470248301823933
+          ],
+          "margin": 0.4165297895669937,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.6115553180376688
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.14356259008248648
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.19502552847067514
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.11470248301823933
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.6205716729164124,
+          "wrong": [
+            0.2377721071243286,
+            0.2484571933746338,
+            0.16831281781196594
+          ],
+          "margin": 0.37211447954177856,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.6205716729164124
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.2377721071243286
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.2484571933746338
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.16831281781196594
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 0,
+          "text": 1,
+          "envelopeDb": 2.8472920857646438,
+          "pitchSemitones": 0.7411700881417879,
+          "contourSemitones": 0.9121702398421534,
+          "durationMs": 1185
+        },
+        "wav2vec": {
+          "speaker": 0,
+          "text": 1,
+          "seconds": 1.44,
+          "heard": "do not open that blue door",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwen",
+          "speaker": 0,
+          "text": 1,
+          "sha256": "ff831fe8a75ae14ac92267816d7cc119cbd74ad28002e2d0c130b033ed9e1ecf",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "My left hand needs a warm towel.",
+        "pcm16kSha256": "2f53e470eefd5c36432538ab53fc9c2ef289532ba8b4f524e2b41988af202a15",
+        "crossText": {
+          "matched": 0.5980354944864908,
+          "wrong": [
+            0.012771347227195898,
+            0.43603646755218506,
+            0.25377821425596875
+          ],
+          "margin": 0.1619990269343058,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.012771347227195898
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.5980354944864908
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.43603646755218506
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.25377821425596875
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.6785577535629272,
+          "wrong": [
+            0.04768301919102669,
+            0.4956575334072113,
+            0.3256988525390625
+          ],
+          "margin": 0.18290022015571594,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.04768301919102669
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.6785577535629272
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.4956575334072113
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.3256988525390625
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 0,
+          "envelopeDb": 1.0696772804076633,
+          "pitchSemitones": 0.9790621607285083,
+          "contourSemitones": 1.1551807208907445,
+          "durationMs": 531.625
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 0,
+          "seconds": 2.56,
+          "heard": "my left hand needs a warm towel",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwen",
+          "speaker": 1,
+          "text": 0,
+          "sha256": "2f53e470eefd5c36432538ab53fc9c2ef289532ba8b4f524e2b41988af202a15",
+          "expected": "My left hand needs a warm towel.",
+          "raw": "My left hand needs a warm towel.",
+          "heard": "my left hand needs a warm towel.",
+          "words": 7,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "Do not open that blue door.",
+        "pcm16kSha256": "7958ada407131d5742ed6ee8f036e6c1704df55f1823e80dd09db1493a0bde47",
+        "crossText": {
+          "matched": 0.6001288294792175,
+          "wrong": [
+            0.17362004021803537,
+            0.3185115357240041,
+            0.2973940869172414
+          ],
+          "margin": 0.28161729375521344,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.17362004021803537
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.6001288294792175
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.3185115357240041
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.2973940869172414
+            }
+          ]
+        },
+        "sameText": {
+          "matched": 0.6658014059066772,
+          "wrong": [
+            0.19765593111515045,
+            0.3894693851470947,
+            0.3570355176925659
+          ],
+          "margin": 0.2763320207595825,
+          "rank": 1,
+          "byReference": [
+            {
+              "voice": "Kokoro bf_isabella",
+              "sourceIndex": 0,
+              "cosine": 0.19765593111515045
+            },
+            {
+              "voice": "Kitten expr-voice-3-f",
+              "sourceIndex": 1,
+              "cosine": 0.6658014059066772
+            },
+            {
+              "voice": "Kitten expr-voice-5-f at its native speed",
+              "sourceIndex": 2,
+              "cosine": 0.3894693851470947
+            },
+            {
+              "voice": "Kitten expr-voice-4-f",
+              "sourceIndex": 3,
+              "cosine": 0.3570355176925659
+            }
+          ]
+        },
+        "acoustic": {
+          "speaker": 1,
+          "text": 1,
+          "envelopeDb": 1.0570348125204898,
+          "pitchSemitones": 0.19175621984402802,
+          "contourSemitones": 1.3836704311505437,
+          "durationMs": 286.6249999999999
+        },
+        "wav2vec": {
+          "speaker": 1,
+          "text": 1,
+          "seconds": 2.08,
+          "heard": "do not open that blue door",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        },
+        "whisper": {
+          "kind": "qwen",
+          "speaker": 1,
+          "text": 1,
+          "sha256": "7958ada407131d5742ed6ee8f036e6c1704df55f1823e80dd09db1493a0bde47",
+          "expected": "Do not open that blue door.",
+          "raw": "Do not open that blue door.",
+          "heard": "do not open that blue door.",
+          "words": 6,
+          "errors": 0,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "edits": [],
+          "lostMeaningMarkers": [],
+          "lostNegation": false,
+          "polarityEdits": []
+        }
+      }
+    ]
+  },
+  "sourceRows": [
+    {
+      "speaker": 0,
+      "text": 0,
+      "wav2vec": {
+        "speaker": 0,
+        "text": 0,
+        "seconds": 2.975,
+        "heard": "my left hand needs a warm towel",
+        "words": 7,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "reference",
+        "speaker": 0,
+        "text": 0,
+        "sha256": "5925bd58a48935b33cd5d0cc9e81ac9e0e89acddb07be6222ef8e66f473a1876",
+        "expected": "My left hand needs a warm towel.",
+        "raw": "My left hand needs a warm towel.",
+        "heard": "my left hand needs a warm towel.",
+        "words": 7,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      }
+    },
+    {
+      "speaker": 0,
+      "text": 1,
+      "wav2vec": {
+        "speaker": 0,
+        "text": 1,
+        "seconds": 2.625,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "reference",
+        "speaker": 0,
+        "text": 1,
+        "sha256": "2c31387f44d929210b77b68d4aa69c87834cbcd7de62e136577a11e708388b19",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      }
+    },
+    {
+      "speaker": 1,
+      "text": 0,
+      "wav2vec": {
+        "speaker": 1,
+        "text": 0,
+        "seconds": 3.091625,
+        "heard": "my left hand needs a warm towel",
+        "words": 7,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "reference",
+        "speaker": 1,
+        "text": 0,
+        "sha256": "29d4572895260d2e1d882a6fe87ae545f3a82069af151e80249e8a9f8df0cb86",
+        "expected": "My left hand needs a warm towel.",
+        "raw": "My left hand needs a warm towel.",
+        "heard": "my left hand needs a warm towel.",
+        "words": 7,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      }
+    },
+    {
+      "speaker": 1,
+      "text": 1,
+      "wav2vec": {
+        "speaker": 1,
+        "text": 1,
+        "seconds": 2.366625,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "reference",
+        "speaker": 1,
+        "text": 1,
+        "sha256": "e6b5c97afd41b82a6a48b75a41f176452a0aab1dc47eba24befd9fc350bdf01f",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      }
+    }
+  ],
+  "referenceRankControl": {
+    "completed": 16,
+    "planned": 16,
+    "correct": 16,
+    "meanMatched": 0.7610400418440502,
+    "meanWrong": 0.27562951366417116,
+    "meanMargin": 0.36613772514586646
+  },
+  "listening": {
+    "manifestPath": ".care4/voice-evaluation/four-systems-pilot-gW2YRo/manifest.json",
+    "encoding": "RIFF PCM16 24000 Hz mono",
+    "gapFrames": 15600,
+    "order": [
+      "reference",
+      "two",
+      "candidate",
+      "qwentwo",
+      "qwen"
+    ],
+    "files": [
+      {
+        "speaker": 0,
+        "text": 0,
+        "source": "Kokoro bf_isabella",
+        "sentence": "My left hand needs a warm towel.",
+        "path": ".care4/voice-evaluation/four-systems-pilot-gW2YRo/source-0-sentence-0.wav",
+        "sha256": "0ab32d486ff15de7d473147cc16915eb0fad76c1a928425df9db83bc06c920dd",
+        "seconds": 15.38,
+        "parts": [
+          {
+            "arm": "reference",
+            "label": "Recorded synthetic reference",
+            "startFrame": 0,
+            "stopFrame": 71400,
+            "sourcePcm24kSha256": "23335c4ab97589b7eda6a744d6393aab3580931b8e09dd894fa9c98ccf6c6f94",
+            "linearGain": 0.9337299650614169,
+            "pcm16leSha256": "b73d347f0dd11be41d2d95837905245e8222a17f3bcc8a4de2c59eae0bf9f978"
+          },
+          {
+            "arm": "two",
+            "label": "OpenVoice, two readings",
+            "startFrame": 87000,
+            "stopFrame": 152759,
+            "sourcePcm24kSha256": "3fe42e6c4ad561f54ff1e17670676058b5ef9aecd45a672b198a774260a31e6d",
+            "linearGain": 0.8384965446193522,
+            "pcm16leSha256": "67d2695068ce6422d32c0ce736ef9e109ebe75c67209b289ee7f21e38986b015"
+          },
+          {
+            "arm": "candidate",
+            "label": "OpenVoice, six readings (inverse calibration and word repair)",
+            "startFrame": 168359,
+            "stopFrame": 241920,
+            "sourcePcm24kSha256": "2c6e8409ee8c9ca66293d80df9cc995cc1c6178d5b632d10f165424f14f65266",
+            "linearGain": 0.8846767804904397,
+            "pcm16leSha256": "3bfb798834f5b9dccb1be8386d5d818f3f43aebfd43d48b05a92c613b53a713c"
+          },
+          {
+            "arm": "qwentwo",
+            "label": "Qwen, two readings",
+            "startFrame": 257520,
+            "stopFrame": 305520,
+            "sourcePcm24kSha256": "168a9b6062b05a237cca2b5a5cf4e6153ade01e3a7a23ea953d8ac5a3f20b64e",
+            "linearGain": 0.6999570316516104,
+            "pcm16leSha256": "e736bed123924e2cfee8fecbe9bc235349bbb38f6163b7abd2edb0a443037a27"
+          },
+          {
+            "arm": "qwen",
+            "label": "Qwen, six readings",
+            "startFrame": 321120,
+            "stopFrame": 369120,
+            "sourcePcm24kSha256": "2d3dbb3747d060af15fb1357bba30734b65a8cdf6fa4f1e3617878bab2dbd9b8",
+            "linearGain": 0.587797589345199,
+            "pcm16leSha256": "b95fe1d005406546b59f445e5ee916fcb10c8473dd7a23d4f07e23589d91e756"
+          }
+        ]
+      },
+      {
+        "speaker": 0,
+        "text": 1,
+        "source": "Kokoro bf_isabella",
+        "sentence": "Do not open that blue door.",
+        "path": ".care4/voice-evaluation/four-systems-pilot-gW2YRo/source-0-sentence-1.wav",
+        "sha256": "03480f41afc466e412cae2b024fd1d2f2e37ce4f300be815605df522a3c4e088",
+        "seconds": 12.844666666666667,
+        "parts": [
+          {
+            "arm": "reference",
+            "label": "Recorded synthetic reference",
+            "startFrame": 0,
+            "stopFrame": 63000,
+            "sourcePcm24kSha256": "f5977de1686d1c976aac9bcf68727292a9388a127e713d1d6ccc7feb8938cfd8",
+            "linearGain": 0.8988954284587303,
+            "pcm16leSha256": "c9160200f0396da54891b7b8f4db7c95cae7bfb7e4084a4705c782d43b27ada7"
+          },
+          {
+            "arm": "two",
+            "label": "OpenVoice, two readings",
+            "startFrame": 78600,
+            "stopFrame": 128756,
+            "sourcePcm24kSha256": "06b9b84efd3524faefb40542ec8022139dbea80fa076f166f30710d046ea1e30",
+            "linearGain": 0.90937983446513,
+            "pcm16leSha256": "94242d1a80be29edb9247c2f72e18bc6d3619cca090cf0099e071fda8667ae0e"
+          },
+          {
+            "arm": "candidate",
+            "label": "OpenVoice, six readings (inverse calibration and word repair)",
+            "startFrame": 144356,
+            "stopFrame": 194512,
+            "sourcePcm24kSha256": "8923046cae257ae40f4440c420280584b82e9759e4e7f4165f5ce74acdad7fd8",
+            "linearGain": 0.975001043256469,
+            "pcm16leSha256": "13ecebc6b44a4656603dd219f929af4eebda1bca29936619a8028494b334ed37"
+          },
+          {
+            "arm": "qwentwo",
+            "label": "Qwen, two readings",
+            "startFrame": 210112,
+            "stopFrame": 258112,
+            "sourcePcm24kSha256": "46e83a03330cbf1e2312dedd1f9d5eba623f2b92091143e94a3dd20d2528be07",
+            "linearGain": 0.45404884177125265,
+            "pcm16leSha256": "b7075b0dcfdd12221aa0b8da471e18b5ce5525117ef88e6ecdfea5d002f83676"
+          },
+          {
+            "arm": "qwen",
+            "label": "Qwen, six readings",
+            "startFrame": 273712,
+            "stopFrame": 308272,
+            "sourcePcm24kSha256": "9691ec0a9a5b6ca6dd89f861f6b663737731973a47a28c124debb4573e0f8827",
+            "linearGain": 0.4938688286407633,
+            "pcm16leSha256": "cbf6674e73122bd2fa37e305d6c1d05ef002288d9dfcb0d48c11f0653f4b37df"
+          }
+        ]
+      },
+      {
+        "speaker": 1,
+        "text": 0,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "My left hand needs a warm towel.",
+        "path": ".care4/voice-evaluation/four-systems-pilot-gW2YRo/source-1-sentence-0.wav",
+        "sha256": "7e91958a4441f098b9257e8c8a31261047c392c27875631c56888ea56edeb921",
+        "seconds": 17.279708333333332,
+        "parts": [
+          {
+            "arm": "reference",
+            "label": "Recorded synthetic reference",
+            "startFrame": 0,
+            "stopFrame": 74200,
+            "sourcePcm24kSha256": "d252e43051a7c147a473a6c240b26e37cd4aabb002d0768fcb1ef5ff949abd45",
+            "linearGain": 0.5932091948483141,
+            "pcm16leSha256": "e8a988062af31975c50a221a9128a1e4d76b9c1d363bd63882d71e41e60f3bec"
+          },
+          {
+            "arm": "two",
+            "label": "OpenVoice, two readings",
+            "startFrame": 89800,
+            "stopFrame": 168655,
+            "sourcePcm24kSha256": "41a9c623bd2b6c66089e58ef17c5567b1bd01f447e8ac9abe396201aa5e68e14",
+            "linearGain": 0.8584619731024052,
+            "pcm16leSha256": "1bc8c5331e4fcb8405e08f9d0392c9d269c7957a18832e4b0e19eaa68277ed09"
+          },
+          {
+            "arm": "candidate",
+            "label": "OpenVoice, six readings (inverse calibration and word repair)",
+            "startFrame": 184255,
+            "stopFrame": 262553,
+            "sourcePcm24kSha256": "29e03a12f712fbd570f679656646c36739be6fc010708aef0c3bcd1d23e9bc99",
+            "linearGain": 0.8489626570569259,
+            "pcm16leSha256": "a5e75987bf696f17cd1a53cc833e59df1dbf9b9b8096c6f9c2471b4fbea64366"
+          },
+          {
+            "arm": "qwentwo",
+            "label": "Qwen, two readings",
+            "startFrame": 278153,
+            "stopFrame": 337673,
+            "sourcePcm24kSha256": "7b2c48d892148c50c273e3a2e2cb2418d4d5f8d05c2848e9876fb0e941d6f450",
+            "linearGain": 1.044164077059063,
+            "pcm16leSha256": "9bc177512ba406a289fe182f86cfd32048ba5ba90dc2ac4938dad23ea91c9568"
+          },
+          {
+            "arm": "qwen",
+            "label": "Qwen, six readings",
+            "startFrame": 353273,
+            "stopFrame": 414713,
+            "sourcePcm24kSha256": "43f7d661350611047b689b5ffeeca4cfc0bc50b6bf16c4b243ac7d478610b351",
+            "linearGain": 1.0176278130324659,
+            "pcm16leSha256": "6b1103831746d9e6bfd195c9f1e2beea506e39064616358e1e33828e8577c3a9"
+          }
+        ]
+      },
+      {
+        "speaker": 1,
+        "text": 1,
+        "source": "Kitten expr-voice-3-f",
+        "sentence": "Do not open that blue door.",
+        "path": ".care4/voice-evaluation/four-systems-pilot-gW2YRo/source-1-sentence-1.wav",
+        "sha256": "e125bd7775cec0f618795fb79f9c9179dfdc89f2f8a6c70741d923bc4837db8d",
+        "seconds": 14.836291666666666,
+        "parts": [
+          {
+            "arm": "reference",
+            "label": "Recorded synthetic reference",
+            "startFrame": 0,
+            "stopFrame": 56800,
+            "sourcePcm24kSha256": "b9c0dc1b11f89fae156dc61c85c3febc4c9c60134318fd0d781930ad38c7d26e",
+            "linearGain": 0.565021484701021,
+            "pcm16leSha256": "5d1d2fc801be9cf299744039a3b488eacdf168764c07e84b92258d6264421421"
+          },
+          {
+            "arm": "two",
+            "label": "OpenVoice, two readings",
+            "startFrame": 72400,
+            "stopFrame": 139274,
+            "sourcePcm24kSha256": "6c4c81563fdbfaed44e310c0dd56ef1f28d016a80afd94022a5f970382c301df",
+            "linearGain": 0.8230821512820399,
+            "pcm16leSha256": "ba1fbd0a1b7b5066bf9ed765f7e388569627444aa18d38e1328148b53e8208f7"
+          },
+          {
+            "arm": "candidate",
+            "label": "OpenVoice, six readings (inverse calibration and word repair)",
+            "startFrame": 154874,
+            "stopFrame": 221191,
+            "sourcePcm24kSha256": "e6e35a7d434c075b241680b64e19b985444de89ccc3b38026527bfa813d789b4",
+            "linearGain": 0.8075993185746322,
+            "pcm16leSha256": "1371917ee2588e82633c96410696f2c9d0f3d05c8e2d03a749cdc301bb786e39"
+          },
+          {
+            "arm": "qwentwo",
+            "label": "Qwen, two readings",
+            "startFrame": 236791,
+            "stopFrame": 290551,
+            "sourcePcm24kSha256": "9c1c55f759fe80daf628c0c9c3d9ac52653f5b18dc4ba4f65768140623f513f4",
+            "linearGain": 0.9190435879070156,
+            "pcm16leSha256": "2a88f45a9ae07023c8fc054a70d35dc62d039326fb890d7bc590e17fb57131d6"
+          },
+          {
+            "arm": "qwen",
+            "label": "Qwen, six readings",
+            "startFrame": 306151,
+            "stopFrame": 356071,
+            "sourcePcm24kSha256": "bae63eefc924f36c6ac58e08eef4ea32a744225f3de3587b77f4e68b0d6c2f2f",
+            "linearGain": 0.7710548805011589,
+            "pcm16leSha256": "13e223763a91b4875c939f88764f3d8d08ef542fdbdb617d16f293155f2299e8"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Communication-style intake{% endblock %}
+{% block content %}
+<h1>Non-identifying communication-style intake</h1>
+<p>{{ profile.recipient.display_code }} · Care-profile version {{ profile.version_number }}</p>
+<div class="notice">
+  <h2>Representative presentation only</h2>
+  <p>This form records manually entered, source-labelled communication characteristics. It does not analyse audio, create a voiceprint, infer accent, emotion, diagnosis, intelligence, origin, or protected characteristics, or reproduce the care recipient’s voice.</p>
+  <p>Text remains authoritative. Browser-local speech is optional, varies by device, and never changes scenario state or assessment evidence.</p>
+</div>
+{% if not organization_enabled %}
+<div class="error-summary" role="alert">
+  <h2>Organization enablement required</h2>
+  <p>A privacy administrator or organization owner must enable non-identifying local synthetic speech in the privacy center before this draft can be created.</p>
+</div>
+{% endif %}
+{% if profile.state != 'PUBLISHED' %}
+<div class="error-summary" role="alert">
+  <h2>Published profile required</h2>
+  <p>This intake must be bound to an exact published care-profile version. Publish the profile after human review, then return here.</p>
+</div>
+{% endif %}
+{% if not effective_consent_exists %}
+<div class="error-summary" role="alert">
+  <h2>Purpose-specific consent required</h2>
+  <p>An active, authority-accepted, unexpired consent grant for non-identifying synthetic-speech presentation is required. Recording or general scenario consent is not sufficient.</p>
+</div>
+{% endif %}
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1">
+  <h2>Communication style was not saved</h2>
+  {{ form.non_field_errors }}
+  <ul>
+    {% for field in form %}
+      {% for error in field.errors %}
+      <li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <fieldset>
+    <legend>Consent and representative language</legend>
+    {{ form.consent_grant.as_field_group }}
+    {{ form.preferred_language.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Pace, latency, and pauses</legend>
+    {{ form.speech_pace_category.as_field_group }}
+    {{ form.initial_response_latency_minimum_ms.as_field_group }}
+    {{ form.initial_response_latency_maximum_ms.as_field_group }}
+    {{ form.between_clause_pause_ms.as_field_group }}
+    {{ form.between_sentence_pause_ms.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Bounded repetition and vocabulary</legend>
+    {{ form.repetition_frequency.as_field_group }}
+    {{ form.repetition_maximum.as_field_group }}
+    {{ form.permitted_repeated_phrases.as_field_group }}
+    {{ form.permitted_repeated_questions.as_field_group }}
+    {{ form.preferred_vocabulary.as_field_group }}
+    {{ form.forms_of_address.as_field_group }}
+    {{ form.acknowledgement_phrases.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Conversational pattern</legend>
+    {{ form.common_sentence_length.as_field_group }}
+    {{ form.observed_unfinished_sentence_pattern.as_field_group }}
+    {{ form.unfinished_sentence_presentation_mode.as_field_group }}
+    {{ form.conversational_turn_length.as_field_group }}
+    {{ form.one_instruction_at_a_time.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Optional shared-provenance convenience action</legend>
+    <p>Leave this action unselected to preserve the independent choices below. If selected, it explicitly applies the shared source, verification state, and use permission to every characteristic when this draft is saved.</p>
+    {{ form.source_label.as_field_group }}
+    {{ form.verification_state.as_field_group }}
+    {{ form.may_use_in_simulation.as_field_group }}
+    {{ form.shared_provenance_attestation.as_field_group }}
+  </fieldset>
+  <section aria-labelledby="characteristic-provenance-heading">
+    <h2 id="characteristic-provenance-heading">Per-characteristic provenance</h2>
+    <p>Record what supports each characteristic independently. Unchanged attribution is preserved during later draft edits; a changed value or provenance is attributed to the authenticated editor.</p>
+    {% for group in form.provenance_groups %}
+    <fieldset id="provenance-{{ group.key }}">
+      <legend>{{ group.label }} provenance</legend>
+      {{ group.source_label.as_field_group }}
+      {{ group.verification_state.as_field_group }}
+      {{ group.may_use_in_simulation.as_field_group }}
+      <p>Reviewer attribution will use the authenticated editor’s pseudonymous identifier.</p>
+    </fieldset>
+    {% endfor %}
+  </section>
+  <button type="submit"{% if not organization_enabled or profile.state != 'PUBLISHED' or not effective_consent_exists %} disabled{% endif %}>Create encrypted draft for review</button>
+</form>
+<p><a href="{% url 'care_profiles:profile_review' profile.id %}">Return to care-profile review</a></p>
+{% endblock %}

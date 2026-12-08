@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Scenario sets{% endblock %}
+{% block content %}
+<h1>Scenario-set review</h1>
+{% if can_generate %}<p><a class="button" href="{% url 'simulations:scenario_generate' %}">Generate scenario set</a></p>{% endif %}
+{% if scenario_sets %}<ul>{% for item in scenario_sets %}<li><a href="{% url 'simulations:scenario_set_detail' item.id %}">{{ item.profile_version.recipient.display_code }} · scenario set {{ item.scenario_set_version }}</a> — {{ item.instances.count }} representative scenarios · {{ item.get_state_display }} · seed {{ item.seed }}<details class="technical-details"><summary>Technical reference</summary><code>{{ item.id|stringformat:"s"|slice:":8" }}</code></details></li>{% endfor %}</ul>{% else %}<p>No scenario sets.</p>{% endif %}
+{% endblock %}

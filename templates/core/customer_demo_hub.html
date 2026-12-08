@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Customer demo{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Local customer sandbox · synthetic data only</p>
+    <h1>Try the Care4 customer experience</h1>
+    <p class="lede">A private localhost demonstration of consent-first intake, optional encrypted audio capture, and a truthful no-charge plan preview.</p>
+  </div>
+  <span class="status-chip">Ready on this Mac</span>
+</header>
+
+<aside class="notice" aria-labelledby="customer-safety-title">
+  <h2 id="customer-safety-title">Demo boundaries</h2>
+  <p><strong>Use fictional, non-personal demonstration data only.</strong> Do not enter a real person's care information or upload a real person's voice. Nothing is sent to a payment processor or external service.</p>
+</aside>
+
+<section aria-labelledby="customer-actions-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Three safe examples</p>
+      <h2 id="customer-actions-title">Choose a demo step</h2>
+    </div>
+  </div>
+  <div class="card-grid">
+    <article>
+      <span class="status-chip">{{ readiness.sample_intake_items }} sample responses</span>
+      <h3>Sample intake survey</h3>
+      <p>Review and add source-labelled fictional routines, preferences, boundaries, stressors, approaches, accessibility needs, and uncertainty.</p>
+      <a class="button" href="{% url 'customer_demo_intake' %}">Open sample survey</a>
+    </article>
+    <article>
+      <span class="status-chip">Audio only · 1-day retention</span>
+      <h3>Demo audio recording/upload</h3>
+      <p>Manually record or select a short synthetic audio file. Care4 validates and encrypts it locally; no transcription, scoring, identification, analysis, or cloning occurs.</p>
+      <a class="button" href="{% url 'customer_demo_audio' %}">{% if interaction.media_record_id %}Review stored sample{% else %}Open audio demo{% endif %}</a>
+    </article>
+    <article>
+      <span class="status-chip">$0.00 · no transaction</span>
+      <h3>Demo payment preview</h3>
+      <p>See a sample pilot plan and confirm it in this browser session. No card details, charge, subscription, receipt, or invoice is created.</p>
+      <a class="button" href="{% url 'customer_demo_payment' %}">{% if plan_selected %}View selected demo plan{% else %}Preview demo plan{% endif %}</a>
+    </article>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="sandbox-title">
+  <h2 id="sandbox-title">Your isolated sandbox</h2>
+  <dl class="metadata-grid">
+    <div><dt>Organization</dt><dd>{{ request.active_organization.display_name }}</dd></div>
+    <div><dt>Recipient</dt><dd>{{ profile.recipient.display_code }}</dd></div>
+    <div><dt>Profile state</dt><dd>{{ profile.get_state_display }} · version {{ profile.version_number }}</dd></div>
+    <div><dt>Purpose-specific consent</dt><dd>{{ readiness.active_consents }} active synthetic grants</dd></div>
+  </dl>
+  <p class="muted">This sandbox is separate from the port-8000 presenter and caregiver demonstration. The audio feature is enabled only in this isolated customer runtime.</p>
+</section>
+{% endblock %}

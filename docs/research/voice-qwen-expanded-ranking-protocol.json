@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "inventoryAmendmentBeforeScoring": {"initialProtocolSha256":"da97f6b660cbb5c3bb076f05fa525870f74eff4ae7744002cfb81bae7daf373d","reason":"Manifest inventory confirmed the prior preference study generated OpenVoice two and experimental six only. Ordinary OpenVoice six was never rendered on these 16 cases. Remove that extra, unavailable comparison before any expanded cosine calculation. Preserve every generated rendition, all four Qwen arms, the candidate inventory and both ranking rules."},
+  "statusAtRegistration": "The four-voice pilot was known. No expanded-reference similarity score or contextual score had been inspected.",
+  "panel": "preference",
+  "sentencesSourceSha256": "505ae94317c19430f7278368a12313ca9211f26f0d22518fc81b369b6c9fecc4",
+  "candidates": ["Kokoro bf_isabella", "Kitten expr-voice-3-f", "Kitten expr-voice-5-f", "Kitten expr-voice-4-f", "Kitten expr-voice-2-m", "Kitten expr-voice-2-f", "Kitten expr-voice-3-m", "Kitten expr-voice-4-m", "Kitten expr-voice-5-m"],
+  "selection": "Keep the four published targets in order. Add every remaining distinct preset from the local Kokoro and Kitten source inventories in archive order. Only bf_isabella is installed for Kokoro. Kitten preset.f32 is byte-identical to expr-voice-2-m. It adds no candidate. Include both Kitten synthesis anchors. Exclude pitch shifts, rate changes, interpolations and generated clones from the reference inventory.",
+  "references": "Reuse the 16 archived source recordings. Render the same four exact English reference sentences for each of the five new Kitten presets with the original seed, phoneme resolver, speed, peak normalization and 16 kHz scoring conversion. Run the same six enrollment prompts through each new preset before rendering its reference sentences. Retain each actual reference and report its digest.",
+  "renditions": ["two", "candidate", "qwentwo", "qwen", "ctxtwo", "ctxsix"],
+  "queries": "Score all 16 existing cases per arm from four target voices and four sentences. Pool the original Qwen pilot and extension. Do not regenerate or select outputs. Missing or duplicate cases invalidate the run.",
+  "primary": "For each rendition, score each candidate by the arithmetic mean of its frozen VoxCeleb ECAPA cosine against that candidate's other three sentences. The intended candidate ranks first only if its score strictly exceeds all eight impostor scores. A tie loses. Compare six minus two within each architecture by rank-one counts and mean intended-minus-nearest-impostor margin. Report gained and lost correct cases and per-speaker totals.",
+  "secondary": "Repeat ranking using only the matching reference sentence. Report natural cross-text reference retrieval for all nine voices. Reference queries may never score their own waveform.",
+  "interpretation": "This is a harder retrospective diagnostic on the same four synthetic targets and utterances. Five extra comparison voices do not increase the number of enrolled speakers or establish human fidelity. No threshold or candidate changes the earlier four-voice result."
+}

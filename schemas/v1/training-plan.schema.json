@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/training-plan.schema.json",
+  "title": "Care4 Human-Approved Training Plan 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "organization_id",
+    "candidate_pseudonymous_id",
+    "care_recipient_pseudonymous_id",
+    "plan_version",
+    "profile_version",
+    "rubric_version",
+    "source_assessment_id",
+    "source_human_reviewed_findings",
+    "modules",
+    "state",
+    "approved_by_pseudonymous_id",
+    "approved_at",
+    "assigned_at",
+    "completed_at",
+    "expires_at",
+    "limitations_acknowledged"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "plan_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "candidate_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "care_recipient_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "plan_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "source_assessment_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "source_human_reviewed_findings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "module_code",
+          "module_version",
+          "status",
+          "completed_at"
+        ],
+        "properties": {
+          "module_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "module_version": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "NOT_STARTED",
+              "IN_PROGRESS",
+              "COMPLETED"
+            ]
+          },
+          "completed_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "APPROVED",
+        "ASSIGNED",
+        "IN_PROGRESS",
+        "COMPLETED",
+        "EXPIRED",
+        "CANCELLED"
+      ]
+    },
+    "approved_by_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "approved_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "assigned_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "completed_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "expires_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "limitations_acknowledged": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "APPROVED",
+              "ASSIGNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "EXPIRED"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approved_by_pseudonymous_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          },
+          "approved_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          },
+          "limitations_acknowledged": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "version": 1,
+  "syntheticOnly": true,
+  "model": "Xenova Wav2Vec2 Base 960h Q4",
+  "modelSha256": "337db946188e4b3d0b4a2641dc30727a4792f70aeb1750f65a20fae471f9f217",
+  "capture": "Original trial WAV reader and production microphone worklet fixture at 48 kHz, returning 16 kHz PCM.",
+  "method": "Replay the pinned recognizer, the original greedy decoder, and the core word aligner with its default reference setting. For extra prompts, compare the greedy transcript to the original exact text rule. Cross-check against the saved ordinary fit results.",
+  "scope": "The replay measures the recognition gate. The saved six-reading fit verifies the total number that also passed acoustic description.",
+  "sources": [
+    {
+      "id": "control",
+      "sourceSha256": "5457a07d8e030cca49873b6e912802f44853b15db266740bb08548ee130272f9",
+      "fit": {
+        "two": {
+          "status": "rendered",
+          "verified": 2,
+          "used": 2
+        },
+        "six": {
+          "status": "rendered",
+          "verified": 5,
+          "used": 5
+        }
+      },
+      "bothCore": true,
+      "eligibleSix": true,
+      "prompts": [
+        {
+          "id": "soundcheck",
+          "file": "control-enroll-0.wav",
+          "sha256": "219ce305cab3ef44daf93cd0bc29f0e0783eeea0acc0ecb5b16be1dcdcffeee3",
+          "expected": "the last task needs more care",
+          "observed": "the last task needs more care",
+          "seconds": 2.641625,
+          "peak": 0.8879954218864441,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": true,
+          "alignedWords": [
+            {
+              "word": "the",
+              "alignment": "exact"
+            },
+            {
+              "word": "last",
+              "alignment": "exact"
+            },
+            {
+              "word": "task",
+              "alignment": "exact"
+            },
+            {
+              "word": "needs",
+              "alignment": "exact"
+            },
+            {
+              "word": "more",
+              "alignment": "exact"
+            },
+            {
+              "word": "care",
+              "alignment": "exact"
+            }
+          ]
+        },
+        {
+          "id": "soundcheck2",
+          "file": "control-enroll-1.wav",
+          "sha256": "6e90ee9d28965b9077b7872a16d692361140ff4780e002d561b75123813e4a31",
+          "expected": "please ask for more time after class",
+          "observed": "please ask for more time after class",
+          "seconds": 3.741625,
+          "peak": 0.897613525390625,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": true,
+          "alignedWords": [
+            {
+              "word": "please",
+              "alignment": "exact"
+            },
+            {
+              "word": "ask",
+              "alignment": "exact"
+            },
+            {
+              "word": "for",
+              "alignment": "exact"
+            },
+            {
+              "word": "more",
+              "alignment": "exact"
+            },
+            {
+              "word": "time",
+              "alignment": "exact"
+            },
+            {
+              "word": "after",
+              "alignment": "exact"
+            },
+            {
+              "word": "class",
+              "alignment": "exact"
+            }
+          ]
+        },
+        {
+          "id": "detail1",
+          "file": "control-enroll-2.wav",
+          "sha256": "bfd8c235175a56af9e5be8580652c422eb58da15ed5e42cd5cfd3452fa3ee41b",
+          "expected": "some warm soup is ready now",
+          "observed": "some warm soup is ready now",
+          "seconds": 3.391625,
+          "peak": 0.8975728154182434,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": true
+        },
+        {
+          "id": "detail2",
+          "file": "control-enroll-3.wav",
+          "sha256": "99844efb8b6886bc5fdb08fca18c2dfa48f1bd8e348375421b4657e21d829fc5",
+          "expected": "could you close the kitchen window",
+          "observed": "could you close the kitchen window",
+          "seconds": 3.291625,
+          "peak": 0.8957061767578125,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": true
+        },
+        {
+          "id": "detail3",
+          "file": "control-enroll-4.wav",
+          "sha256": "79b8b356542b19160e4555bfa119f3e2a897bc9eaa2eb5567768ce4a36807160",
+          "expected": "my shoes feel good today",
+          "observed": "my shoes feel good to day",
+          "seconds": 2.516625,
+          "peak": 0.891357421875,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail4",
+          "file": "control-enroll-5.wav",
+          "sha256": "9af062b3d5f6535649fc9b100a5c99de4805758e6e8058f0775978df716c4c1a",
+          "expected": "we can listen to quiet music",
+          "observed": "we can listen to quiet music",
+          "seconds": 3.366625,
+          "peak": 0.8872222900390625,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "indian",
+      "sourceSha256": "ba8093bfadaf675ac3942b34c1fd9dcb9dc755ba2832bbc7154958c85fcc7624",
+      "fit": {
+        "two": {
+          "status": "fit-rejected",
+          "verified": null,
+          "used": 0
+        },
+        "six": {
+          "status": "fit-rejected",
+          "verified": 0,
+          "used": 0
+        }
+      },
+      "bothCore": false,
+      "eligibleSix": false,
+      "prompts": [
+        {
+          "id": "soundcheck",
+          "file": "indian-enroll-0.wav",
+          "sha256": "515f9f8e254a4fec45a50e677fae133809033ee49ad14f72065a3fc984444d86",
+          "expected": "the last task needs more care",
+          "observed": "the last ask mes more care",
+          "seconds": 2.816625,
+          "peak": 0.8687031865119934,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": false
+        },
+        {
+          "id": "soundcheck2",
+          "file": "indian-enroll-1.wav",
+          "sha256": "731b8409021f569367e30a2610600bcee46ea5c8f69e1291dc96f0b2b877c514",
+          "expected": "please ask for more time after class",
+          "observed": "please ask for more i'm after class",
+          "seconds": 3.541625,
+          "peak": 0.8862762451171875,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": false
+        },
+        {
+          "id": "detail1",
+          "file": "indian-enroll-2.wav",
+          "sha256": "5c4ba17764d7b9d41ba14ccf340b06efcb0397dc5ca9ed08f6eef9d732a3828d",
+          "expected": "some warm soup is ready now",
+          "observed": "some warm soup is reavy now",
+          "seconds": 3.416625,
+          "peak": 0.896514892578125,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail2",
+          "file": "indian-enroll-3.wav",
+          "sha256": "63e0ff556eb83f1eae61c427bfeb1aef27f70c8c72a0ab7f8f804ac25f15ebe5",
+          "expected": "could you close the kitchen window",
+          "observed": "could you close the kitchen winow",
+          "seconds": 2.866625,
+          "peak": 0.8946380615234375,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail3",
+          "file": "indian-enroll-4.wav",
+          "sha256": "f5e23086789594adbb3701f39cde1eba1ae705ad11cc750ee082c3371968734f",
+          "expected": "my shoes feel good today",
+          "observed": "my shoes fill good ale",
+          "seconds": 2.316625,
+          "peak": 0.8987477421760559,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail4",
+          "file": "indian-enroll-5.wav",
+          "sha256": "6940cf53161d33d2766157189c35fc57ea9720fd93505c8a7d745d304d2de8bd",
+          "expected": "we can listen to quiet music",
+          "observed": "we can listen the quiet music",
+          "seconds": 3.516625,
+          "peak": 0.8957112431526184,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "nigerian",
+      "sourceSha256": "2153a943e0a1b29c1ea339410db77642e85ccc59f0bf67aa64f8ab738b90115a",
+      "fit": {
+        "two": {
+          "status": "fit-rejected",
+          "verified": null,
+          "used": 0
+        },
+        "six": {
+          "status": "fit-rejected",
+          "verified": 2,
+          "used": 0
+        }
+      },
+      "bothCore": false,
+      "eligibleSix": false,
+      "prompts": [
+        {
+          "id": "soundcheck",
+          "file": "nigerian-enroll-0.wav",
+          "sha256": "ea8e416976e8273141b87dafb54156e4ffe62623467ac49a3df0428cf0020a49",
+          "expected": "the last task needs more care",
+          "observed": "the last task needs mock are",
+          "seconds": 2.716625,
+          "peak": 0.87127685546875,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": false
+        },
+        {
+          "id": "soundcheck2",
+          "file": "nigerian-enroll-1.wav",
+          "sha256": "075543cf10d9297de22041469123c2864eb4f640a8a3491a8f8305215a884709",
+          "expected": "please ask for more time after class",
+          "observed": "please ask fo ma time after class",
+          "seconds": 3.691625,
+          "peak": 0.8819376826286316,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": false
+        },
+        {
+          "id": "detail1",
+          "file": "nigerian-enroll-2.wav",
+          "sha256": "ca903be7c518f959900caa671a5a1739e6621f13a3a4556d492f923084bd48de",
+          "expected": "some warm soup is ready now",
+          "observed": "some wam soup is ready now",
+          "seconds": 3.366625,
+          "peak": 0.8949076533317566,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail2",
+          "file": "nigerian-enroll-3.wav",
+          "sha256": "27ee77ef8a9bda493c980c5f20c732959209061ee06c45eb6a8c967e86522856",
+          "expected": "could you close the kitchen window",
+          "observed": "could you close the kitchen window",
+          "seconds": 3.166625,
+          "peak": 0.89300537109375,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": true
+        },
+        {
+          "id": "detail3",
+          "file": "nigerian-enroll-4.wav",
+          "sha256": "21f63daaac698f6df0d35d87a735a93fd85da343f6f8113f40d8d6555f063528",
+          "expected": "my shoes feel good today",
+          "observed": "my shoes feel good to day",
+          "seconds": 2.416625,
+          "peak": 0.8879801630973816,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail4",
+          "file": "nigerian-enroll-5.wav",
+          "sha256": "344ee1d6ab759f7107c760df920ed68415cb9913cafb4c1e589ca977b16a1c4a",
+          "expected": "we can listen to quiet music",
+          "observed": "we can listen to quiet music",
+          "seconds": 3.366625,
+          "peak": 0.8980662226676941,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "sourceSha256": "63bd72f1a70ccf3fbdacba521d105a5307d7bbcb73cb57d0806ca8c57e59f0d7",
+      "fit": {
+        "two": {
+          "status": "fit-rejected",
+          "verified": null,
+          "used": 0
+        },
+        "six": {
+          "status": "fit-rejected",
+          "verified": 1,
+          "used": 0
+        }
+      },
+      "bothCore": false,
+      "eligibleSix": false,
+      "prompts": [
+        {
+          "id": "soundcheck",
+          "file": "hong-kong-enroll-0.wav",
+          "sha256": "41ee03aae29ac5e3adf62e8c00f5467c4c321ef33a34de0c6f279f1a9f33089b",
+          "expected": "the last task needs more care",
+          "observed": "de las task meets mall care",
+          "seconds": 2.691625,
+          "peak": 0.8927052617073059,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": false
+        },
+        {
+          "id": "soundcheck2",
+          "file": "hong-kong-enroll-1.wav",
+          "sha256": "9eafb8237b4d9840952ec9f2cebaf468e0a769b5fff53ff1849276fecaf36bc1",
+          "expected": "please ask for more time after class",
+          "observed": "please ask fa ma time after class",
+          "seconds": 3.791625,
+          "peak": 0.852386474609375,
+          "recordingCheck": "passed",
+          "gate": "word-alignment",
+          "passed": false
+        },
+        {
+          "id": "detail1",
+          "file": "hong-kong-enroll-2.wav",
+          "sha256": "8d6075fd5910ebdf04572986a8a2db2fbd1b40f43a6b17085d3241267fc9b48d",
+          "expected": "some warm soup is ready now",
+          "observed": "some wam soup is ready now",
+          "seconds": 3.241625,
+          "peak": 0.8965301513671875,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail2",
+          "file": "hong-kong-enroll-3.wav",
+          "sha256": "f44d70cfb7e500b69f2f42508cbf67c7ef3123cf5e3ef1c458d4ff9ec16fad9b",
+          "expected": "could you close the kitchen window",
+          "observed": "could you close do kitchen window",
+          "seconds": 3.291625,
+          "peak": 0.8928782343864441,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail3",
+          "file": "hong-kong-enroll-4.wav",
+          "sha256": "cf58bf2c61b7fb40ec562ccaad6d55f6f243ff7eb031f70be77801406752ebc2",
+          "expected": "my shoes feel good today",
+          "observed": "my shoes feel good to day",
+          "seconds": 2.641625,
+          "peak": 0.8832244873046875,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": false
+        },
+        {
+          "id": "detail4",
+          "file": "hong-kong-enroll-5.wav",
+          "sha256": "a8a0f922e4a7519e25cfd13b500ee86cbcf0b5fa9bb3018eb932f7436c0f95ba",
+          "expected": "we can listen to quiet music",
+          "observed": "we can listen to quiet music",
+          "seconds": 3.366625,
+          "peak": 0.875762939453125,
+          "recordingCheck": "passed",
+          "gate": "exact-transcript",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "decidingCheck": "Normal synthesis requires both core readings to pass word alignment and acoustic description. Six-reading synthesis also requires at least one verified extra reading. Every experimental source failed both core alignments.",
+  "caveat": "These transcripts measure recognition of hand-edited synthetic pronunciations. They cannot establish how the guard treats real speakers or regional speech.",
+  "summary": {
+    "recordingsPassingAudioCheck": 24,
+    "coreReadingsPassingAlignment": 2,
+    "extraReadingsPassingExactTranscript": 6
+  }
+}

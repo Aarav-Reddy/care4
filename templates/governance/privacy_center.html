@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Privacy center{% endblock %}
+{% block content %}
+<h1>Privacy center</h1>
+<p>Review notices, authority status, purpose-specific grants, revocation, retention, export, and verified deletion without dark patterns.</p>
+<p>{% if can_review_consent %}<a class="button" href="{% url 'governance:consent_create' %}">Create consent draft</a> {% endif %}{% if can_export %}<a href="{% url 'governance:export_request' %}">Request export</a> {% endif %}{% if can_delete %}<a href="{% url 'governance:deletion_request' %}">Request deletion</a> {% endif %}<a href="{% url 'governance:retention_status' %}">Retention status</a>{% if can_audit %} <a href="{% url 'governance:audit_status' %}">Audit-chain status</a>{% endif %}{% if can_manage_recording %} <a href="{% url 'governance:recording_controls' %}">Organization recording controls</a>{% endif %}{% if can_manage_synthetic_speech %} <a href="{% url 'governance:synthetic_speech_controls' %}">Synthetic speech controls</a>{% endif %}</p>
+<h2>Purpose-specific consent and authority</h2>
+{% if consents %}<div class="table-scroll"><table><thead><tr><th>Purpose</th><th>Status</th><th>Authority review</th><th>Notice</th><th>Action</th></tr></thead><tbody>{% for grant in consents %}<tr><td>{{ grant.get_purpose_display }}</td><td>{{ grant.get_status_display }}</td><td>{{ grant.get_authority_status_display }}</td><td>{{ grant.notice_version }}</td><td><a href="{% url 'governance:consent_review' grant.id %}">{% if can_review_consent %}Review{% else %}View{% endif %}</a>{% if can_review_consent and grant.status == 'ACTIVE' %}<form method="post" action="{% url 'governance:consent_revoke' grant.id %}">{% csrf_token %}<button class="danger" type="submit">Revoke future use</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>No consent grants.</p>{% endif %}
+<h2>Exports</h2>
+{% if exports %}<ul>{% for item in exports %}<li>{{ item.created_at }} · {{ item.status }}{% if can_export and item.status == 'REQUESTED' %} · <form method="post" action="{% url 'governance:export_generate' item.id %}">{% csrf_token %}<button type="submit">Review and generate</button></form>{% elif can_export and item.status == 'READY' %} · <a href="{% url 'governance:export_download' item.id %}">Download sensitive JSON</a>{% endif %}</li>{% endfor %}</ul>{% else %}<p>No export requests.</p>{% endif %}
+<h2>Deletion requests</h2>
+{% if deletions %}<ul>{% for item in deletions %}<li>{{ item.created_at }} · {{ item.get_state_display }}{% if can_delete %} · <a href="{% url 'governance:deletion_review' item.id %}">Review result</a>{% endif %}</li>{% endfor %}</ul>{% else %}<p>No deletion requests.</p>{% endif %}
+{% endblock %}

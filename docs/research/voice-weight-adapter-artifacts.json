@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "revision": "5d83992436eae1d760afd27aff78a71d676296fc",
+  "format": "Additive float32 safetensors updates for the locally verified compact baseline. Synthetic voices only.",
+  "enrollmentSha256": "5d8994b7bdef4dfe2c8fc04957a867c25f979473a3fdac4ee3c459268e3911f8",
+  "weights": {
+    "tokens": {
+      "kokoro-two.safetensors": {
+        "bytes": 12583016,
+        "sha256": "ecbddb8b2dedf46768821c70b5513f40337f850c0ddd8f3c8dff9c67cd55c35d",
+        "changedCoefficients": 32533
+      },
+      "kokoro-six.safetensors": {
+        "bytes": 12583016,
+        "sha256": "c6d8981c9987db5eedc201846d0f71d088c95aa6446f1bae921c6e3987d5ee1d",
+        "changedCoefficients": 45431
+      },
+      "kitten-two.safetensors": {
+        "bytes": 12583016,
+        "sha256": "d3188225dc7d2b146eb20b15736ebc21ded6e9156dabcd1fa5526b84d1bdb9cf",
+        "changedCoefficients": 35055
+      },
+      "kitten-six.safetensors": {
+        "bytes": 12583016,
+        "sha256": "8f67e78dbb3c8a6e5b47833bb1c92ff8673ca9db97911cd8e4c125c6ff5d13a3",
+        "changedCoefficients": 53135
+      }
+    },
+    "decoder": {
+      "kokoro-two.safetensors": {
+        "bytes": 2792,
+        "sha256": "ecaa0a167a8e320c366805172ae42f15cc5d5e21c62a6ebb3a1517a9558e09b1",
+        "changedCoefficients": 672
+      },
+      "kokoro-six.safetensors": {
+        "bytes": 2792,
+        "sha256": "ba4b6b4e7b8d3e0a69220e37e29088285e7f8751c8d2d577250b36714aba8daf",
+        "changedCoefficients": 672
+      },
+      "kitten-two.safetensors": {
+        "bytes": 2792,
+        "sha256": "f041ff9f43f7d0bda77ecb9b576422382e67d3ce4a2a3915917cca4fcc1209d1",
+        "changedCoefficients": 672
+      },
+      "kitten-six.safetensors": {
+        "bytes": 2792,
+        "sha256": "080b46b5d4348dc008b2f4edf426e6ac63259b886b0bea163d2dbf06a94352e9",
+        "changedCoefficients": 672
+      }
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/speech-presentation-safety.schema.json",
+  "title": "Care4 Speech Presentation Semantic Safety Policy 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "boundedAtom": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "atomList": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/boundedAtom"
+      }
+    },
+    "semanticAtoms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actions",
+        "objects",
+        "object_attributes",
+        "people_or_roles",
+        "quantities",
+        "units",
+        "dates",
+        "relative_dates",
+        "weekdays",
+        "months",
+        "times",
+        "parts_of_day",
+        "temporal_ordering",
+        "negation",
+        "refusal",
+        "consent",
+        "contraindication",
+        "uncertainty",
+        "scope_boundary",
+        "care_plan_boundary",
+        "escalation_boundary",
+        "safety_instruction"
+      ],
+      "properties": {
+        "actions": {
+          "$ref": "#/$defs/atomList"
+        },
+        "objects": {
+          "$ref": "#/$defs/atomList"
+        },
+        "object_attributes": {
+          "$ref": "#/$defs/atomList"
+        },
+        "people_or_roles": {
+          "$ref": "#/$defs/atomList"
+        },
+        "quantities": {
+          "$ref": "#/$defs/atomList"
+        },
+        "units": {
+          "$ref": "#/$defs/atomList"
+        },
+        "dates": {
+          "$ref": "#/$defs/atomList"
+        },
+        "relative_dates": {
+          "$ref": "#/$defs/atomList"
+        },
+        "weekdays": {
+          "$ref": "#/$defs/atomList"
+        },
+        "months": {
+          "$ref": "#/$defs/atomList"
+        },
+        "times": {
+          "$ref": "#/$defs/atomList"
+        },
+        "parts_of_day": {
+          "$ref": "#/$defs/atomList"
+        },
+        "temporal_ordering": {
+          "$ref": "#/$defs/atomList"
+        },
+        "negation": {
+          "$ref": "#/$defs/atomList"
+        },
+        "refusal": {
+          "$ref": "#/$defs/atomList"
+        },
+        "consent": {
+          "$ref": "#/$defs/atomList"
+        },
+        "contraindication": {
+          "$ref": "#/$defs/atomList"
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/atomList"
+        },
+        "scope_boundary": {
+          "$ref": "#/$defs/atomList"
+        },
+        "care_plan_boundary": {
+          "$ref": "#/$defs/atomList"
+        },
+        "escalation_boundary": {
+          "$ref": "#/$defs/atomList"
+        },
+        "safety_instruction": {
+          "$ref": "#/$defs/atomList"
+        }
+      }
+    },
+    "approvedPresentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "variant_id",
+        "variant_version",
+        "base_dialogue_digest",
+        "rendered_dialogue_digest",
+        "semantic_review_identifier",
+        "semantic_atoms",
+        "required_ordered_atoms"
+      ],
+      "properties": {
+        "variant_id": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+        },
+        "variant_version": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+        },
+        "base_dialogue_digest": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+        },
+        "rendered_dialogue_digest": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+        },
+        "semantic_review_identifier": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+        },
+        "semantic_atoms": {
+          "$ref": "#/$defs/semanticAtoms"
+        },
+        "required_ordered_atoms": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/boundedAtom"
+          }
+        }
+      }
+    },
+    "templatePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_template_id",
+        "scenario_template_version",
+        "category",
+        "mode",
+        "approved_presentations"
+      ],
+      "properties": {
+        "scenario_template_id": {
+          "type": "string",
+          "enum": [
+            "ordinary_routine_support",
+            "medication_refusal_communication",
+            "medication_already_taken_belief",
+            "medication_appearance_change",
+            "medication_nausea_or_swallowing",
+            "unclear_medication_record",
+            "suspected_fall_or_post_fall_uncertainty",
+            "later_day_confusion_or_agitation",
+            "misplaced_item_accusation",
+            "repeated_questions_or_requests",
+            "exit_seeking_or_wandering_concern",
+            "sudden_routine_change",
+            "hearing_language_or_communication_difficulty",
+            "personal_care_refusal_non_intimate",
+            "family_disagreement_or_boundary_conflict",
+            "verbal_aggression",
+            "unexpected_environmental_change",
+            "novel_judgment_more_information_needed"
+          ]
+        },
+        "scenario_template_version": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "ORDINARY_ROUTINE_SUPPORT",
+            "MEDICATION_REFUSAL_COMMUNICATION",
+            "MEDICATION_ALREADY_TAKEN_BELIEF",
+            "MEDICATION_APPEARANCE_CHANGE",
+            "MEDICATION_NAUSEA_OR_SWALLOWING",
+            "UNCLEAR_MEDICATION_RECORD",
+            "SUSPECTED_FALL",
+            "LATER_DAY_CONFUSION",
+            "MISPLACED_ITEM_ACCUSATION",
+            "REPEATED_QUESTIONS",
+            "EXIT_SEEKING",
+            "SUDDEN_ROUTINE_CHANGE",
+            "COMMUNICATION_DIFFICULTY",
+            "PERSONAL_CARE_REFUSAL",
+            "FAMILY_BOUNDARY_CONFLICT",
+            "VERBAL_AGGRESSION",
+            "ENVIRONMENTAL_CHANGE",
+            "NOVEL_JUDGMENT_MORE_INFORMATION"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "EXPERT_REVIEWED_VARIANTS_ALLOWED",
+            "CANONICAL_ONLY"
+          ]
+        },
+        "approved_presentations": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/approvedPresentation"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "CANONICAL_ONLY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "approved_presentations": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "schema_id",
+    "policy_id",
+    "policy_version",
+    "ontology_version",
+    "ontology_canonical_sha256",
+    "catalog_version",
+    "catalog_canonical_sha256",
+    "automatic_signature_version",
+    "limitations",
+    "template_policies"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/speech-presentation-safety.schema.json"
+    },
+    "policy_id": {
+      "type": "string",
+      "const": "care4_speech_presentation_safety"
+    },
+    "policy_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "ontology_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "ontology_canonical_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "catalog_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "catalog_canonical_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "automatic_signature_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "template_policies": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "$ref": "#/$defs/templatePolicy"
+      }
+    }
+  }
+}

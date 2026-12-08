@@ -1,0 +1,2737 @@
+{
+  "design": "Synthetic, three public voices, four held-out texts, two and six input readings.",
+  "speakers": [
+    "Kokoro Isabella",
+    "Kitten mixture 0.81 at minus three semitones",
+    "Kitten expr-voice-3-m"
+  ],
+  "sentences": [
+    "Leave the green coat on the chair.",
+    "I would like to rest before lunch.",
+    "Do not move my red bag.",
+    "Can you bring the phone upstairs?"
+  ],
+  "enrollmentPrompts": {
+    "soundcheck": "The last task needs more care.",
+    "soundcheck2": "Please ask for more time after class.",
+    "detail1": "Some warm soup is ready now.",
+    "detail2": "Could you close the kitchen window?",
+    "detail3": "My shoes feel good today.",
+    "detail4": "We can listen to quiet music."
+  },
+  "enrollments": [
+    {
+      "speaker": 0,
+      "kind": "two",
+      "accepted": true,
+      "details": null
+    },
+    {
+      "speaker": 0,
+      "kind": "six",
+      "accepted": true,
+      "details": {
+        "submitted": 6,
+        "verified": 5,
+        "used": 5
+      }
+    },
+    {
+      "speaker": 1,
+      "kind": "two",
+      "accepted": true,
+      "details": null
+    },
+    {
+      "speaker": 1,
+      "kind": "six",
+      "accepted": true,
+      "details": {
+        "submitted": 6,
+        "verified": 5,
+        "used": 5
+      }
+    },
+    {
+      "speaker": 2,
+      "kind": "two",
+      "accepted": true,
+      "details": null
+    },
+    {
+      "speaker": 2,
+      "kind": "six",
+      "accepted": true,
+      "details": {
+        "submitted": 6,
+        "verified": 5,
+        "used": 5
+      }
+    }
+  ],
+  "clipOrder": [
+    "stock/-1/0",
+    "stock/-1/1",
+    "stock/-1/2",
+    "stock/-1/3",
+    "reference/0/0",
+    "reference/0/1",
+    "reference/0/2",
+    "reference/0/3",
+    "two/0/0",
+    "two/0/1",
+    "two/0/2",
+    "two/0/3",
+    "six/0/0",
+    "six/0/1",
+    "six/0/2",
+    "six/0/3",
+    "reference/1/0",
+    "reference/1/1",
+    "reference/1/2",
+    "reference/1/3",
+    "two/1/0",
+    "two/1/1",
+    "two/1/2",
+    "two/1/3",
+    "six/1/0",
+    "six/1/1",
+    "six/1/2",
+    "six/1/3",
+    "reference/2/0",
+    "reference/2/1",
+    "reference/2/2",
+    "reference/2/3",
+    "two/2/0",
+    "two/2/1",
+    "two/2/2",
+    "two/2/3",
+    "six/2/0",
+    "six/2/1",
+    "six/2/2",
+    "six/2/3"
+  ],
+  "plannedSentencesPerMode": 12,
+  "measurement": "Higher cosine is closer. Lower acoustic error is closer.",
+  "proxyDescription": "Frozen CommonAccent ECAPA accent representation. It was trained for accent groups and cannot validate speaker identity.",
+  "independentAccentProxy": {
+    "referenceControl": {
+      "trials": 36,
+      "correct": 34,
+      "meanSameVoiceDifferentText": 0.7493575447135501,
+      "meanWrongVoiceDifferentText": 0.23154319034074433
+    },
+    "summary": {
+      "stock": {
+        "completed": 12,
+        "planned": 12,
+        "meanMatched": 0.5032520125823794,
+        "meanWrong": null,
+        "matchedBeatsWrong": 0,
+        "pairComparisons": 0,
+        "rankedFirst": 0,
+        "threeWayComparisons": 0
+      },
+      "two": {
+        "completed": 12,
+        "planned": 12,
+        "meanMatched": 0.5792749195049206,
+        "meanWrong": 0.48461731276862946,
+        "matchedBeatsWrong": 20,
+        "pairComparisons": 24,
+        "rankedFirst": 9,
+        "threeWayComparisons": 12
+      },
+      "six": {
+        "completed": 12,
+        "planned": 12,
+        "meanMatched": 0.5778161684672037,
+        "meanWrong": 0.49115877427781623,
+        "matchedBeatsWrong": 17,
+        "pairComparisons": 24,
+        "rankedFirst": 8,
+        "threeWayComparisons": 12
+      }
+    },
+    "pairedChangeFromTwoToSix": {
+      "clips": 12,
+      "improved": 6,
+      "meanCosineGain": -0.0014587510377168655
+    },
+    "cases": [
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 0,
+        "matched": 0.058334365487098694,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 1,
+        "matched": -0.026700738817453384,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 2,
+        "matched": -0.0007758484571240842,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 3,
+        "matched": -0.22308510541915894,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 0,
+        "matched": 0.8348066806793213,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 1,
+        "matched": 0.8077070116996765,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 2,
+        "matched": 0.8325993418693542,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 3,
+        "matched": 0.8208774924278259,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 0,
+        "matched": 0.7519184350967407,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 1,
+        "matched": 0.8059940338134766,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 2,
+        "matched": 0.7078520655632019,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 3,
+        "matched": 0.6694964170455933,
+        "wrong": []
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 0,
+        "matched": 0.1799621284008026,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.1373526006937027
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.2529228925704956
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 1,
+        "matched": -0.12543074786663055,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.043586574494838715
+          },
+          {
+            "speaker": 2,
+            "cosine": -0.041132934391498566
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 2,
+        "matched": 0.16805636882781982,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.08100328594446182
+          },
+          {
+            "speaker": 2,
+            "cosine": -0.0077583338133990765
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 3,
+        "matched": -0.10474004596471786,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": -0.07881101220846176
+          },
+          {
+            "speaker": 2,
+            "cosine": -0.16324815154075623
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 0,
+        "matched": 0.8990934491157532,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.713071882724762
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.7831272482872009
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 1,
+        "matched": 0.9135832786560059,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7791663408279419
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.7780441641807556
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 2,
+        "matched": 0.9266544580459595,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.6419820785522461
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.7659003138542175
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 3,
+        "matched": 0.9035176038742065,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7593199014663696
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.7362480163574219
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 0,
+        "matched": 0.81410813331604,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7235596776008606
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.7589088678359985
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 1,
+        "matched": 0.8521196842193604,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7189477682113647
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.7585368156433105
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 2,
+        "matched": 0.7058850526809692,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.6247011423110962
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.6406391263008118
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 3,
+        "matched": 0.818489670753479,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.6179840564727783
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.6067631840705872
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 0,
+        "matched": 0.1341647207736969,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.20147939026355743
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.17811889946460724
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 1,
+        "matched": -0.1079569011926651,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.05199577286839485
+          },
+          {
+            "speaker": 2,
+            "cosine": -0.06549680978059769
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 2,
+        "matched": 0.09243051707744598,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.12376511096954346
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.24683523178100586
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 3,
+        "matched": -0.08448189496994019,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": -0.0471491739153862
+          },
+          {
+            "speaker": 2,
+            "cosine": -0.18567487597465515
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 0,
+        "matched": 0.9114429950714111,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7582656741142273
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.8044110536575317
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 1,
+        "matched": 0.9111929535865784,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7444478869438171
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.7627123594284058
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 2,
+        "matched": 0.9196303486824036,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.6628503799438477
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.6399888396263123
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 3,
+        "matched": 0.8998878002166748,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7793182134628296
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.7180757522583008
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 0,
+        "matched": 0.8711110949516296,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7230863571166992
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.7636823654174805
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 1,
+        "matched": 0.8401482105255127,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.7293156385421753
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.7472043037414551
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 2,
+        "matched": 0.7218140959739685,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.6002410650253296
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.6353400349617004
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 3,
+        "matched": 0.824410080909729,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.619960367679596
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.5950367450714111
+          }
+        ]
+      }
+    ],
+    "crossText": {
+      "summary": {
+        "stock": {
+          "trials": 12,
+          "planned": 12,
+          "rankedFirst": 4,
+          "meanMatched": 0.4519752021361556,
+          "meanWrong": 0.4519752021361558,
+          "meanMargin": -0.28516027440006536
+        },
+        "two": {
+          "trials": 12,
+          "planned": 12,
+          "rankedFirst": 5,
+          "meanMatched": 0.4962744063749496,
+          "meanWrong": 0.4377292292200663,
+          "meanMargin": -0.18640030457431236
+        },
+        "six": {
+          "trials": 12,
+          "planned": 12,
+          "rankedFirst": 5,
+          "meanMatched": 0.4840675345363303,
+          "meanWrong": 0.441450687698509,
+          "meanMargin": -0.1842690175140483
+        }
+      },
+      "cases": [
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 0,
+          "matched": -0.15420500189065933,
+          "wrong": [
+            0.7981328964233398,
+            0.6675777236620585
+          ],
+          "margin": -0.9523378983139992
+        },
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 1,
+          "matched": 0.01573750687142213,
+          "wrong": [
+            0.8011307915051779,
+            0.6110557317733765
+          ],
+          "margin": -0.7853932846337557
+        },
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 2,
+          "matched": -0.046423698465029396,
+          "wrong": [
+            0.7724806666374207,
+            0.6735815207163492
+          ],
+          "margin": -0.81890436510245
+        },
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 3,
+          "matched": -0.11273269231120746,
+          "wrong": [
+            0.7525550524393717,
+            0.6448119282722473
+          ],
+          "margin": -0.8652877447505791
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 0,
+          "matched": 0.7981328964233398,
+          "wrong": [
+            -0.15420500189065933,
+            0.6675777236620585
+          ],
+          "margin": 0.13055517276128137
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 1,
+          "matched": 0.8011307915051779,
+          "wrong": [
+            0.01573750687142213,
+            0.6110557317733765
+          ],
+          "margin": 0.1900750597318014
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 2,
+          "matched": 0.7724806666374207,
+          "wrong": [
+            -0.046423698465029396,
+            0.6735815207163492
+          ],
+          "margin": 0.09889914592107141
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 3,
+          "matched": 0.7525550524393717,
+          "wrong": [
+            -0.11273269231120746,
+            0.6448119282722473
+          ],
+          "margin": 0.1077431241671244
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 0,
+          "matched": 0.6675777236620585,
+          "wrong": [
+            -0.15420500189065933,
+            0.7981328964233398
+          ],
+          "margin": -0.13055517276128137
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 1,
+          "matched": 0.6110557317733765,
+          "wrong": [
+            0.01573750687142213,
+            0.8011307915051779
+          ],
+          "margin": -0.1900750597318014
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 2,
+          "matched": 0.6735815207163492,
+          "wrong": [
+            -0.046423698465029396,
+            0.7724806666374207
+          ],
+          "margin": -0.09889914592107141
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 3,
+          "matched": 0.6448119282722473,
+          "wrong": [
+            -0.11273269231120746,
+            0.7525550524393717
+          ],
+          "margin": -0.1077431241671244
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 0,
+          "matched": -0.05468516734739145,
+          "wrong": [
+            0.6632195909818014,
+            0.623302161693573
+          ],
+          "margin": -0.7179047583291929
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 1,
+          "matched": -0.008658461272716522,
+          "wrong": [
+            0.7326022386550903,
+            0.5517304142316183
+          ],
+          "margin": -0.7412606999278069
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 2,
+          "matched": 0.07739601035912831,
+          "wrong": [
+            0.634397010008494,
+            0.606984814008077
+          ],
+          "margin": -0.5570009996493657
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 3,
+          "matched": -0.08750412333756685,
+          "wrong": [
+            0.6439814964930216,
+            0.5465761125087738
+          ],
+          "margin": -0.7314856198305885
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 0,
+          "matched": 0.8290335536003113,
+          "wrong": [
+            -0.043658640856544174,
+            0.6718230644861857
+          ],
+          "margin": 0.1572104891141256
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 1,
+          "matched": 0.8523053526878357,
+          "wrong": [
+            0.10993875797915582,
+            0.6418257157007853
+          ],
+          "margin": 0.2104796369870504
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 2,
+          "matched": 0.8510318795839945,
+          "wrong": [
+            0.00459800660610199,
+            0.6646495262781779
+          ],
+          "margin": 0.18638235330581665
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 3,
+          "matched": 0.821876605351766,
+          "wrong": [
+            0.029086296757062275,
+            0.6255632440249125
+          ],
+          "margin": 0.1963133613268535
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 0,
+          "matched": 0.7245653669039408,
+          "wrong": [
+            0.031164574747284252,
+            0.7307684421539307
+          ],
+          "margin": -0.0062030752499898645
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 1,
+          "matched": 0.6312998334566752,
+          "wrong": [
+            0.022167835384607315,
+            0.7665259639422098
+          ],
+          "margin": -0.13522613048553467
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 2,
+          "matched": 0.5913717349370321,
+          "wrong": [
+            -0.06936983826259772,
+            0.6968853076299032
+          ],
+          "margin": -0.1055135726928711
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 3,
+          "matched": 0.7272602915763855,
+          "wrong": [
+            -0.09911552490666509,
+            0.7198549310366312
+          ],
+          "margin": 0.007405360539754269
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 0,
+          "matched": -0.09253212933739026,
+          "wrong": [
+            0.6984278361002604,
+            0.6153843800226847
+          ],
+          "margin": -0.7909599654376507
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 1,
+          "matched": -0.03324117759863535,
+          "wrong": [
+            0.7068323095639547,
+            0.5566767056783041
+          ],
+          "margin": -0.74007348716259
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 2,
+          "matched": 0.05473618054141601,
+          "wrong": [
+            0.646827499071757,
+            0.6037370959917704
+          ],
+          "margin": -0.5920913185303409
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 3,
+          "matched": -0.05465796155234178,
+          "wrong": [
+            0.648807148138682,
+            0.5549914737542471
+          ],
+          "margin": -0.7034651096910238
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 0,
+          "matched": 0.8524421453475952,
+          "wrong": [
+            0.010821172346671423,
+            0.6600385904312134
+          ],
+          "margin": 0.19240355491638184
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 1,
+          "matched": 0.8513125975926717,
+          "wrong": [
+            0.1340212430804968,
+            0.6450608968734741
+          ],
+          "margin": 0.20625170071919763
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 2,
+          "matched": 0.8380972941716512,
+          "wrong": [
+            0.04172880140443643,
+            0.6375586986541748
+          ],
+          "margin": 0.20053859551747644
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 3,
+          "matched": 0.8169969121615092,
+          "wrong": [
+            0.06663005249962832,
+            0.6137607296307882
+          ],
+          "margin": 0.20323618253072095
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 0,
+          "matched": 0.7475266059239706,
+          "wrong": [
+            -0.03278646990656853,
+            0.7572206656138102
+          ],
+          "margin": -0.009694059689839607
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 1,
+          "matched": 0.5989780227343241,
+          "wrong": [
+            -0.012405415996909142,
+            0.7410859068234762
+          ],
+          "margin": -0.1421078840891521
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 2,
+          "matched": 0.5051841338475546,
+          "wrong": [
+            0.13670081769426665,
+            0.5650750994682312
+          ],
+          "margin": -0.05989096562067664
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 3,
+          "matched": 0.7239677906036377,
+          "wrong": [
+            -0.1007219764093558,
+            0.6993432442347208
+          ],
+          "margin": 0.024624546368916866
+        }
+      ],
+      "pairedChangeFromTwoToSix": {
+        "trials": 12,
+        "improvedMargin": 7,
+        "meanMarginGain": 0.002131287060264081
+      }
+    }
+  },
+  "independentSpeakerVerification": {
+    "referenceControl": {
+      "trials": 36,
+      "correct": 36,
+      "meanSameVoiceDifferentText": 0.7428311241997613,
+      "meanWrongVoiceDifferentText": 0.1297751197901865
+    },
+    "summary": {
+      "stock": {
+        "completed": 12,
+        "planned": 12,
+        "meanMatched": 0.2534121535718441,
+        "meanWrong": null,
+        "matchedBeatsWrong": 0,
+        "pairComparisons": 0,
+        "rankedFirst": 0,
+        "threeWayComparisons": 0
+      },
+      "two": {
+        "completed": 12,
+        "planned": 12,
+        "meanMatched": 0.4936195897559325,
+        "meanWrong": 0.21159174813268086,
+        "matchedBeatsWrong": 24,
+        "pairComparisons": 24,
+        "rankedFirst": 12,
+        "threeWayComparisons": 12
+      },
+      "six": {
+        "completed": 12,
+        "planned": 12,
+        "meanMatched": 0.5160710302491983,
+        "meanWrong": 0.2274132437693576,
+        "matchedBeatsWrong": 24,
+        "pairComparisons": 24,
+        "rankedFirst": 12,
+        "threeWayComparisons": 12
+      }
+    },
+    "pairedChangeFromTwoToSix": {
+      "clips": 12,
+      "improved": 9,
+      "meanCosineGain": 0.02245144049326579
+    },
+    "cases": [
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 0,
+        "matched": 0.18391725420951843,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 1,
+        "matched": 0.16002048552036285,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 2,
+        "matched": 0.19476637244224548,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 0,
+        "text": 3,
+        "matched": 0.2088388204574585,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 0,
+        "matched": 0.34070223569869995,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 1,
+        "matched": 0.3209700286388397,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 2,
+        "matched": 0.19649529457092285,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 1,
+        "text": 3,
+        "matched": 0.33246907591819763,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 0,
+        "matched": 0.23604081571102142,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 1,
+        "matched": 0.3155600130558014,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 2,
+        "matched": 0.23512588441371918,
+        "wrong": []
+      },
+      {
+        "kind": "stock",
+        "speaker": 2,
+        "text": 3,
+        "matched": 0.3160395622253418,
+        "wrong": []
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 0,
+        "matched": 0.23326393961906433,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.12192211300134659
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.09965099394321442
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 1,
+        "matched": 0.4599590301513672,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.276174396276474
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.017222395166754723
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 2,
+        "matched": 0.19926701486110687,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.18324878811836243
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.020222824066877365
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 0,
+        "text": 3,
+        "matched": 0.29571765661239624,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.11050557345151901
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.04682857170701027
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 0,
+        "matched": 0.7248319387435913,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.42540112137794495
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.30828678607940674
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 1,
+        "matched": 0.7190248966217041,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.3719973862171173
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.27026113867759705
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 2,
+        "matched": 0.64072585105896,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.3299414813518524
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.18787868320941925
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 1,
+        "text": 3,
+        "matched": 0.7607234716415405,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.38554948568344116
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.21964053809642792
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 0,
+        "matched": 0.4343453049659729,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.27747729420661926
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.23166941106319427
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 1,
+        "matched": 0.5172438621520996,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.24779823422431946
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.22371208667755127
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 2,
+        "matched": 0.33142390847206116,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.14219804108142853
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.12256652116775513
+          }
+        ]
+      },
+      {
+        "kind": "two",
+        "speaker": 2,
+        "text": 3,
+        "matched": 0.6069082021713257,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.2395269274711609
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.21852116286754608
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 0,
+        "matched": 0.26055195927619934,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.07152295857667923
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.18518637120723724
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 1,
+        "matched": 0.3917463421821594,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.2603285312652588
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.09214846789836884
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 2,
+        "matched": 0.2103172093629837,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.1213405653834343
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.0819665789604187
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 0,
+        "text": 3,
+        "matched": 0.3221168518066406,
+        "wrong": [
+          {
+            "speaker": 1,
+            "cosine": 0.06337873637676239
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.046795930713415146
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 0,
+        "matched": 0.7721023559570312,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.3979978859424591
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.27927178144454956
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 1,
+        "matched": 0.7308337688446045,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.4424864649772644
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.3296782672405243
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 2,
+        "matched": 0.5785422325134277,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.3666413128376007
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.18261051177978516
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 1,
+        "text": 3,
+        "matched": 0.7891850471496582,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.472786545753479
+          },
+          {
+            "speaker": 2,
+            "cosine": 0.21831057965755463
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 0,
+        "matched": 0.6002107262611389,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.29263564944267273
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.2064785361289978
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 1,
+        "matched": 0.5802580714225769,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.2664429247379303
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.21820978820323944
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 2,
+        "matched": 0.39765775203704834,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.18669331073760986
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.16848596930503845
+          }
+        ]
+      },
+      {
+        "kind": "six",
+        "speaker": 2,
+        "text": 3,
+        "matched": 0.5593300461769104,
+        "wrong": [
+          {
+            "speaker": 0,
+            "cosine": 0.3009510040283203
+          },
+          {
+            "speaker": 1,
+            "cosine": 0.20556917786598206
+          }
+        ]
+      }
+    ],
+    "crossText": {
+      "summary": {
+        "stock": {
+          "trials": 12,
+          "planned": 12,
+          "rankedFirst": 4,
+          "meanMatched": 0.22378945661087832,
+          "meanWrong": 0.22378945661087835,
+          "meanMargin": -0.024354147621326983
+        },
+        "two": {
+          "trials": 12,
+          "planned": 12,
+          "rankedFirst": 9,
+          "meanMatched": 0.4182667558391889,
+          "meanWrong": 0.17903432557876742,
+          "meanMargin": 0.17834215694003633
+        },
+        "six": {
+          "trials": 12,
+          "planned": 12,
+          "rankedFirst": 8,
+          "meanMatched": 0.43402386415335864,
+          "meanWrong": 0.19194366803599727,
+          "meanMargin": 0.17997008913920984
+        }
+      },
+      "cases": [
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 0,
+          "matched": 0.19663634399573007,
+          "wrong": [
+            0.27749178806940716,
+            0.2259922375281652
+          ],
+          "margin": -0.08085544407367709
+        },
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 1,
+          "matched": 0.1304439182082812,
+          "wrong": [
+            0.28176918625831604,
+            0.23387655119101206
+          ],
+          "margin": -0.15132526805003485
+        },
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 2,
+          "matched": 0.1743806799252828,
+          "wrong": [
+            0.2169749140739441,
+            0.22371602555116019
+          ],
+          "margin": -0.04933534562587738
+        },
+        {
+          "kind": "stock",
+          "speaker": 0,
+          "text": 3,
+          "matched": 0.23484397927920023,
+          "wrong": [
+            0.243770162264506,
+            0.24557769298553467
+          ],
+          "margin": -0.010733713706334441
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 0,
+          "matched": 0.27749178806940716,
+          "wrong": [
+            0.19663634399573007,
+            0.2259922375281652
+          ],
+          "margin": 0.05149955054124197
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 1,
+          "matched": 0.28176918625831604,
+          "wrong": [
+            0.1304439182082812,
+            0.23387655119101206
+          ],
+          "margin": 0.047892635067303985
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 2,
+          "matched": 0.2169749140739441,
+          "wrong": [
+            0.1743806799252828,
+            0.22371602555116019
+          ],
+          "margin": -0.006741111477216094
+        },
+        {
+          "kind": "stock",
+          "speaker": 1,
+          "text": 3,
+          "matched": 0.243770162264506,
+          "wrong": [
+            0.23484397927920023,
+            0.24557769298553467
+          ],
+          "margin": -0.001807530721028655
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 0,
+          "matched": 0.2259922375281652,
+          "wrong": [
+            0.19663634399573007,
+            0.27749178806940716
+          ],
+          "margin": -0.05149955054124197
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 1,
+          "matched": 0.23387655119101206,
+          "wrong": [
+            0.1304439182082812,
+            0.28176918625831604
+          ],
+          "margin": -0.047892635067303985
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 2,
+          "matched": 0.22371602555116019,
+          "wrong": [
+            0.1743806799252828,
+            0.2169749140739441
+          ],
+          "margin": 0.006741111477216094
+        },
+        {
+          "kind": "stock",
+          "speaker": 2,
+          "text": 3,
+          "matched": 0.24557769298553467,
+          "wrong": [
+            0.23484397927920023,
+            0.243770162264506
+          ],
+          "margin": 0.001807530721028655
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 0,
+          "matched": 0.29577194650967914,
+          "wrong": [
+            0.3970688382784526,
+            0.2582366168498993
+          ],
+          "margin": -0.10129689176877343
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 1,
+          "matched": 0.3507920304934184,
+          "wrong": [
+            0.32503044605255127,
+            0.21418130894502005
+          ],
+          "margin": 0.025761584440867125
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 2,
+          "matched": 0.21094700197378793,
+          "wrong": [
+            0.26603347063064575,
+            0.1483035832643509
+          ],
+          "margin": -0.05508646865685782
+        },
+        {
+          "kind": "two",
+          "speaker": 0,
+          "text": 3,
+          "matched": 0.22770445048809052,
+          "wrong": [
+            0.3577362100283305,
+            0.18469599882761636
+          ],
+          "margin": -0.13003175954024
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 0,
+          "matched": 0.5818352699279785,
+          "wrong": [
+            0.12768996755282083,
+            0.2018181582291921
+          ],
+          "margin": 0.3800171116987864
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 1,
+          "matched": 0.6093109846115112,
+          "wrong": [
+            0.22271201014518738,
+            0.18665310740470886
+          ],
+          "margin": 0.38659897446632385
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 2,
+          "matched": 0.5187052488327026,
+          "wrong": [
+            0.11646327376365662,
+            0.09420938044786453
+          ],
+          "margin": 0.402241975069046
+        },
+        {
+          "kind": "two",
+          "speaker": 1,
+          "text": 3,
+          "matched": 0.6558654109636942,
+          "wrong": [
+            0.0753225836281975,
+            0.17289129396279654
+          ],
+          "margin": 0.48297411700089765
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 0,
+          "matched": 0.3852352499961853,
+          "wrong": [
+            0.05804745356241862,
+            0.2092140962680181
+          ],
+          "margin": 0.1760211537281672
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 1,
+          "matched": 0.39806830883026123,
+          "wrong": [
+            -0.0034188016628225646,
+            0.20689899226029715
+          ],
+          "margin": 0.19116931656996408
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 2,
+          "matched": 0.328198105096817,
+          "wrong": [
+            0.029578376561403275,
+            0.22290784120559692
+          ],
+          "margin": 0.10529026389122009
+        },
+        {
+          "kind": "two",
+          "speaker": 2,
+          "text": 3,
+          "matched": 0.45676706234614056,
+          "wrong": [
+            0.044229051719109215,
+            0.18032055596510568
+          ],
+          "margin": 0.27644650638103485
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 0,
+          "matched": 0.2963521083196004,
+          "wrong": [
+            0.3832134207089742,
+            0.2603156119585037
+          ],
+          "margin": -0.08686131238937378
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 1,
+          "matched": 0.2807525893052419,
+          "wrong": [
+            0.35634441177050274,
+            0.22007286051909128
+          ],
+          "margin": -0.07559182246526086
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 2,
+          "matched": 0.17969168225924173,
+          "wrong": [
+            0.29427266120910645,
+            0.15334786971410116
+          ],
+          "margin": -0.11458097894986471
+        },
+        {
+          "kind": "six",
+          "speaker": 0,
+          "text": 3,
+          "matched": 0.25803424417972565,
+          "wrong": [
+            0.42182281613349915,
+            0.20890415708223978
+          ],
+          "margin": -0.1637885719537735
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 0,
+          "matched": 0.6277912855148315,
+          "wrong": [
+            0.1140615666906039,
+            0.21118896206219992
+          ],
+          "margin": 0.4166023234526316
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 1,
+          "matched": 0.6128028233846029,
+          "wrong": [
+            0.21974726021289825,
+            0.18535118301709494
+          ],
+          "margin": 0.39305556317170465
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 2,
+          "matched": 0.4995238184928894,
+          "wrong": [
+            0.07401291529337566,
+            0.14666255315144858
+          ],
+          "margin": 0.3528612653414408
+        },
+        {
+          "kind": "six",
+          "speaker": 1,
+          "text": 3,
+          "matched": 0.6990025838216146,
+          "wrong": [
+            0.031173599883913994,
+            0.1286739930510521
+          ],
+          "margin": 0.5703285907705625
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 0,
+          "matched": 0.5316538016001383,
+          "wrong": [
+            0.15054241319497427,
+            0.23982218901316324
+          ],
+          "margin": 0.2918316125869751
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 1,
+          "matched": 0.4225228428840637,
+          "wrong": [
+            0.05592308876415094,
+            0.25947729746500653
+          ],
+          "margin": 0.1630455454190572
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 2,
+          "matched": 0.34664206703503925,
+          "wrong": [
+            0.05350648363431295,
+            0.20772507786750793
+          ],
+          "margin": 0.1389169891675313
+        },
+        {
+          "kind": "six",
+          "speaker": 2,
+          "text": 3,
+          "matched": 0.45351652304331463,
+          "wrong": [
+            0.050790982941786446,
+            0.1796946575244268
+          ],
+          "margin": 0.2738218655188879
+        }
+      ],
+      "pairedChangeFromTwoToSix": {
+        "trials": 12,
+        "improvedMargin": 6,
+        "meanMarginGain": 0.0016279321991735142
+      }
+    }
+  },
+  "acousticAndWordErrors": {
+    "reference": {
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "comparisons": 12,
+      "distinctUtterances": 12,
+      "wordErrors": 2,
+      "words": 78
+    },
+    "stock": {
+      "envelopeDb": 2.239493027391283,
+      "pitchSemitones": 3.956591553618137,
+      "contourSemitones": 3.011294380245875,
+      "durationMs": 518.0625,
+      "comparisons": 12,
+      "distinctUtterances": 4,
+      "wordErrors": 2,
+      "words": 26
+    },
+    "two": {
+      "envelopeDb": 1.6483860064583233,
+      "pitchSemitones": 1.086318803551473,
+      "contourSemitones": 2.08186085604396,
+      "durationMs": 183.56770833333334,
+      "comparisons": 12,
+      "distinctUtterances": 12,
+      "wordErrors": 8,
+      "words": 78
+    },
+    "six": {
+      "envelopeDb": 1.4745051559991518,
+      "pitchSemitones": 0.7446334913447766,
+      "contourSemitones": 2.227050542917708,
+      "durationMs": 167.32812499999994,
+      "comparisons": 12,
+      "distinctUtterances": 12,
+      "wordErrors": 11,
+      "words": 78
+    }
+  },
+  "rows": [
+    {
+      "kind": "reference",
+      "speaker": 0,
+      "text": 0,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 0,
+      "text": 1,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 0,
+      "text": 2,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 0,
+      "text": 3,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 1,
+      "text": 0,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 1,
+      "text": 1,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 1,
+      "text": 2,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 1,
+      "text": 3,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 2,
+      "text": 0,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 2,
+      "text": 1,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 2,
+      "text": 2,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "reference",
+      "speaker": 2,
+      "text": 3,
+      "envelopeDb": 0,
+      "pitchSemitones": 0,
+      "contourSemitones": 0,
+      "durationMs": 0,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 0,
+      "text": 0,
+      "envelopeDb": 2.730937911696695,
+      "pitchSemitones": 1.5793345271364092,
+      "contourSemitones": 2.1920480228579953,
+      "durationMs": 208.3750000000002,
+      "asr": {
+        "errors": 1,
+        "words": 7
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 0,
+      "text": 1,
+      "envelopeDb": 2.712000060986804,
+      "pitchSemitones": 1.7086746030547542,
+      "contourSemitones": 2.7108054321550488,
+      "durationMs": 158.37499999999994,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 0,
+      "text": 2,
+      "envelopeDb": 3.288302191765864,
+      "pitchSemitones": 6.6021729799438855,
+      "contourSemitones": 3.824832998440713,
+      "durationMs": 533.3749999999999,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 0,
+      "text": 3,
+      "envelopeDb": 2.843310519475362,
+      "pitchSemitones": 1.7500644105626608,
+      "contourSemitones": 2.6997586249200607,
+      "durationMs": 91.62500000000007,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 1,
+      "text": 0,
+      "envelopeDb": 2.1101312962486936,
+      "pitchSemitones": 0.9373980320657609,
+      "contourSemitones": 3.6492048602552956,
+      "durationMs": 1375,
+      "asr": {
+        "errors": 1,
+        "words": 7
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 1,
+      "text": 1,
+      "envelopeDb": 1.843746609571731,
+      "pitchSemitones": 0.793587497167414,
+      "contourSemitones": 2.3428178768012913,
+      "durationMs": 1275,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 1,
+      "text": 2,
+      "envelopeDb": 2.082923564683624,
+      "pitchSemitones": 3.3425000250516916,
+      "contourSemitones": 3.725668571276553,
+      "durationMs": 850.0000000000001,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 1,
+      "text": 3,
+      "envelopeDb": 2.000238246274419,
+      "pitchSemitones": 0.4614601120462103,
+      "contourSemitones": 4.069055976913232,
+      "durationMs": 1174.9999999999998,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 2,
+      "text": 0,
+      "envelopeDb": 1.9140455711780295,
+      "pitchSemitones": 8.636509937271185,
+      "contourSemitones": 3.311826107217413,
+      "durationMs": 25.000000000000355,
+      "asr": {
+        "errors": 1,
+        "words": 7
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 2,
+      "text": 1,
+      "envelopeDb": 1.5608791925266001,
+      "pitchSemitones": 8.796494838246357,
+      "contourSemitones": 1.6534983204993905,
+      "durationMs": 99.99999999999964,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 2,
+      "text": 2,
+      "envelopeDb": 2.0842557499281105,
+      "pitchSemitones": 4.035651499420641,
+      "contourSemitones": 2.8265702417352165,
+      "durationMs": 100.00000000000009,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "stock",
+      "speaker": 2,
+      "text": 3,
+      "envelopeDb": 1.7031454143594664,
+      "pitchSemitones": 8.835250181450672,
+      "contourSemitones": 3.129445529878292,
+      "durationMs": 325.00000000000017,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 0,
+      "text": 0,
+      "envelopeDb": 1.3123981619144398,
+      "pitchSemitones": 0.8352060388701783,
+      "contourSemitones": 1.4106207094742278,
+      "durationMs": 311.8750000000001,
+      "asr": {
+        "errors": 1,
+        "words": 7
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 0,
+      "text": 1,
+      "envelopeDb": 1.5442135231274745,
+      "pitchSemitones": 1.3250388779037832,
+      "contourSemitones": 1.713561488771504,
+      "durationMs": 240.49999999999994,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 0,
+      "text": 2,
+      "envelopeDb": 2.527056433985816,
+      "pitchSemitones": 0.3316294995010924,
+      "contourSemitones": 1.4944413890534647,
+      "durationMs": 634.3749999999999,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 0,
+      "text": 3,
+      "envelopeDb": 2.2998425584485265,
+      "pitchSemitones": 0.14153447767370259,
+      "contourSemitones": 1.3213291914741792,
+      "durationMs": 12.750000000000039,
+      "asr": {
+        "errors": 2,
+        "words": 6
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 1,
+      "text": 0,
+      "envelopeDb": 1.4230078107738384,
+      "pitchSemitones": 1.1424262612492937,
+      "contourSemitones": 2.8544963851961445,
+      "durationMs": 50.499999999999986,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 1,
+      "text": 1,
+      "envelopeDb": 1.5276864529744294,
+      "pitchSemitones": 1.1996034251445826,
+      "contourSemitones": 3.967324870258228,
+      "durationMs": 33.56249999999994,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 1,
+      "text": 2,
+      "envelopeDb": 2.794948254333068,
+      "pitchSemitones": 0.45144023625291024,
+      "contourSemitones": 2.0154323304527337,
+      "durationMs": 56.99999999999994,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 1,
+      "text": 3,
+      "envelopeDb": 1.2080328480695788,
+      "pitchSemitones": 1.8143277216571925,
+      "contourSemitones": 3.116903142291383,
+      "durationMs": 153.2499999999999,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 2,
+      "text": 0,
+      "envelopeDb": 1.0538490158212797,
+      "pitchSemitones": 1.2101820804483203,
+      "contourSemitones": 2.1190937108872783,
+      "durationMs": 105.31250000000014,
+      "asr": {
+        "errors": 2,
+        "words": 7
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 2,
+      "text": 1,
+      "envelopeDb": 1.1338535702047132,
+      "pitchSemitones": 1.3026273884819604,
+      "contourSemitones": 1.1994042868535373,
+      "durationMs": 182.12499999999966,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 2,
+      "text": 2,
+      "envelopeDb": 1.643003917823839,
+      "pitchSemitones": 0.8186241228862177,
+      "contourSemitones": 1.8173762691937865,
+      "durationMs": 154.50000000000009,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "two",
+      "speaker": 2,
+      "text": 3,
+      "envelopeDb": 1.3127395300228775,
+      "pitchSemitones": 2.4631855125484416,
+      "contourSemitones": 1.9523464986210546,
+      "durationMs": 267.0625000000002,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 0,
+      "text": 0,
+      "envelopeDb": 1.4178246831033456,
+      "pitchSemitones": 0.23189319713794515,
+      "contourSemitones": 1.3019153267225876,
+      "durationMs": 358.3750000000001,
+      "asr": {
+        "errors": 1,
+        "words": 7
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 0,
+      "text": 1,
+      "envelopeDb": 1.6497888843870419,
+      "pitchSemitones": 0.38649743240444023,
+      "contourSemitones": 2.861599686386471,
+      "durationMs": 240.49999999999994,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 0,
+      "text": 2,
+      "envelopeDb": 1.9124864913577222,
+      "pitchSemitones": 1.0284125487770635,
+      "contourSemitones": 1.3605904716953776,
+      "durationMs": 669.1874999999998,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 0,
+      "text": 3,
+      "envelopeDb": 1.9492956094679277,
+      "pitchSemitones": 0.44934697598323947,
+      "contourSemitones": 1.4660514636278874,
+      "durationMs": 12.750000000000039,
+      "asr": {
+        "errors": 2,
+        "words": 6
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 1,
+      "text": 0,
+      "envelopeDb": 1.2051604398324935,
+      "pitchSemitones": 0.7216650718353836,
+      "contourSemitones": 2.683608080410485,
+      "durationMs": 4.062499999999858,
+      "asr": {
+        "errors": 1,
+        "words": 7
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 1,
+      "text": 1,
+      "envelopeDb": 1.0388161634760997,
+      "pitchSemitones": 0.7902938031983797,
+      "contourSemitones": 2.2242576818698065,
+      "durationMs": 24.499999999999744,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 1,
+      "text": 2,
+      "envelopeDb": 2.3933292106140347,
+      "pitchSemitones": 0.6957267526041422,
+      "contourSemitones": 3.2310820920872296,
+      "durationMs": 33.74999999999994,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 1,
+      "text": 3,
+      "envelopeDb": 1.8524664107780668,
+      "pitchSemitones": 1.7869711157193444,
+      "contourSemitones": 2.868800836788738,
+      "durationMs": 25.500000000000078,
+      "asr": {
+        "errors": 2,
+        "words": 6
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 2,
+      "text": 0,
+      "envelopeDb": 0.744317582365819,
+      "pitchSemitones": 0.7047963066218493,
+      "contourSemitones": 3.265721401218525,
+      "durationMs": 58.875000000000014,
+      "asr": {
+        "errors": 2,
+        "words": 7
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 2,
+      "text": 1,
+      "envelopeDb": 1.1264769695597228,
+      "pitchSemitones": 0.9121698026402436,
+      "contourSemitones": 1.0826388551040922,
+      "durationMs": 158.87499999999966,
+      "asr": {
+        "errors": 0,
+        "words": 7
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 2,
+      "text": 2,
+      "envelopeDb": 1.3548995008976203,
+      "pitchSemitones": 0.2594298568603429,
+      "contourSemitones": 2.444898229321588,
+      "durationMs": 154.50000000000009,
+      "asr": {
+        "errors": 1,
+        "words": 6
+      }
+    },
+    {
+      "kind": "six",
+      "speaker": 2,
+      "text": 3,
+      "envelopeDb": 1.049199926149926,
+      "pitchSemitones": 0.968399032354945,
+      "contourSemitones": 1.9334423897797093,
+      "durationMs": 267.0625000000002,
+      "asr": {
+        "errors": 0,
+        "words": 6
+      }
+    }
+  ],
+  "listening": {
+    "speaker": "Kokoro Isabella",
+    "sentence": "Leave the green coat on the chair.",
+    "order": [
+      "reference",
+      "two",
+      "six"
+    ],
+    "path": ".care4/voice-evaluation/six-reading-tlylBs/reference-two-six.wav"
+  },
+  "syntheticMetricInput": {
+    "bytes": 7134372,
+    "sha256": "0a2d111dc1a05f391ef024912f351f270cfab8317e24cb9bc16347b8459ac2b4"
+  },
+  "pairedAcousticChange": {
+    "pairs": 12,
+    "measures": {
+      "envelopeDb": {
+        "pairs": 12,
+        "lowerError": 9,
+        "sameError": 0,
+        "meanErrorChange": -0.1738808504591717
+      },
+      "pitchSemitones": {
+        "pairs": 12,
+        "lowerError": 9,
+        "sameError": 0,
+        "meanErrorChange": -0.34168531220669635
+      },
+      "contourSemitones": {
+        "pairs": 12,
+        "lowerError": 7,
+        "sameError": 0,
+        "meanErrorChange": 0.14518968687374803
+      },
+      "durationMs": {
+        "pairs": 12,
+        "lowerError": 6,
+        "sameError": 4,
+        "meanErrorChange": -16.239583333333364
+      }
+    },
+    "twoWordErrors": 8,
+    "sixWordErrors": 11,
+    "words": 78
+  },
+  "evaluationModels": {
+    "accentProxy": {
+      "model": "Jzuluaga/accent-id-commonaccent_ecapa",
+      "revision": "14bebf44b7e7a34204d0acc2c897935945fb5c51",
+      "checkpointSha256": "7ffa5ac9c0ec21fd6677fa8a39b3b045f182236f5c312a8edca385dfa79e7e3c",
+      "purpose": "Accent reference groups"
+    },
+    "speakerVerification": {
+      "model": "speechbrain/spkrec-ecapa-voxceleb",
+      "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+      "checkpointSha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+      "purpose": "Speaker verification"
+    }
+  }
+}

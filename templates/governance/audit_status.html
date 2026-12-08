@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Audit-chain status{% endblock %}
+{% block content %}
+<h1>Audit-chain verification</h1>
+<p class="status" role="status">{{ result.valid|yesno:"PASS,FAIL" }} · {{ result.event_count }} event{{ result.event_count|pluralize }}</p>
+<p>{{ result.guarantee }}</p>
+{% if result.errors %}<ul>{% for error in result.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% else %}<p>No chain-integrity errors detected.</p>{% endif %}
+{% endblock %}
+

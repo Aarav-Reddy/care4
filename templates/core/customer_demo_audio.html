@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Stored synthetic audio sample{% endblock %}
+{% block content %}
+<header class="simple-header">
+  <p class="eyebrow">Customer demo · optional local audio</p>
+  <h1>Synthetic audio sample stored</h1>
+  <p class="lede">The bounded sample is encrypted in this repository-local customer sandbox and expires after one day. Care4 applies the local retention check automatically when this customer demo is opened.</p>
+</header>
+
+<aside class="notice">
+  <h2>What Care4 did—and did not do</h2>
+  <p>Care4 validated the declared audio container, encrypted the bytes locally, and recorded the one-day expiry. It did not transcribe, score, identify, analyze, infer from, export, or clone the voice.</p>
+</aside>
+
+<section class="panel" aria-labelledby="audio-status-title">
+  <h2 id="audio-status-title">Retention status</h2>
+  <dl class="metadata-grid">
+    <div><dt>Recipient</dt><dd>{{ interaction.recipient.display_code }}</dd></div>
+    <div><dt>Capture</dt><dd>Audio only</dd></div>
+    <div><dt>Declared duration</dt><dd>{{ interaction.declared_duration_seconds }} seconds</dd></div>
+    <div><dt>Automatic deletion</dt><dd>{{ interaction.media_expires_at|date:"M j, Y, g:i a T" }}</dd></div>
+  </dl>
+  <form method="post" action="{% url 'customer_demo_audio_delete' %}" data-submit-once>
+    {% csrf_token %}
+    <button class="danger" type="submit">Delete sample now</button>
+    <a class="button button-secondary" href="{% url 'customer_demo_hub' %}">Back to customer demo</a>
+  </form>
+</section>
+{% endblock %}

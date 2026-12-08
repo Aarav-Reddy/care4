@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/training-module-catalog.schema.json",
+  "title": "Care4 Training Module Catalog 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_id",
+    "catalog_id",
+    "catalog_version",
+    "status",
+    "human_approval_required",
+    "completion_proves_competence",
+    "modules"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/training-module-catalog.schema.json"
+    },
+    "catalog_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+    },
+    "catalog_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "RETIRED"
+      ]
+    },
+    "human_approval_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "completion_proves_competence": {
+      "type": "boolean",
+      "const": false
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "module_code",
+          "module_version",
+          "title",
+          "learning_objectives",
+          "linked_criteria",
+          "limitations"
+        ],
+        "properties": {
+          "module_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "module_version": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+          },
+          "title": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+          },
+          "learning_objectives": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+            }
+          },
+          "linked_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+            }
+          }
+        }
+      }
+    }
+  }
+}

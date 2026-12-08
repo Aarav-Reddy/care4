@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Record outcome follow-up{% endblock %}
+{% block content %}
+<h1>Record outcome follow-up</h1>
+<div class="notice">
+  <p>This is a tenant-local descriptive record. It does not establish that Care4, a simulation, training, or an assignment discussion caused or prevented the outcome.</p>
+</div>
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1">
+  <h2>The outcome was not saved</h2>
+  <p>Review the highlighted fields. No partial plaintext record was retained.</p>
+  {{ form.non_field_errors }}
+</div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Save encrypted descriptive outcome</button>
+</form>
+<p><a href="{% url 'workforce:outcomes' %}">Cancel and return to outcomes</a></p>
+{% endblock %}

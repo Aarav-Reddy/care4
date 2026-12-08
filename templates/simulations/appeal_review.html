@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Human appeal response{% endblock %}
+{% block content %}
+<h1>Human correction and appeal response</h1>
+<p>This workflow records a human response. It does not make an employment decision or remove the need to review uncertainty, accommodation, and scenario limitations.</p>
+<dl>
+  <dt>Status</dt><dd>{{ appeal.get_state_display }}</dd>
+  <dt>Candidate request</dt><dd>{{ request_details.request }}</dd>
+  {% if response_details %}<dt>Human response</dt><dd>{{ response_details.response }}</dd>{% endif %}
+</dl>
+{% if appeal.state == 'SUBMITTED' or appeal.state == 'UNDER_REVIEW' %}
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Response not saved</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Record human response</button></form>
+{% else %}
+<p>The response is complete. An amended assessment can be packaged again as a new signed historical record.</p>
+{% endif %}
+{% endblock %}

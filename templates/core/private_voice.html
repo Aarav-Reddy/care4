@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My voice{% endblock %}
+{% block content %}
+<section class="panel" id="voice-practice" data-worklet="{% static 'js/candidate-pcm-worklet.js' %}" data-endpoint="{% url 'private_voice_api' 'enroll' %}" data-model-trial="{% if voice_model_trial %}1{% else %}0{% endif %}">
+  <h1>My voice</h1>
+  <p>Read aloud to compare your pronunciation or hear a new sentence in an AI imitation of your voice.</p>
+  <fieldset id="voice-choices">
+    <legend>Choose how Care4 can use your voice</legend>
+    {% csrf_token %}
+    <p>Your browser sends each reading to Care4 on this device. Care4 keeps your readings in memory until it processes them.</p>
+    <p>For voice imitation, the model measures a temporary speaker representation. It stays on this device until withdrawal or expiry.</p>
+    <p>Your private results expire after five minutes. Hiding this page ends practice. Care4 clears a disconnected session within 25 seconds.</p>
+    <label><input type="checkbox" id="voice-self"> I am at least 18. Only my own live voice will be present.</label>
+    <label><input type="checkbox" id="voice-analysis"> Compare pronunciation patterns across my words and compare my full readings with 16 English accent reference groups. Show my private results to me.</label>
+    <label><input type="checkbox" id="voice-synthesis"> Fit the local voice model to my readings and imitate my voice on sentences I enter.</label>
+    <label><input type="checkbox" id="voice-extended" disabled> Use six readings for voice imitation. I agree to four extra recordings for this session.</label>
+    <label><input type="checkbox" id="voice-compare" disabled> Compare two and six readings. I agree to a second temporary voice fit from my first two readings.</label>
+    {% if voice_model_trial %}
+    <label><input type="checkbox" id="voice-trial" disabled> Try the experimental six-reading voice in my comparison. I agree to compare it with my standard two-reading voice.</label>
+    <p>In a synthetic test, the experimental voice made fewer word errors. A separate model identified the target speaker less often.</p>
+    {% endif %}
+    <p>Standard practice uses two readings of up to six seconds each. Extended practice uses up to 36 seconds in total. You start each recording yourself.</p>
+    <p>The accent comparison uses the first two readings. Each extra reading supplies another example for voice imitation.</p>
+    <label><input type="checkbox" id="voice-grant"> I give permission for my selections during this session. I keep my voice rights and can withdraw at any time.</label>
+    <p>A reference match describes acoustic similarity. The comparison does not identify me or establish my background.</p>
+    <p>Your agency receives no results. Care4 does not save the recordings, share the model, or use them to train future models.</p>
+    <button type="button" id="voice-begin" disabled>Start private practice</button>
+  </fieldset>
+  <section id="voice-reading" hidden>
+    <h2 id="voice-progress">Read aloud</h2>
+    <p id="voice-prompt"></p>
+    <button type="button" id="voice-record" disabled>Start microphone</button>
+    <button type="button" id="voice-stop" disabled>Stop and use reading</button>
+    <p>Each reading can last six seconds. Withdraw if someone else speaks.</p>
+  </section>
+  <p id="voice-enrollment" hidden></p>
+  <p id="voice-status" role="status" aria-live="polite">Microphone off.</p>
+  <section id="voice-results" hidden>
+    <h2>My accent comparison</h2>
+    <h3>Whole readings</h3>
+    <p id="voice-reference"></p>
+    <h3>Pronunciation patterns</h3>
+    <div id="voice-features"></div>
+    <p>These comparisons apply to the words you read. A microphone can change the measured sound.</p>
+  </section>
+  <section id="voice-playback" hidden>
+    <h2>Try a new sentence</h2>
+    <label for="voice-text">Your English practice sentence</label>
+    <textarea id="voice-text" rows="2" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby="voice-limit"></textarea>
+    <p id="voice-limit">Use up to 20 words and 120 characters. The model estimates unfamiliar pronunciations. Listen for changed words and differences in tone.</p>
+    <button type="button" id="voice-play" disabled>Play synthetic voice</button>
+    <div id="voice-versions" hidden>
+      <button type="button" id="voice-play-two" disabled>Play two-reading voice</button>
+      <button type="button" id="voice-play-six" disabled>Play six-reading voice</button>
+    </div>
+    <button type="button" id="voice-silence" disabled>Stop playback</button>
+  </section>
+  <button type="button" class="button-quiet" id="voice-withdraw" disabled>Withdraw and clear session</button>
+  <details id="voice-text-only"><summary>Practice with text only</summary><p>A client says, “Please give me a moment.” You could reply, “Of course. Tell me when you are ready.”</p></details>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/private-voice.js' %}" defer></script>{% endblock %}

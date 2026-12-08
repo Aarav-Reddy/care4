@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "parentProtocolSha256": "77c8a01312e6aee7bc3713c8de66f948fa198d3f6c44b81f1518d8a9b0698281",
+  "population": "Same two synthetic speakers, paired two- and six-reading arms, same two held-out sentences and seeds as the codec-head experiment.",
+  "method": "Change channel gains in the final pretrained Qwen codec decoder convolution. Compare the enrollment waveform to the frozen codec reconstruction. Estimate power over 18 log-frequency bands from 125 to 9000 Hz, using a 1024-point Hann window with a 512-sample hop. Smooth across three bands. Use half the spectral correction and limit it to two decibels in either direction. Estimate gains using per-channel contributions, ridge 0.05, and gains within twelve percent of the original weights. Keep the bias fixed.",
+  "codes": "Generate each held-out base token sequence once. Decode that same sequence with both the base and adapted decoder. Include identical reference prompt codes and verify output length, code digest and weight restoration. Compare original and adapted outputs separately for each enrollment size.",
+  "assessment": "Use the parent protocol's preselected words, independent recognizers, cross-text speaker rank, matched word distances, coverage requirements and decision criteria. The decoder cannot alter token timing. Any difference must arise in the decoder waveform.",
+  "additionalRankingPanel": "Secondary diagnostic for both candidate families. Add the seven remaining Kitten presets to the two target voices. All nine reference voices say both new sentences. Compare to all nine voices on the other sentence. Report each rank, mean rank, rank-one count, cosine and margin. This diagnostic does not replace the parent's decision rule.",
+  "limitations": "Timbre, pronunciation and differences between source generators can all affect these scores. No geographic accent or listener judgment follows from a numerical rank."
+}

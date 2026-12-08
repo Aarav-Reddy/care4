@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-APP_DIGEST'; style-src 'unsafe-inline'; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Voice comparison · Care4</title>
+<style>
+:root{color-scheme:light;--ink:#172b29;--mute:#495c59;--line:#c3d0c9;--green:#11594f}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f9f4;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+main{max-width:60rem;margin:auto;padding:clamp(1.1rem,5vw,4rem)}
+header{border-top:4px solid var(--green);padding-top:1.3rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,6vw,4.4rem);font-weight:500;letter-spacing:-.045em;line-height:1.1;margin:.1em 0}
+p{max-width:67ch;margin:.65rem 0;color:var(--mute)}
+.pickers{display:grid;grid-template-columns:1fr 1.3fr;gap:1rem;margin:2rem 0 1.7rem}
+label{display:grid;gap:.35rem;font-weight:650}
+select,button{font:inherit;color:var(--ink)}
+select{width:100%;height:2.9rem;padding:0 .6rem;border:1px solid var(--line);border-radius:.3rem;background:white}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;line-height:1.25;margin:.5rem 0 1.2rem}
+#versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem}
+button{display:flex;text-align:left;align-items:center;gap:.7rem;min-height:3.5rem;padding:.75rem .9rem;background:#fff;border:1px solid var(--line);border-radius:.35rem;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:#e3f2e9}
+button:before{content:"▶";font-size:.9em;color:var(--green)}
+:focus-visible{outline:3px solid #0872a4;outline-offset:3px}
+.playback{margin:1.4rem 0 1.1rem;border-top:1px solid var(--line);padding-top:1rem}
+audio{display:block;width:min(100%,35rem)}
+#status{min-height:1.5em;color:var(--ink)}
+details{margin:2.1rem 0 .3rem;border-top:1px solid var(--line);padding-top:1rem}
+summary{cursor:pointer;font-weight:650}
+@media(max-width:42rem){.pickers{grid-template-columns:1fr}.pickers{margin:1.4rem 0}main{padding-bottom:2rem}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Voice comparison</h1>
+<p>Hear the same sentence in the synthetic source voice and each available clone. Select a version again to replay it.</p></header>
+<div class="pickers">
+<label>Synthetic speaker<select id="speaker"></select></label>
+<label>Test sentence<select id="sentence"></select></label>
+</div>
+<section aria-labelledby="quote"><h2 id="quote"></h2>
+<div id="versions" role="group" aria-label="Play a version"></div>
+<p id="retained" hidden></p>
+<div class="playback"><audio id="player" aria-label="Current version" controls preload="none"></audio>
+<p id="status" role="status" aria-live="polite">Choose a version to play.</p></div>
+</section>
+<details><summary>About these recordings</summary>
+<p>The source voices come from Kokoro and Kitten. Each clone uses two or six enrollment readings. Every test sentence was separate from enrollment.</p>
+<p>The experimental six-reading OpenVoice model uses inverse calibration and a word check. The Qwen context versions use two enrollment passages as their speech example.</p>
+<p id="word-checked" hidden>The word-checked Qwen versions use the same passages as the context versions. A speech recognizer can trigger one retry if it detects a wrong, missing or extra word.</p>
+<p id="bounded" hidden>The four-attempt test can try up to three more recordings. It keeps a different recording only when it passes the word check.</p>
+<p>Each button plays the complete recording at 24 kHz. The study scored a 16 kHz copy. One volume adjustment per clip matches active speech levels within the selected case and preserves changes in volume.</p>
+<p>This offline file contains synthetic audio. It does not use a microphone or save listening activity.</p>
+</details>
+<noscript>Enable JavaScript in this file to choose and play recordings.</noscript>
+</main>
+<script type="application/json" id="study"><!--SYNTHETIC_STUDY_DATA--></script>
+<script id="controls">
+"use strict";
+const study=JSON.parse(document.getElementById("study").textContent);
+const speaker=document.getElementById("speaker");
+const sentence=document.getElementById("sentence");
+const versions=document.getElementById("versions");
+const player=document.getElementById("player");
+const statusText=document.getElementById("status");
+const retained=document.getElementById("retained");
+const contexts={repairtwo:"ctxtwo",repairsix:"ctxsix",boundedtwo:"ctxtwo",boundedsix:"ctxsix"};
+let active=null;
+let requestId=0;
+function options(select,items){
+  items.forEach((name,index)=>select.add(new Option(name,String(index))));
+}
+function render(){
+  requestId++;
+  active=null;
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  const row=study.cases.find(c=>c.speaker===Number(speaker.value)&&c.text===Number(sentence.value));
+  document.getElementById("quote").textContent="“"+study.sentences[row.text]+"”";
+  const retries=row.versions.filter(version=>Object.hasOwn(contexts,version.arm));
+  const same=retries.filter(version=>row.versions.some(original=>original.arm===contexts[version.arm]&&original.pcm16===version.pcm16));
+  retained.hidden=same.length===0;
+  retained.textContent=same.length===retries.length?"The word checks kept the same recordings as the Qwen context versions.":
+    "These versions kept the corresponding Qwen context recordings. "+same.map(version=>version.label).join(". ")+".";
+  versions.replaceChildren();
+  for(const version of row.versions){
+    const button=document.createElement("button");
+    button.type="button";
+    button.dataset.arm=version.arm;
+    button.textContent=version.label;
+    button.setAttribute("aria-label","Play or replay "+version.label);
+    button.setAttribute("aria-pressed","false");
+    button.addEventListener("click",async()=>{
+      const request=++requestId;
+      player.pause();
+      const source=version.audioFrom??version.arm;
+      if((active?.audioFrom??active?.arm)!==source){
+        const recording=row.versions.find(clip=>clip.arm===source);
+        player.src="data:audio/wav;base64,"+recording.audio;
+      }
+      active=version;
+      player.currentTime=0;
+      for(const other of versions.children) other.setAttribute("aria-pressed",String(other===button));
+      statusText.textContent="Loading "+version.label+".";
+      try{
+        await player.play();
+        if(request===requestId) statusText.textContent="Playing "+version.label+".";
+      }catch{
+        if(request===requestId) statusText.textContent="Playback failed. Select the version to try again.";
+      }
+    });
+    versions.appendChild(button);
+  }
+  statusText.textContent="Choose a version to play.";
+}
+player.addEventListener("ended",()=>{if(active) statusText.textContent="Finished "+active.label+". Select it to replay.";});
+player.addEventListener("error",()=>{if(active) statusText.textContent="Playback failed. Select the version to try again.";});
+player.addEventListener("pause",()=>{if(active&&!player.ended&&player.paused) statusText.textContent="Paused "+active.label+".";});
+player.addEventListener("playing",()=>{if(active) statusText.textContent="Playing "+active.label+".";});
+options(speaker,study.speakers);
+options(sentence,study.sentences);
+document.getElementById("word-checked").hidden=!study.cases.some(row=>row.versions.some(version=>version.arm==="repairtwo"));
+document.getElementById("bounded").hidden=!study.cases.some(row=>row.versions.some(version=>version.arm==="boundedtwo"));
+speaker.addEventListener("change",render);
+sentence.addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

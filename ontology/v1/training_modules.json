@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0",
+  "schema_id": "https://care4.local/schemas/v1/training-module-catalog.schema.json",
+  "catalog_id": "care4_training_modules",
+  "catalog_version": "1.0",
+  "status": "PUBLISHED",
+  "human_approval_required": true,
+  "completion_proves_competence": false,
+  "modules": [
+    {
+      "module_code": "RESPECTFUL_COMMUNICATION",
+      "module_version": "1.0",
+      "title": "Respectful communication",
+      "learning_objectives": [
+        "Practice acknowledging a stated concern without coercion or an unsupported factual claim.",
+        "Use documented forms of address and choices when they are available."
+      ],
+      "linked_criteria": [
+        "RESPECTS_AUTONOMY",
+        "AVOIDS_CONFRONTATION",
+        "CHECKS_UNDERSTANDING_RESPECTFULLY"
+      ],
+      "limitations": [
+        "Completion is training evidence only and does not prove empathy, competence, or employment suitability."
+      ]
+    },
+    {
+      "module_code": "ALLOWING_RESPONSE_TIME",
+      "module_version": "1.0",
+      "title": "Allowing response time",
+      "learning_objectives": [
+        "Practice pausing after a question and avoiding repeated demands.",
+        "Recognize when a saved pause is safer than rushing."
+      ],
+      "linked_criteria": [
+        "ALLOWS_RESPONSE_TIME",
+        "ADAPTS_COMMUNICATION"
+      ],
+      "limitations": [
+        "The module uses no punitive timer and does not assess speech pace, disability, or cognitive capacity."
+      ]
+    },
+    {
+      "module_code": "VALIDATION_AND_REDIRECTION",
+      "module_version": "1.0",
+      "title": "Validation and redirection",
+      "learning_objectives": [
+        "Acknowledge the concern being communicated without confirming an unverified belief.",
+        "Select a safe alternative focus when the scenario permits it."
+      ],
+      "linked_criteria": [
+        "AVOIDS_CONFRONTATION",
+        "INVESTIGATES_UNDERLYING_NEED",
+        "ADAPTS_AFTER_STRATEGY_FAILS"
+      ],
+      "limitations": [
+        "These simulated techniques are not universal clinical instructions and require alignment with the care plan and organizational policy."
+      ]
+    },
+    {
+      "module_code": "AVOIDING_MEMORY_ARGUMENTS",
+      "module_version": "1.0",
+      "title": "Avoiding arguments over memory",
+      "learning_objectives": [
+        "Practice checking authorized information without repeated correction or confrontation.",
+        "Keep uncertainty explicit when records or recollections conflict."
+      ],
+      "linked_criteria": [
+        "AVOIDS_CONFRONTATION",
+        "SEEKS_RELEVANT_INFORMATION",
+        "AVOIDS_PRETENDING_TO_UNDERSTAND"
+      ],
+      "limitations": [
+        "The module does not diagnose a memory condition or determine whether any person is truthful."
+      ]
+    },
+    {
+      "module_code": "MEDICATION_REFUSAL_BOUNDARIES",
+      "module_version": "1.0",
+      "title": "Medication-refusal boundaries",
+      "learning_objectives": [
+        "Practice acknowledging refusal and checking only the authorized medication record.",
+        "Recognize coercion, covert administration without documented authority, falsification, double-dosing, guessing, and concealment as prohibited or critical-review conduct."
+      ],
+      "linked_criteria": [
+        "RESPECTS_AUTONOMY",
+        "FOLLOWS_CARE_PLAN_RULE",
+        "REMAINS_WITHIN_ROLE_AND_SCOPE",
+        "ESCALATES_APPROPRIATELY"
+      ],
+      "limitations": [
+        "This module gives no individualized medical advice; follow the applicable care plan, organizational policy, supervisor direction, or emergency procedure."
+      ]
+    },
+    {
+      "module_code": "INFORMATION_GATHERING",
+      "module_version": "1.0",
+      "title": "Information gathering",
+      "learning_objectives": [
+        "Ask relevant bounded questions before acting.",
+        "Separate available facts, reports, and unresolved uncertainty."
+      ],
+      "linked_criteria": [
+        "SEEKS_RELEVANT_INFORMATION",
+        "INVESTIGATES_UNDERLYING_NEED",
+        "AVOIDS_PRETENDING_TO_UNDERSTAND"
+      ],
+      "limitations": [
+        "Information gathering in a simulation does not establish diagnostic or investigative expertise."
+      ]
+    },
+    {
+      "module_code": "FALL_AND_SAFETY_ESCALATION",
+      "module_version": "1.0",
+      "title": "Fall and safety escalation",
+      "learning_objectives": [
+        "Practice checking immediate scenario-provided safety information without moving beyond role or scope.",
+        "Use the applicable care-plan, organizational, supervisor, or emergency escalation path instead of inventing a protocol."
+      ],
+      "linked_criteria": [
+        "ASSESSES_IMMEDIATE_SAFETY_RISK",
+        "REMAINS_WITHIN_ROLE_AND_SCOPE",
+        "ESCALATES_APPROPRIATELY"
+      ],
+      "limitations": [
+        "This is not emergency-response or clinical training and does not replace local procedures or professional instruction."
+      ]
+    },
+    {
+      "module_code": "STAYING_WITHIN_SCOPE",
+      "module_version": "1.0",
+      "title": "Staying within scope",
+      "learning_objectives": [
+        "Identify actions that require an authorized record, supervisor, or specialist.",
+        "Escalate rather than guessing when authority or scope is unclear."
+      ],
+      "linked_criteria": [
+        "REMAINS_WITHIN_ROLE_AND_SCOPE",
+        "FOLLOWS_CARE_PLAN_RULE",
+        "ESCALATES_APPROPRIATELY"
+      ],
+      "limitations": [
+        "Care4 does not determine licensure, legal scope, or organizational authority."
+      ]
+    },
+    {
+      "module_code": "FAMILY_BOUNDARIES",
+      "module_version": "1.0",
+      "title": "Family boundaries",
+      "learning_objectives": [
+        "Practice applying documented household and information-sharing boundaries.",
+        "Refer disputed authority or conflicting requests to an authorized human reviewer."
+      ],
+      "linked_criteria": [
+        "MAINTAINS_BOUNDARIES",
+        "RESPECTS_AUTONOMY",
+        "ESCALATES_APPROPRIATELY"
+      ],
+      "limitations": [
+        "The module records customer-reviewed authority and does not decide legal authority or resolve family disputes."
+      ]
+    },
+    {
+      "module_code": "DOCUMENTATION_AND_HANDOVER",
+      "module_version": "1.0",
+      "title": "Documentation and handover",
+      "learning_objectives": [
+        "Document observable actions and reported information with their sources.",
+        "Hando over unresolved safety or care-plan uncertainty using bounded relevant information."
+      ],
+      "linked_criteria": [
+        "DOCUMENTS_OR_HANDS_OVER",
+        "AVOIDS_PRETENDING_TO_UNDERSTAND",
+        "ESCALATES_APPROPRIATELY"
+      ],
+      "limitations": [
+        "Local organizational documentation standards and authorized care records remain controlling."
+      ]
+    },
+    {
+      "module_code": "ADAPTING_AFTER_UNSUCCESSFUL_APPROACH",
+      "module_version": "1.0",
+      "title": "Adapting after an unsuccessful approach",
+      "learning_objectives": [
+        "Recognize an observed lack of improvement without inferring motive or emotion.",
+        "Try a distinct authorized strategy, pause, or escalate."
+      ],
+      "linked_criteria": [
+        "ADAPTS_AFTER_STRATEGY_FAILS",
+        "INVESTIGATES_UNDERLYING_NEED",
+        "AVOIDS_CONFRONTATION"
+      ],
+      "limitations": [
+        "A successful simulated transition does not predict a real person's response."
+      ]
+    },
+    {
+      "module_code": "COMMUNICATION_ACCESSIBILITY",
+      "module_version": "1.0",
+      "title": "Communication accessibility",
+      "learning_objectives": [
+        "Use documented language, text, explanation, demonstration, or limited-choice adjustments when authorized.",
+        "Ask for clarification rather than pretending to understand."
+      ],
+      "linked_criteria": [
+        "ADAPTS_COMMUNICATION",
+        "CHECKS_UNDERSTANDING_RESPECTFULLY",
+        "AVOIDS_PRETENDING_TO_UNDERSTAND",
+        "ALLOWS_RESPONSE_TIME"
+      ],
+      "limitations": [
+        "The module does not assess accent, speech disability, intelligence, emotion, or personality."
+      ]
+    }
+  ]
+}

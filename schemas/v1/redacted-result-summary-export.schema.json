@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/redacted-result-summary-export.schema.json",
+  "title": "Care4 Redacted Recipient Result Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "share_id", "summary"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "share_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "summary": {
+      "$ref": "https://care4.local/schemas/v1/redacted-result-summary.schema.json#/properties/summary"
+    }
+  }
+}

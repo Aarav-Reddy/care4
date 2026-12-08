@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Care recipients{% endblock %}
+{% block content %}
+<h1>Care recipients</h1>
+<p>Profiles are representative, source-labelled records. They are never clones, diagnoses, or exact predictions.</p>
+<p>{% if can_create_recipient %}<a class="button" href="{% url 'care_profiles:recipient_create' %}">Create pseudonymous recipient</a> {% endif %}{% if can_manage_routines %}<a href="{% url 'care_profiles:routine_library' %}">Routine-interaction library</a>{% endif %}</p>
+{% if recipients %}
+<ul>{% for recipient in recipients %}<li><a href="{% url 'care_profiles:recipient_detail' recipient.id %}">{{ recipient.display_code }}</a> — {{ recipient.profile_versions.count }} profile version{{ recipient.profile_versions.count|pluralize }}</li>{% endfor %}</ul>
+{% else %}<div class="notice"><h2>No accessible care recipients</h2><p>{% if can_create_recipient %}Create a pseudonymous recipient, then establish purpose-specific consent before adding profile content.{% else %}Ask an authorized organization reviewer to grant explicit recipient access.{% endif %}</p></div>{% endif %}
+{% endblock %}

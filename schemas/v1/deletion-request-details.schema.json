@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/deletion-request-details.schema.json",
+  "title": "Care4 Deletion Request Details 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_reason",
+    "confirmation_method",
+    "confirmation_text_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "request_reason": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+    },
+    "confirmation_method": {
+      "type": "string",
+      "enum": [
+        "TYPED_BY_REQUESTER",
+        "CANDIDATE_SELF_SERVICE",
+        "POLICY_TRIGGERED"
+      ]
+    },
+    "confirmation_text_digest": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    }
+  }
+}

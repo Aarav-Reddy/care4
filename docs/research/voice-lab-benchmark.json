@@ -1,0 +1,977 @@
+{
+  "source": "Public synthetic speech only",
+  "runtime": "Node.js 24.14.0",
+  "date": "2026-12-01",
+  "sourceSha256": {
+    "scripts/voice_lab_model.mjs": "e086e9d0947386364d1fc0fb7837dc10511696c9dd99b0269454e7579085cfb2",
+    "scripts/voice_lab_pitch.mjs": "f63d953536f0937cf069703288d4a14ecc67d11f3f646b2380fb7224c4870e84",
+    "static/js/kitten-worker.js": "2e580a387b843ad5f298db5e630e7a6ffd9555cc05c90e7341307f25e33714f4",
+    "static/js/asr-worker.js": "0fee7635e8cd01e83ffb84700eced40a85626d98aa009783a3871b510c92a591",
+    "scripts/benchmark_voice_lab.mjs": "a79c54a4abed6710c1c329e3175364f98c5846614409144dbafdef3cf6bed16f",
+    "scripts/benchmark_voice_transfer.mjs": "384861ad8e30a9367d7b4ff4f34243ec0a46169d1cbb0156b4d78a5b0d553982"
+  },
+  "kitten": {
+    "mode": "--compare-anchors",
+    "fixtureSeed": 741921,
+    "enrollmentCases": 12,
+    "matrix": {
+      "more/non_rhotic": {
+        "abstain": 2,
+        "plain": 1,
+        "non_rhotic": 1
+      },
+      "after/plain": {
+        "plain": 2
+      },
+      "more/plain": {
+        "abstain": 2,
+        "plain": 2
+      },
+      "after/broad_a": {
+        "broad_a": 2
+      }
+    },
+    "probes": [
+      {
+        "word": "more",
+        "kind": "silence",
+        "expected": "abstain",
+        "prediction": "abstain",
+        "reason": "Insufficient signal or clipping.",
+        "profile": false
+      },
+      {
+        "word": "more",
+        "kind": "noiseOnly",
+        "expected": "abstain",
+        "prediction": "abstain",
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "profile": false
+      },
+      {
+        "word": "more",
+        "kind": "wrongWord",
+        "expected": "abstain",
+        "prediction": "abstain",
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "profile": false
+      },
+      {
+        "word": "more",
+        "kind": "speechPlusNoise0dB",
+        "expected": "non_rhotic",
+        "prediction": "abstain",
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "profile": false
+      },
+      {
+        "word": "after",
+        "kind": "silence",
+        "expected": "abstain",
+        "prediction": "abstain",
+        "reason": "Insufficient signal or clipping.",
+        "profile": false
+      },
+      {
+        "word": "after",
+        "kind": "noiseOnly",
+        "expected": "abstain",
+        "prediction": "abstain",
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "profile": false
+      },
+      {
+        "word": "after",
+        "kind": "wrongWord",
+        "expected": "abstain",
+        "prediction": "abstain",
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "profile": false
+      },
+      {
+        "word": "after",
+        "kind": "speechPlusNoise0dB",
+        "expected": "broad_a",
+        "prediction": "abstain",
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "profile": false
+      }
+    ],
+    "pitchCalibration": [
+      {
+        "phrase": "wait",
+        "medianVoicedHz": {
+          "0": 189.5602,
+          "3": 219.2719,
+          "-3": 175.6834
+        },
+        "minus3Observed": -1.3161,
+        "plus3Observed": 2.5208
+      },
+      {
+        "phrase": "time",
+        "medianVoicedHz": {
+          "0": 189.676,
+          "3": 217.1076,
+          "-3": 166.1759
+        },
+        "minus3Observed": -2.2899,
+        "plus3Observed": 2.3385
+      },
+      {
+        "phrase": "task",
+        "medianVoicedHz": {
+          "0": 197.52,
+          "3": 231.089,
+          "-3": 167.8659
+        },
+        "minus3Observed": -2.8163,
+        "plus3Observed": 2.7174
+      }
+    ],
+    "intendedHeldOutPairs": 24,
+    "acceptedHeldOutPairs": 22,
+    "allPairs": {
+      "envelopeDb": {
+        "pairs": 22,
+        "stockMean": 1.4047,
+        "fittedMean": 0.5344,
+        "fittedCloser": 18,
+        "ties": 0
+      },
+      "pitchSemitones": {
+        "pairs": 22,
+        "stockMean": 2.4788,
+        "fittedMean": 1.311,
+        "fittedCloser": 16,
+        "ties": 0
+      },
+      "durationMs": {
+        "pairs": 22,
+        "stockMean": 778.4091,
+        "fittedMean": 156.8182,
+        "fittedCloser": 21,
+        "ties": 1
+      }
+    },
+    "plainTextWait": {
+      "envelopeDb": {
+        "pairs": 11,
+        "stockMean": 1.3296,
+        "fittedMean": 0.4824,
+        "fittedCloser": 9,
+        "ties": 0
+      },
+      "pitchSemitones": {
+        "pairs": 11,
+        "stockMean": 2.5553,
+        "fittedMean": 1.3147,
+        "fittedCloser": 9,
+        "ties": 0
+      },
+      "durationMs": {
+        "pairs": 11,
+        "stockMean": 722.7273,
+        "fittedMean": 163.6364,
+        "fittedCloser": 11,
+        "ties": 0
+      }
+    },
+    "changedPitchHead": {
+      "envelopeDb": {
+        "pairs": 8,
+        "stockMean": 1.7508,
+        "fittedMean": 0.5408,
+        "fittedCloser": 8,
+        "ties": 0
+      },
+      "pitchSemitones": {
+        "pairs": 8,
+        "stockMean": 3.0216,
+        "fittedMean": 2.4052,
+        "fittedCloser": 4,
+        "ties": 0
+      },
+      "durationMs": {
+        "pairs": 8,
+        "stockMean": 962.5,
+        "fittedMean": 175,
+        "fittedCloser": 8,
+        "ties": 0
+      }
+    },
+    "asr": {
+      "all": {
+        "anchors": {
+          "clips": 22,
+          "words": 110,
+          "wordErrors": 6,
+          "exactClips": 20,
+          "abstentions": 0
+        },
+        "target": {
+          "clips": 24,
+          "words": 120,
+          "wordErrors": 6,
+          "exactClips": 22,
+          "abstentions": 0
+        },
+        "fitted": {
+          "clips": 22,
+          "words": 110,
+          "wordErrors": 6,
+          "exactClips": 20,
+          "abstentions": 0
+        },
+        "stock": {
+          "clips": 24,
+          "words": 120,
+          "wordErrors": 0,
+          "exactClips": 24,
+          "abstentions": 0
+        }
+      },
+      "paired": {
+        "anchors": {
+          "clips": 22,
+          "words": 110,
+          "wordErrors": 6,
+          "exactClips": 20,
+          "abstentions": 0
+        },
+        "target": {
+          "clips": 22,
+          "words": 110,
+          "wordErrors": 6,
+          "exactClips": 20,
+          "abstentions": 0
+        },
+        "fitted": {
+          "clips": 22,
+          "words": 110,
+          "wordErrors": 6,
+          "exactClips": 20,
+          "abstentions": 0
+        },
+        "stock": {
+          "clips": 22,
+          "words": 110,
+          "wordErrors": 0,
+          "exactClips": 22,
+          "abstentions": 0
+        }
+      }
+    },
+    "comparedToAnchors": {
+      "envelopeDb": {
+        "pairs": 22,
+        "anchorsMean": 0.6025,
+        "fittedMean": 0.5344,
+        "fittedCloser": 13,
+        "ties": 0
+      },
+      "pitchSemitones": {
+        "pairs": 22,
+        "anchorsMean": 1.4182,
+        "fittedMean": 1.311,
+        "fittedCloser": 15,
+        "ties": 0
+      },
+      "durationMs": {
+        "pairs": 22,
+        "anchorsMean": 152.2727,
+        "fittedMean": 156.8182,
+        "fittedCloser": 9,
+        "ties": 4
+      }
+    },
+    "timing": {
+      "loadMs": 523.41,
+      "medianFitMs": 3990.1936,
+      "maxFitMs": 32219.7478,
+      "fittedAudioSeconds": 69.4417,
+      "synthesisMs": 36396.5907,
+      "synthesisRealTimeFactor": 0.5241,
+      "asrMs": 132210.8719,
+      "totalMs": 472778.9374
+    },
+    "rows": [
+      {
+        "mix": 0.21,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": false,
+        "expected": "non_rhotic",
+        "prediction": "abstain",
+        "analysisReason": "The local recognizer could not confirm the displayed phrase.",
+        "stock": {
+          "envelopeDb": 0.4637,
+          "pitchSemitones": 0.3915,
+          "durationMs": 250
+        },
+        "anchors": null,
+        "fitted": null
+      },
+      {
+        "mix": 0.21,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": 0,
+        "phrase": "time",
+        "profile": false,
+        "expected": "non_rhotic",
+        "prediction": "abstain",
+        "analysisReason": "The local recognizer could not confirm the displayed phrase.",
+        "stock": {
+          "envelopeDb": 0.6837,
+          "pitchSemitones": 0.4917,
+          "durationMs": 200
+        },
+        "anchors": null,
+        "fitted": null
+      },
+      {
+        "mix": 0.79,
+        "word": "after",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.5923,
+          "pitchSemitones": 3.2712,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.5063,
+          "pitchSemitones": 0.5211,
+          "durationMs": 125
+        },
+        "fitted": {
+          "envelopeDb": 0.2702,
+          "pitchSemitones": 0.4753,
+          "durationMs": 150
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "after",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "task",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.7581,
+          "pitchSemitones": 2.4475,
+          "durationMs": 1150
+        },
+        "anchors": {
+          "envelopeDb": 0.3917,
+          "pitchSemitones": 0.6962,
+          "durationMs": 50
+        },
+        "fitted": {
+          "envelopeDb": 0.2235,
+          "pitchSemitones": 0.1204,
+          "durationMs": 100
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": 3,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "non_rhotic",
+        "prediction": "abstain",
+        "analysisReason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stock": {
+          "envelopeDb": 1.7573,
+          "pitchSemitones": 5.34,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.2956,
+          "pitchSemitones": 2.9421,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.4051,
+          "pitchSemitones": 2.9135,
+          "durationMs": 150
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": 3,
+        "phrase": "time",
+        "profile": true,
+        "expected": "non_rhotic",
+        "prediction": "abstain",
+        "analysisReason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stock": {
+          "envelopeDb": 1.9097,
+          "pitchSemitones": 5.5159,
+          "durationMs": 1050
+        },
+        "anchors": {
+          "envelopeDb": 0.724,
+          "pitchSemitones": 1.5826,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.7256,
+          "pitchSemitones": 1.8875,
+          "durationMs": 175
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": -3,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "abstain",
+        "analysisReason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stock": {
+          "envelopeDb": 1.6382,
+          "pitchSemitones": 0.806,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.558,
+          "pitchSemitones": 0.8055,
+          "durationMs": 175
+        },
+        "fitted": {
+          "envelopeDb": 0.8415,
+          "pitchSemitones": 2.6341,
+          "durationMs": 250
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": -3,
+        "phrase": "time",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "abstain",
+        "analysisReason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stock": {
+          "envelopeDb": 1.8579,
+          "pitchSemitones": 1.1548,
+          "durationMs": 1000
+        },
+        "anchors": {
+          "envelopeDb": 0.6208,
+          "pitchSemitones": 0.8422,
+          "durationMs": 150
+        },
+        "fitted": {
+          "envelopeDb": 0.9353,
+          "pitchSemitones": 1.8995,
+          "durationMs": 125
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": 3,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "abstain",
+        "analysisReason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stock": {
+          "envelopeDb": 1.6885,
+          "pitchSemitones": 4.7418,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.4974,
+          "pitchSemitones": 0.9779,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.3641,
+          "pitchSemitones": 2.4194,
+          "durationMs": 275
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": 3,
+        "phrase": "time",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "abstain",
+        "analysisReason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stock": {
+          "envelopeDb": 1.9012,
+          "pitchSemitones": 5.6093,
+          "durationMs": 1000
+        },
+        "anchors": {
+          "envelopeDb": 0.5582,
+          "pitchSemitones": 0.9586,
+          "durationMs": 175
+        },
+        "fitted": {
+          "envelopeDb": 0.4879,
+          "pitchSemitones": 2.1879,
+          "durationMs": 350
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.6723,
+          "pitchSemitones": 3.3589,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.6402,
+          "pitchSemitones": 1.4396,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.3911,
+          "pitchSemitones": 0.8597,
+          "durationMs": 325
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "time",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.892,
+          "pitchSemitones": 3.448,
+          "durationMs": 1000
+        },
+        "anchors": {
+          "envelopeDb": 0.6107,
+          "pitchSemitones": 1.3807,
+          "durationMs": 175
+        },
+        "fitted": {
+          "envelopeDb": 0.5518,
+          "pitchSemitones": 0.6986,
+          "durationMs": 250
+        }
+      },
+      {
+        "mix": 0.21,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 0.4898,
+          "pitchSemitones": 1.4141,
+          "durationMs": 250
+        },
+        "anchors": {
+          "envelopeDb": 0.9554,
+          "pitchSemitones": 0.4935,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.6749,
+          "pitchSemitones": 0.9774,
+          "durationMs": 200
+        }
+      },
+      {
+        "mix": 0.21,
+        "word": "more",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "time",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 0.5656,
+          "pitchSemitones": 1.0535,
+          "durationMs": 200
+        },
+        "anchors": {
+          "envelopeDb": 0.9101,
+          "pitchSemitones": 1.1347,
+          "durationMs": 100
+        },
+        "fitted": {
+          "envelopeDb": 0.5862,
+          "pitchSemitones": 0.1717,
+          "durationMs": 200
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "non_rhotic",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.6188,
+          "pitchSemitones": 2.3282,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.3411,
+          "pitchSemitones": 1.0168,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.4234,
+          "pitchSemitones": 0.8145,
+          "durationMs": 150
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": 0,
+        "phrase": "time",
+        "profile": true,
+        "expected": "non_rhotic",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.7161,
+          "pitchSemitones": 2.9171,
+          "durationMs": 1050
+        },
+        "anchors": {
+          "envelopeDb": 0.8206,
+          "pitchSemitones": 0.9336,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.7617,
+          "pitchSemitones": 0.9145,
+          "durationMs": 175
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "after",
+        "variant": "broad_a",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "broad_a",
+        "prediction": "broad_a",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.6835,
+          "pitchSemitones": 3.6478,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.4155,
+          "pitchSemitones": 0.6697,
+          "durationMs": 50
+        },
+        "fitted": {
+          "envelopeDb": 0.4346,
+          "pitchSemitones": 0.3619,
+          "durationMs": 50
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "after",
+        "variant": "broad_a",
+        "pitchSemitones": 0,
+        "phrase": "task",
+        "profile": true,
+        "expected": "broad_a",
+        "prediction": "broad_a",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.5649,
+          "pitchSemitones": 2.2448,
+          "durationMs": 1125
+        },
+        "anchors": {
+          "envelopeDb": 0.6548,
+          "pitchSemitones": 1.3057,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.7618,
+          "pitchSemitones": 0.4479,
+          "durationMs": 75
+        }
+      },
+      {
+        "mix": 0.21,
+        "word": "after",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 0.4656,
+          "pitchSemitones": 1.1809,
+          "durationMs": 250
+        },
+        "anchors": {
+          "envelopeDb": 1.0344,
+          "pitchSemitones": 0.7746,
+          "durationMs": 175
+        },
+        "fitted": {
+          "envelopeDb": 1.052,
+          "pitchSemitones": 0.6099,
+          "durationMs": 175
+        }
+      },
+      {
+        "mix": 0.21,
+        "word": "after",
+        "variant": "plain",
+        "pitchSemitones": 0,
+        "phrase": "task",
+        "profile": true,
+        "expected": "plain",
+        "prediction": "plain",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 0.4674,
+          "pitchSemitones": 1.0399,
+          "durationMs": 250
+        },
+        "anchors": {
+          "envelopeDb": 0.7895,
+          "pitchSemitones": 2.7703,
+          "durationMs": 100
+        },
+        "fitted": {
+          "envelopeDb": 0.862,
+          "pitchSemitones": 2.2119,
+          "durationMs": 100
+        }
+      },
+      {
+        "mix": 0.21,
+        "word": "after",
+        "variant": "broad_a",
+        "pitchSemitones": 0,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "broad_a",
+        "prediction": "broad_a",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 0.4962,
+          "pitchSemitones": 1.427,
+          "durationMs": 250
+        },
+        "anchors": {
+          "envelopeDb": 0.5657,
+          "pitchSemitones": 1.8917,
+          "durationMs": 25
+        },
+        "fitted": {
+          "envelopeDb": 0.1695,
+          "pitchSemitones": 0.0917,
+          "durationMs": 25
+        }
+      },
+      {
+        "mix": 0.21,
+        "word": "after",
+        "variant": "broad_a",
+        "pitchSemitones": 0,
+        "phrase": "task",
+        "profile": true,
+        "expected": "broad_a",
+        "prediction": "broad_a",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 0.9137,
+          "pitchSemitones": 0.5808,
+          "durationMs": 300
+        },
+        "anchors": {
+          "envelopeDb": 0.3153,
+          "pitchSemitones": 3.3388,
+          "durationMs": 25
+        },
+        "fitted": {
+          "envelopeDb": 0.2681,
+          "pitchSemitones": 0.8442,
+          "durationMs": 75
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": -3,
+        "phrase": "wait",
+        "profile": true,
+        "expected": "non_rhotic",
+        "prediction": "non_rhotic",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.5227,
+          "pitchSemitones": 0.5918,
+          "durationMs": 900
+        },
+        "anchors": {
+          "envelopeDb": 0.556,
+          "pitchSemitones": 1.7239,
+          "durationMs": 200
+        },
+        "fitted": {
+          "envelopeDb": 0.28,
+          "pitchSemitones": 2.3044,
+          "durationMs": 50
+        }
+      },
+      {
+        "mix": 0.79,
+        "word": "more",
+        "variant": "non_rhotic",
+        "pitchSemitones": -3,
+        "phrase": "time",
+        "profile": true,
+        "expected": "non_rhotic",
+        "prediction": "non_rhotic",
+        "analysisReason": "The whole word and its vowel region were closer to the same public pronunciation example.",
+        "stock": {
+          "envelopeDb": 1.7313,
+          "pitchSemitones": 0.4136,
+          "durationMs": 1050
+        },
+        "anchors": {
+          "envelopeDb": 0.4944,
+          "pitchSemitones": 3.001,
+          "durationMs": 225
+        },
+        "fitted": {
+          "envelopeDb": 0.2869,
+          "pitchSemitones": 2.995,
+          "durationMs": 25
+        }
+      }
+    ]
+  },
+  "kokoro": {
+    "syntheticVoice": "Kokoro bf_isabella",
+    "heldOut": "wait",
+    "probes": [
+      {
+        "word": "more",
+        "intended": "plain",
+        "predicted": null,
+        "reason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stockError": {
+          "envelopeDb": 2.564230503713731,
+          "pitchSemitones": 1.7924107861508998,
+          "durationMs": 266.6249999999999
+        },
+        "fittedError": {
+          "envelopeDb": 2.20360958374525,
+          "pitchSemitones": 0.9188971399234318,
+          "durationMs": 191.62500000000017
+        }
+      },
+      {
+        "word": "more",
+        "intended": "non_rhotic",
+        "predicted": null,
+        "reason": "The local recognizer could not confirm the displayed phrase.",
+        "stockError": {
+          "envelopeDb": 2.564230503713731,
+          "pitchSemitones": 1.7924107861508998,
+          "durationMs": 266.6249999999999
+        },
+        "fittedError": null
+      },
+      {
+        "word": "after",
+        "intended": "plain",
+        "predicted": null,
+        "reason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stockError": {
+          "envelopeDb": 2.564230503713731,
+          "pitchSemitones": 1.7924107861508998,
+          "durationMs": 266.6249999999999
+        },
+        "fittedError": {
+          "envelopeDb": 2.6917009766045923,
+          "pitchSemitones": 4.505623161129338,
+          "durationMs": 466.62500000000006
+        }
+      },
+      {
+        "word": "after",
+        "intended": "broad_a",
+        "predicted": null,
+        "reason": "The matched public voice did not give a clear result for both the word and its vowel region.",
+        "stockError": {
+          "envelopeDb": 2.564230503713731,
+          "pitchSemitones": 1.7924107861508998,
+          "durationMs": 266.6249999999999
+        },
+        "fittedError": {
+          "envelopeDb": 2.3079796146007205,
+          "pitchSemitones": 0.42327824207076814,
+          "durationMs": 216.62500000000006
+        }
+      }
+    ]
+  },
+  "kittenImportedAdapterSha256": "f75457c0a6186a9adfc45ab02e4110dc64a09c7d2c8dd69f09e2f1af79dd6c7d",
+  "sourceNote": "sourceSha256 describes the delivered files. During the Kitten benchmark, the pronunciation function gained an export for testing. Removing the export reproduces the imported hash."
+}

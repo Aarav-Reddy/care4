@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/build-manifest.schema.json",
+  "title": "Care4 Build Manifest 1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_id",
+    "build_date",
+    "build_date_basis",
+    "last_remediation_date",
+    "last_remediation_date_basis",
+    "repository_commit_before_work",
+    "branch",
+    "initial_dirty_state",
+    "root_agents_sha256",
+    "python_version",
+    "dependency_lock_sha256",
+    "source_tree_fingerprint",
+    "schema_digests",
+    "ontology_sha256",
+    "rubric_sha256",
+    "capability_manifest_sha256",
+    "runtime_support_policy_sha256",
+    "speech_presentation_catalog_sha256",
+    "speech_presentation_safety_policy_sha256",
+    "migrations",
+    "implemented_operational_modes",
+    "verification_results",
+    "known_limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/build-manifest.schema.json"
+    },
+    "build_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "build_date_basis": {
+      "type": "string",
+      "const": "Original source archive build date retained from repository evidence."
+    },
+    "last_remediation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_remediation_date_basis": {
+      "type": "string",
+      "const": "Most recent repository remediation date for this local MVP checkout."
+    },
+    "repository_commit_before_work": {
+      "type": "string",
+      "pattern": "^(?:[a-f0-9]{40}|UNBORN)$",
+      "maxLength": 40
+    },
+    "branch": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "initial_dirty_state": {
+      "type": "array",
+      "maxItems": 10000,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 1024
+      }
+    },
+    "root_agents_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "python_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+",
+      "maxLength": 80
+    },
+    "dependency_lock_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "source_tree_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "scope",
+        "excluded_paths",
+        "file_count",
+        "uncompressed_bytes",
+        "sha256"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "const": "CARE4_SOURCE_TREE_SHA256_V1"
+        },
+        "scope": {
+          "type": "string",
+          "const": "DISTRIBUTABLE_SOURCE_ALLOWLIST_EXCLUDING_MANIFEST"
+        },
+        "excluded_paths": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "policies/build_manifest.v1.json"
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "file_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4999
+        },
+        "uncompressed_bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 67108864
+        },
+        "sha256": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "schema_digests": {
+      "type": "array",
+      "minItems": 21,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^schemas/v[0-9]+/[a-z0-9-]+\\.schema\\.json$",
+            "maxLength": 200
+          },
+          "sha256": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "ontology_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "rubric_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "capability_manifest_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "runtime_support_policy_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "speech_presentation_catalog_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "speech_presentation_safety_policy_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "migrations": {
+      "type": "array",
+      "maxItems": 512,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+\\.[0-9]{4}_[a-z0-9_]+$",
+        "maxLength": 200
+      }
+    },
+    "implemented_operational_modes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/operationalMode"
+      }
+    },
+    "verification_results": {
+      "type": "array",
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "command",
+          "status"
+        ],
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "FAIL",
+              "SKIPPED",
+              "UNAVAILABLE",
+              "TIMED_OUT",
+              "NOT_RUN"
+            ]
+          }
+        }
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}New assignment discussion{% endblock %}
+{% block content %}
+<h1>Start Assignment Discussion Support</h1>
+<div class="notice">
+  <p>This creates a neutrally ordered evidence matrix for human discussion. It does not rank, assign, reject, infer personality or protected traits, or guarantee compatibility.</p>
+</div>
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1">
+  <h2>The assignment discussion was not created</h2>
+  <p>Review the highlighted fields. Nothing was assigned or rejected.</p>
+  {{ form.non_field_errors }}
+</div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  <fieldset>
+    <legend>Tenant-scoped people and exact consent</legend>
+    {{ form.recipient.as_field_group }}
+    {{ form.workers.as_field_group }}
+    {{ form.consent_grant.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>One documented job- or care-relevant requirement</legend>
+    {{ form.requirement_code.as_field_group }}
+    {{ form.requirement_description.as_field_group }}
+    {{ form.requirement_source.as_field_group }}
+    {{ form.requirement_is_required.as_field_group }}
+    {{ form.job_or_care_relevance_confirmed.as_field_group }}
+  </fieldset>
+  <button type="submit">Create neutral discussion matrix</button>
+</form>
+<p><a href="{% url 'workforce:assignments' %}">Cancel and return to discussions</a></p>
+{% endblock %}

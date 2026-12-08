@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/simulation-turn-response.schema.json",
+  "title": "Care4 Encrypted Simulation Turn Response 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "action_codes",
+    "question_code",
+    "state_before",
+    "state_after",
+    "transition_code",
+    "critical_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "action_codes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+      }
+    },
+    "question_code": {
+      "oneOf": [
+        {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state_before": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,79}$",
+      "maxLength": 80
+    },
+    "state_after": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,79}$",
+      "maxLength": 80
+    },
+    "transition_code": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,79}:[A-Z][A-Z0-9_]{1,79}$",
+      "maxLength": 161
+    },
+    "critical_review": {
+      "type": "boolean"
+    }
+  }
+}

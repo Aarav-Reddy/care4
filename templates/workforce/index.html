@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Workforce workflows{% endblock %}
+{% block content %}
+<h1>Training and Assignment Discussion Support</h1>
+<div class="card-grid">
+<article><h2>Care workers</h2><p>Pseudonymous, customer-confirmed records only.</p><a href="{% url 'workforce:workers' %}">Open workers</a></article>
+{% if can_view_training %}<article><h2>Training plans</h2><p>Human-approved modules; completion is not certification.</p><a href="{% url 'workforce:training' %}">Open training</a></article>{% endif %}
+<article><h2>Readiness</h2><p>Version-linked evidence with expiry and human review.</p><a href="{% url 'workforce:readiness' %}">Open readiness</a></article>
+{% if can_view_assignment %}<article><h2>Assignment Discussion Support</h2><p>Neutral comparison without ranking or automatic decisions.</p><a href="{% url 'workforce:assignments' %}">Open discussions</a></article>{% endif %}
+{% if can_view_outcomes %}<article><h2>Outcomes</h2><p>Tenant-local descriptive follow-up; no causal claim.</p><a href="{% url 'workforce:outcomes' %}">Open outcomes</a></article>{% endif %}
+{% if can_view_fairness %}<article><h2>Fairness and validation registry</h2><p>Separate aggregate study governance.</p><a href="{% url 'workforce:fairness' %}">Open registry</a></article>{% endif %}
+</div>
+{% endblock %}

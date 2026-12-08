@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/scenario-set-export.schema.json",
+  "title": "Care4 Scenario Set Privacy Export Record 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scenario_set_id",
+    "organization_id",
+    "profile_id",
+    "profile_version",
+    "scenario_set_version",
+    "ontology_version",
+    "rubric_version",
+    "policy_version",
+    "operational_mode",
+    "seed",
+    "selected_categories",
+    "difficulty_distribution",
+    "state",
+    "compiler_digest",
+    "created_by_pseudonymous_id",
+    "reviewed_by_pseudonymous_id",
+    "created_at",
+    "published_at",
+    "instances"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "scenario_set_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "profile_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "scenario_set_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "ontology_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "policy_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "operational_mode": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/operationalMode"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
+    },
+    "selected_categories": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+        "maxLength": 64
+      }
+    },
+    "difficulty_distribution": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]{1,31}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "maxProperties": 16
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "GENERATED",
+        "UNDER_REVIEW",
+        "PUBLISHED",
+        "RETIRED"
+      ]
+    },
+    "compiler_digest": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "created_by_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "reviewed_by_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "created_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "published_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "instances": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/generated-scenario-instance.schema.json"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "PUBLISHED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reviewed_by_pseudonymous_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          },
+          "published_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          }
+        }
+      }
+    }
+  ]
+}

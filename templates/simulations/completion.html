@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Simulation completion{% endblock %}
+{% block content %}
+<h1>Simulation completed</h1>
+<p>The structured exercise is complete. This is not a score, certification, employment recommendation, or prediction.</p>
+<p>An authorized human reviewer must evaluate observable actions, evidence, uncertainty, profile limitations, and accommodation status.</p>
+{% if session.assessment.state == 'FINALIZED' or session.assessment.state == 'AMENDED' %}<p><a href="{% url 'simulations:appeal' session.assessment.id %}">Request correction or appeal after review</a></p>{% else %}<p>Correction and appeal become available after the human review is finalized.</p>{% endif %}
+{% endblock %}

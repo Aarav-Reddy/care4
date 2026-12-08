@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Independent second review{% endblock %}
+{% block content %}
+<h1>Independent critical second review</h1>
+<div class="notice">
+  <p>You must be a different authorized reviewer from the primary reviewer and the candidate.</p>
+  <p>Confirming records accountable human judgment. Disagreement opens reconciliation and cannot finalize or sign the result.</p>
+</div>
+<p>{{ assessment.session.recipient.display_code }} · {{ assessment.session.candidate.display_label|default:assessment.session.candidate.username }} · primary human outcome {{ assessment.human_review_outcome|title }}</p>
+<details class="technical-details"><summary>Technical assessment reference</summary><code>{{ assessment.id|stringformat:"s"|slice:":8" }}</code></details>
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Second review was not saved</h2>{{ form.non_field_errors }}</div>{% endif %}
+{% if can_submit %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Record independent second review</button>
+</form>
+{% else %}<div class="notice"><p>This account cannot complete this particular independent review. Return to the assessment and use a different authorized reviewer.</p></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/privacy-export.schema.json",
+  "title": "Care4 Privacy Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "export_id",
+    "organization_id",
+    "subject_pseudonymous_id",
+    "subject_kind",
+    "requested_by_pseudonymous_id",
+    "authorized_by_pseudonymous_id",
+    "created_at",
+    "expires_at",
+    "format",
+    "sensitivity_warning",
+    "raw_media_included",
+    "records",
+    "included_data_classes",
+    "exclusions",
+    "media_manifest",
+    "co_subject_manifest",
+    "manifest_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "export_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "subject_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "subject_kind": {
+      "type": "string",
+      "enum": ["CARE_RECIPIENT", "CARE_WORKER_CANDIDATE"]
+    },
+    "requested_by_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "authorized_by_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "created_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "expires_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "CANONICAL_PLAINTEXT_JSON",
+        "SIGNED_PLAINTEXT_JSON",
+        "SCRYPT_AES_256_GCM"
+      ]
+    },
+    "sensitivity_warning": {
+      "type": "string",
+      "const": "This export is sensitive. It leaves Care4-controlled access, deletion, and retention protections when copied."
+    },
+    "raw_media_included": {
+      "type": "boolean",
+      "const": false
+    },
+    "records": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "record_type",
+          "record_id",
+          "record_schema_id",
+          "record_schema_version",
+          "canonical_json_base64url",
+          "content_digest"
+        ],
+        "properties": {
+          "record_type": {
+            "type": "string",
+            "enum": [
+              "CARE_RECIPIENT_PROFILE",
+              "COMMUNICATION_STYLE_PROFILE",
+              "PROFILE_SOURCE_ITEM",
+              "CONSENT_GRANT",
+              "ROUTINE_INTERACTION_METADATA",
+              "ROUTINE_INTERACTION_ANNOTATION",
+              "SCENARIO_SET",
+              "SUBJECT_CONSENT",
+              "CANDIDATE_PARTICIPATION",
+              "CANDIDATE_ASSESSMENT",
+              "CANDIDATE_TRAINING",
+              "CANDIDATE_RETEST",
+              "CANDIDATE_RETEST_COMPARISON",
+              "CANDIDATE_READINESS",
+              "RECIPIENT_ASSESSMENT_PLAN",
+              "AUTHORIZED_REDACTED_RESULT",
+              "ASSESSMENT_PACKAGE",
+              "TRAINING_PLAN",
+              "READINESS_RECORD",
+              "ASSIGNMENT_SUPPORT_REVIEW",
+              "OUTCOME_OBSERVATION",
+              "AUDIT_METADATA"
+            ]
+          },
+          "record_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          },
+          "record_schema_id": {
+            "type": "string",
+            "pattern": "^https://care4\\.local/schemas/v1/[a-z0-9-]+\\.schema\\.json$",
+            "maxLength": 160
+          },
+          "record_schema_version": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+          },
+          "canonical_json_base64url": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]*={0,2}$",
+            "maxLength": 2097152
+          },
+          "content_digest": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "included_data_classes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["data_class", "reason_code", "explanation"],
+        "properties": {
+          "data_class": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "reason_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "explanation": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          }
+        }
+      }
+    },
+    "media_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_care_recipient_media_included",
+        "generated_audio_included",
+        "candidate_audio_collected",
+        "candidate_video_collected"
+      ],
+      "properties": {
+        "raw_care_recipient_media_included": {"type": "boolean", "const": false},
+        "generated_audio_included": {"type": "boolean", "const": false},
+        "candidate_audio_collected": {"type": "boolean", "const": false},
+        "candidate_video_collected": {"type": "boolean", "const": false}
+      }
+    },
+    "co_subject_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handling", "redacted_fields", "unrelated_subject_records_included"],
+      "properties": {
+        "handling": {"type": "string", "const": "REDACTED_OR_EXCLUDED"},
+        "redacted_fields": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1, "maxLength": 200}
+        },
+        "unrelated_subject_records_included": {"type": "boolean", "const": false}
+      }
+    },
+    "manifest_digest": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    }
+  }
+}

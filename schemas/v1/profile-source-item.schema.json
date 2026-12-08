@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/profile-source-item.schema.json",
+  "title": "Care4 Profile Source Item 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "item_id",
+    "dimension",
+    "content",
+    "source_label",
+    "source",
+    "author_pseudonymous_id",
+    "recorded_at",
+    "verification_status",
+    "reviewer_pseudonymous_id",
+    "applicable_context",
+    "review_due_at",
+    "conflict_group",
+    "scenario_use_allowed"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "item_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "dimension": {
+      "type": "string",
+      "enum": [
+        "COMMUNICATION",
+        "SPEECH_RESPONSE",
+        "LANGUAGE_ADDRESS",
+        "ROUTINES",
+        "FOOD_DRINK",
+        "CULTURAL_RELIGIOUS",
+        "ENVIRONMENT",
+        "STRESSORS",
+        "REASSURING",
+        "UNHELPFUL",
+        "ROUTINE_CHANGE",
+        "CORRECTION",
+        "RUSHING",
+        "UNEXPECTED_TOUCH",
+        "SUPPORT_NEEDS",
+        "OBSERVED_RESPONSE",
+        "SAFETY_CONCERN",
+        "CARE_PLAN_RULE",
+        "EFFECTIVE_INTERVENTION",
+        "INEFFECTIVE_INTERVENTION",
+        "ESCALATION",
+        "FAMILY_BOUNDARY",
+        "ACCESSIBILITY",
+        "OPEN_QUESTION"
+      ]
+    },
+    "content": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/longText"
+    },
+    "source_label": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sourceLabel"
+    },
+    "source": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+    },
+    "source_date": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/date"
+    },
+    "author_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "recorded_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PENDING",
+        "VERIFIED",
+        "REJECTED",
+        "CONFLICTED"
+      ]
+    },
+    "reviewer_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "applicable_context": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "review_due_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "conflict_group": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$",
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "scenario_use_allowed": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_label": {
+            "const": "SPECULATION"
+          }
+        },
+        "required": [
+          "source_label"
+        ]
+      },
+      "then": {
+        "properties": {
+          "scenario_use_allowed": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_label": {
+            "enum": [
+              "CLINICAL_OR_CARE_PLAN_FACT",
+              "POLICY_OR_SAFETY_RULE"
+            ]
+          },
+          "scenario_use_allowed": {
+            "const": true
+          }
+        },
+        "required": [
+          "source_label",
+          "scenario_use_allowed"
+        ]
+      },
+      "then": {
+        "properties": {
+          "verification_status": {
+            "const": "VERIFIED"
+          },
+          "reviewer_pseudonymous_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          }
+        }
+      }
+    }
+  ]
+}

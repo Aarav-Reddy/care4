@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Readiness{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Version-linked evidence</p>
+    <h1>Readiness and review currency</h1>
+    <p>Current means an authorized human reviewed the exact assessment, profile, scenario, consent, and training basis shown here. It is not certification or an employment decision.</p>
+  </div>
+</header>
+{% if records %}
+<div class="table-scroll" role="region" aria-label="Readiness records" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Worker</th>
+        <th scope="col">Recipient</th>
+        <th scope="col">Profile</th>
+        <th scope="col">Recorded state</th>
+        <th scope="col">Usable now</th>
+        <th scope="col">Basis</th>
+        <th scope="col">Expires</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in records %}
+      <tr>
+        <th scope="row">{{ item.row.worker.display_code }}</th>
+        <td>{{ item.row.recipient.display_code }}</td>
+        <td>Version {{ item.row.profile_version.version_number }}</td>
+        <td>{{ item.row.get_state_display }}</td>
+        <td>{% if item.basis_status.available %}Current reviewed basis{% else %}Unavailable: {{ item.basis_status.reason }}{% endif %}</td>
+        <td>
+          {% if item.row.basis_assessment_id %}
+            Human-finalized assessment{% if item.row.basis_retest_id %} and linked retest{% endif %}
+          {% else %}
+            Legacy basis not recorded
+          {% endif %}
+        </td>
+        <td>{{ item.row.expires_at|date:"M j, Y, P" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No readiness records are available.</p>
+{% endif %}
+{% endblock %}

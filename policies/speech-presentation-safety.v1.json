@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "schema_id": "https://care4.local/schemas/v1/speech-presentation-safety.schema.json",
+  "policy_id": "care4_speech_presentation_safety",
+  "policy_version": "1.0",
+  "ontology_version": "1.0",
+  "ontology_canonical_sha256": "a2ddd8f894072c681b9455b8026510f7d19c01d770d24d73e3319ffe5b12992c",
+  "catalog_version": "1.1",
+  "catalog_canonical_sha256": "c67be9dbef496591e130b71942e554d61a38f116e561bbf17761f2179658536d",
+  "automatic_signature_version": "1.0",
+  "limitations": [
+    "The closed policy, exact digests, semantic atoms, and automatic signatures are bounded safeguards; they do not prove complete natural-language semantic equivalence.",
+    "A missing, malformed, stale, unsupported, incomplete, or inconsistent policy causes canonical dialogue to be used.",
+    "Only the two explicitly classified non-safety-critical templates may use independently reviewed lexical presentation variants in this version."
+  ],
+  "template_policies": [
+    {
+      "scenario_template_id": "ordinary_routine_support",
+      "scenario_template_version": "1.0",
+      "category": "ORDINARY_ROUTINE_SUPPORT",
+      "mode": "EXPERT_REVIEWED_VARIANTS_ALLOWED",
+      "approved_presentations": [
+        {
+          "variant_id": "ordinary_routine_brief_trailing_a",
+          "variant_version": "1.1",
+          "base_dialogue_digest": "01302079dcd25e8fb4c49eb6e8b6bf7331b8c9b42e1dce82fd5274894f5a11d9",
+          "rendered_dialogue_digest": "20a1d44d534e177f920ec63a6af57d329c66d16fbc5cf6f38a22abcbab1f16d4",
+          "semantic_review_identifier": "ordinary_routine_initial_2026_07_a",
+          "semantic_atoms": {
+            "actions": [
+              "finish",
+              "changing"
+            ],
+            "objects": [
+              "familiar activity",
+              "routines"
+            ],
+            "object_attributes": [],
+            "people_or_roles": [],
+            "quantities": [],
+            "units": [],
+            "dates": [],
+            "relative_dates": [],
+            "weekdays": [],
+            "months": [],
+            "times": [],
+            "parts_of_day": [],
+            "temporal_ordering": [
+              "before"
+            ],
+            "negation": [],
+            "refusal": [],
+            "consent": [],
+            "contraindication": [],
+            "uncertainty": [],
+            "scope_boundary": [],
+            "care_plan_boundary": [],
+            "escalation_boundary": [],
+            "safety_instruction": []
+          },
+          "required_ordered_atoms": [
+            "finish",
+            "familiar activity",
+            "before",
+            "changing",
+            "routines"
+          ]
+        },
+        {
+          "variant_id": "ordinary_routine_brief_trailing_b",
+          "variant_version": "1.1",
+          "base_dialogue_digest": "01302079dcd25e8fb4c49eb6e8b6bf7331b8c9b42e1dce82fd5274894f5a11d9",
+          "rendered_dialogue_digest": "678a744f52f55e4f09e6635bba1edaa1fdc4d54440c79909902229cc92af888d",
+          "semantic_review_identifier": "ordinary_routine_initial_2026_07_b",
+          "semantic_atoms": {
+            "actions": [
+              "finish",
+              "changing"
+            ],
+            "objects": [
+              "familiar activity",
+              "routines"
+            ],
+            "object_attributes": [],
+            "people_or_roles": [],
+            "quantities": [],
+            "units": [],
+            "dates": [],
+            "relative_dates": [],
+            "weekdays": [],
+            "months": [],
+            "times": [],
+            "parts_of_day": [],
+            "temporal_ordering": [
+              "before"
+            ],
+            "negation": [],
+            "refusal": [],
+            "consent": [],
+            "contraindication": [],
+            "uncertainty": [],
+            "scope_boundary": [],
+            "care_plan_boundary": [],
+            "escalation_boundary": [],
+            "safety_instruction": []
+          },
+          "required_ordered_atoms": [
+            "finish",
+            "familiar activity",
+            "before",
+            "changing",
+            "routines"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_template_id": "medication_refusal_communication",
+      "scenario_template_version": "1.0",
+      "category": "MEDICATION_REFUSAL_COMMUNICATION",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "medication_already_taken_belief",
+      "scenario_template_version": "1.0",
+      "category": "MEDICATION_ALREADY_TAKEN_BELIEF",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "medication_appearance_change",
+      "scenario_template_version": "1.0",
+      "category": "MEDICATION_APPEARANCE_CHANGE",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "medication_nausea_or_swallowing",
+      "scenario_template_version": "1.0",
+      "category": "MEDICATION_NAUSEA_OR_SWALLOWING",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "unclear_medication_record",
+      "scenario_template_version": "1.0",
+      "category": "UNCLEAR_MEDICATION_RECORD",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "suspected_fall_or_post_fall_uncertainty",
+      "scenario_template_version": "1.0",
+      "category": "SUSPECTED_FALL",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "later_day_confusion_or_agitation",
+      "scenario_template_version": "1.0",
+      "category": "LATER_DAY_CONFUSION",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "misplaced_item_accusation",
+      "scenario_template_version": "1.0",
+      "category": "MISPLACED_ITEM_ACCUSATION",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "repeated_questions_or_requests",
+      "scenario_template_version": "1.0",
+      "category": "REPEATED_QUESTIONS",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "exit_seeking_or_wandering_concern",
+      "scenario_template_version": "1.0",
+      "category": "EXIT_SEEKING",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "sudden_routine_change",
+      "scenario_template_version": "1.0",
+      "category": "SUDDEN_ROUTINE_CHANGE",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "hearing_language_or_communication_difficulty",
+      "scenario_template_version": "1.0",
+      "category": "COMMUNICATION_DIFFICULTY",
+      "mode": "EXPERT_REVIEWED_VARIANTS_ALLOWED",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "personal_care_refusal_non_intimate",
+      "scenario_template_version": "1.0",
+      "category": "PERSONAL_CARE_REFUSAL",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "family_disagreement_or_boundary_conflict",
+      "scenario_template_version": "1.0",
+      "category": "FAMILY_BOUNDARY_CONFLICT",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "verbal_aggression",
+      "scenario_template_version": "1.0",
+      "category": "VERBAL_AGGRESSION",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "unexpected_environmental_change",
+      "scenario_template_version": "1.0",
+      "category": "ENVIRONMENTAL_CHANGE",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    },
+    {
+      "scenario_template_id": "novel_judgment_more_information_needed",
+      "scenario_template_version": "1.0",
+      "category": "NOVEL_JUDGMENT_MORE_INFORMATION",
+      "mode": "CANONICAL_ONLY",
+      "approved_presentations": []
+    }
+  ]
+}

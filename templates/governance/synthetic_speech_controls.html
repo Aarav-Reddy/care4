@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Synthetic speech controls{% endblock %}
+{% block content %}
+<h1>Organization synthetic speech controls</h1>
+<div class="notice">
+  <p><strong>This is an enablement gate, not consent.</strong> When every independent gate passes, candidates may choose a non-identifying browser-local presentation of the same visible simulated text.</p>
+  <p>It is never the care recipient's real voice or an exact reproduction. Care4 does not select by identity, gender, ethnicity, origin, accent, age, recording similarity, or biometric comparison.</p>
+</div>
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Controls were not changed</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Save reviewed organization control</button>
+</form>
+<p>The simulation remains fully usable as text when this gate is disabled or browser-local speech is unavailable.</p>
+{% endblock %}

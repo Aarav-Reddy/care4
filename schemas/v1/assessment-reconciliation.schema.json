@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/assessment-reconciliation.schema.json",
+  "title": "Care4 Human Assessment Reconciliation 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "reconciliation_id", "assessment_id", "outcome", "human_explanation", "uncertainty_or_missing_information", "actor_id", "limitations_acknowledged"],
+  "properties": {
+    "schema_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"},
+    "reconciliation_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "assessment_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "outcome": {"type": "string", "enum": ["TRAINING_DISCUSSION", "ASSIGNMENT_DISCUSSION_SUPPORT", "SECOND_REVIEW_REQUIRED", "NO_OUTCOME_RECORDED"]},
+    "human_explanation": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "uncertainty_or_missing_information": {"type": "string", "maxLength": 2000},
+    "actor_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "limitations_acknowledged": {"type": "boolean", "const": true}
+  }
+}

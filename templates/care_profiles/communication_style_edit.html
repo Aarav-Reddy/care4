@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Edit communication-style draft{% endblock %}
+{% block content %}
+<h1>Edit non-identifying communication-style draft</h1>
+<p>{{ profile.recipient.display_code }} · Communication-style version {{ version.version_number }} · care-profile version {{ profile.version_number }}</p>
+<div class="notice">
+  <p>Only this encrypted draft will change. Published and historical versions remain immutable. No characteristic is derived from audio, and the result cannot alter scenario state or assessment.</p>
+  <p>Unchanged characteristics retain their existing reviewer attribution. The authenticated human editor is recorded only for a characteristic whose value or provenance changes.</p>
+</div>
+{% if not organization_enabled %}
+<div class="error-summary" role="alert"><h2>Organization feature disabled</h2><p>The draft remains available for review but cannot be edited while local synthetic-speech presentation is disabled.</p></div>
+{% endif %}
+{% if not effective_consent_exists %}
+<div class="error-summary" role="alert"><h2>Bound consent unavailable</h2><p>The exact bound grant must remain active, authority-accepted, unexpired, and scoped to synthetic-speech characteristics.</p></div>
+{% endif %}
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1">
+  <h2>Communication-style draft was not updated</h2>
+  {{ form.non_field_errors }}
+  <ul>
+    {% for field in form %}
+      {% for error in field.errors %}
+      <li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>
+      {% endfor %}
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.expected_revision }}
+  <fieldset>
+    <legend>Consent and representative language</legend>
+    {{ form.consent_grant.as_field_group }}
+    {{ form.preferred_language.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Pace, latency, and pauses</legend>
+    {{ form.speech_pace_category.as_field_group }}
+    {{ form.initial_response_latency_minimum_ms.as_field_group }}
+    {{ form.initial_response_latency_maximum_ms.as_field_group }}
+    {{ form.between_clause_pause_ms.as_field_group }}
+    {{ form.between_sentence_pause_ms.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Bounded repetition and vocabulary</legend>
+    {{ form.repetition_frequency.as_field_group }}
+    {{ form.repetition_maximum.as_field_group }}
+    {{ form.permitted_repeated_phrases.as_field_group }}
+    {{ form.permitted_repeated_questions.as_field_group }}
+    {{ form.preferred_vocabulary.as_field_group }}
+    {{ form.forms_of_address.as_field_group }}
+    {{ form.acknowledgement_phrases.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Conversational pattern</legend>
+    {{ form.common_sentence_length.as_field_group }}
+    {{ form.observed_unfinished_sentence_pattern.as_field_group }}
+    {{ form.unfinished_sentence_presentation_mode.as_field_group }}
+    {{ form.conversational_turn_length.as_field_group }}
+    {{ form.one_instruction_at_a_time.as_field_group }}
+  </fieldset>
+  <fieldset>
+    <legend>Optional shared-provenance convenience action</legend>
+    <p>Leave this action unselected to keep the independent choices below. Selecting it explicitly replaces all per-characteristic source, verification, and use choices on save.</p>
+    {{ form.source_label.as_field_group }}
+    {{ form.verification_state.as_field_group }}
+    {{ form.may_use_in_simulation.as_field_group }}
+    {{ form.shared_provenance_attestation.as_field_group }}
+  </fieldset>
+  <section aria-labelledby="characteristic-provenance-heading">
+    <h2 id="characteristic-provenance-heading">Per-characteristic provenance</h2>
+    {% for group in form.provenance_groups %}
+    <fieldset id="provenance-{{ group.key }}">
+      <legend>{{ group.label }} provenance</legend>
+      {{ group.source_label.as_field_group }}
+      {{ group.verification_state.as_field_group }}
+      {{ group.may_use_in_simulation.as_field_group }}
+      {% if group.reviewer_pseudonymous_id %}
+      <p>Current reviewer attribution is recorded. It changes only if this characteristic’s value or provenance changes.</p><details class="technical-details"><summary>Technical reviewer reference</summary><code>{{ group.reviewer_pseudonymous_id|slice:":8" }}</code></details>
+      {% else %}
+      <p>No prior reviewer attribution is recorded. A change will be attributed to the authenticated editor.</p>
+      {% endif %}
+    </fieldset>
+    {% endfor %}
+  </section>
+  <button type="submit"{% if not organization_enabled or not effective_consent_exists %} disabled{% endif %}>Save encrypted draft revision</button>
+</form>
+<p><a href="{% url 'care_profiles:communication_style_review' version.id %}">Cancel and return to review</a></p>
+{% endblock %}

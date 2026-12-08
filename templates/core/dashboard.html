@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Organization dashboard{% endblock %}
+{% block content %}
+<h1>{{ organization.display_name }} dashboard</h1>
+<div class="notice">
+  <h2>Local pilot boundary</h2>
+  <p>This build supports synthetic demonstrations, training, and shadow assessment. It never makes an employment, assignment, clinical, or emergency decision.</p>
+  <p><a href="{% url 'safety_notice' %}">Review the first-run safety notice</a></p>
+</div>
+<section aria-labelledby="overview-heading">
+  <h2 id="overview-heading">Workflow overview</h2>
+  <div class="card-grid">
+    {% if profile_access %}
+    <article><h3>Care profiles</h3><p>{{ counts.recipients }} recipients · {{ counts.profiles }} versions</p><a href="{% url 'care_profiles:recipients' %}">Open profiles</a></article>
+    {% endif %}
+    {% if scenario_access %}
+    <article><h3>Scenario sets</h3><p>{{ counts.scenario_sets }} generated sets</p>{% if scenario_review_access %}<a href="{% url 'simulations:scenario_sets' %}">Review scenarios</a>{% else %}<a href="{% url 'simulations:ontology' %}">Browse published ontology</a>{% endif %}</article>
+    {% endif %}
+    {% if simulation_access %}
+    <article><h3>Simulations</h3><p>{{ counts.sessions }} sessions</p><a href="{% url 'simulations:sessions' %}">Open simulations</a></article>
+    {% endif %}
+    {% if assessment_access %}
+    <article><h3>Human assessments</h3><p>{{ counts.assessments }} assessments</p><a href="{% url 'simulations:assessments' %}">Review evidence</a></article>
+    {% endif %}
+    {% if workforce_access %}
+    <article><h3>Training</h3><p>{{ counts.training_plans }} plans</p><a href="{% url 'workforce:training' %}">Open training plans</a></article>
+    {% endif %}
+    <article><h3>System readiness</h3><p>Offline capabilities and governance</p><a href="{% url 'system_doctor' %}">Open system doctor</a></article>
+  </div>
+</section>
+{% endblock %}

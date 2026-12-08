@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "model": "Qwen3-TTS-12Hz-0.6B-Base",
+  "syntheticOnly": true,
+  "speakers": ["kokoro", "kitten"],
+  "sourcePresets": {"kokoro": "bf_isabella", "kitten": "expr-voice-3-f"},
+  "sentences": [
+    {"text": "Please leave my glasses near the door.", "kokoroPhones": "plˈiz lˈiv mI ɡlˈɑːsɪz nˈɪə ðə dˈɔː.", "words": ["glasses", "door"], "seed": 71001},
+    {"text": "Do not put the warm towel on the chair.", "kokoroPhones": "du nˈɒt pʊt ðə wˈɔːm tˈWəl ɒn ðə tʃˈɛə.", "words": ["warm", "chair"], "seed": 71002}
+  ],
+  "arms": ["base-two", "base-six", "adapt-two", "adapt-six"],
+  "training": "Fit the Qwen acoustic-token output projection on the first two or all six enrollment recordings. Keep the speaker anchor fixed while extracting training states. The first two recordings provide the same audio and text context for all generation arms. Pool speaker embeddings over exactly the stated reading count.",
+  "selection": "Rank 16, strength 1.0. Fix generation seeds, audio context, sampling settings, and output limit before evaluation. Report every clip, including word errors. Held-out audio is reserved for scoring. No retries based on scores.",
+  "evaluation": "Compare each adapted arm with its matched base. Also compare adapted six with base two and adapted two. Report independent Whisper word errors, cross-text ECAPA ranking against the other voice, and word-level acoustics where alignment permits.",
+  "decision": "A candidate for further listening must improve mean cross-text speaker margin and mean matched target-word distance over base two and base six, with full word-measurement coverage, no higher total Whisper errors, and no newly lost negation. A claim that six beats two on speaker ranking also requires more first-place ranks than base two and adapted two. Passing this small panel does not validate an accent for people."
+}

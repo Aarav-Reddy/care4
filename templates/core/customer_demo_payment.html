@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Demo payment preview{% endblock %}
+{% block content %}
+<header class="simple-header">
+  <p class="eyebrow">Customer demo · session-only selection</p>
+  <h1>Sample Care4 pilot</h1>
+  <p class="lede">Preview what a plan-selection step could communicate without presenting a fake checkout or processing a payment.</p>
+</header>
+
+<div class="callout limitation-callout" role="note">
+  <h2>LOCAL DEMO — NO PAYMENT WILL BE PROCESSED</h2>
+  <p>This page has no card fields, payment provider, transaction, subscription, invoice, receipt, or external request.</p>
+</div>
+
+<section class="panel" aria-labelledby="plan-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Illustrative plan</p>
+      <h2 id="plan-title">Local recipient-specific practice pilot</h2>
+    </div>
+    <strong class="demo-price">$0.00</strong>
+  </div>
+  <ul class="evidence-list">
+    <li>One fictional recipient profile and source-labelled intake walkthrough</li>
+    <li>Optional synthetic audio upload with one-day local retention</li>
+    <li>Representative deterministic scenarios and human-reviewed evidence</li>
+    <li>Local-only demonstration support; no production service is purchased</li>
+  </ul>
+  <dl class="metadata-grid">
+    <div><dt>Demo subtotal</dt><dd>$0.00</dd></div>
+    <div><dt>Amount processed</dt><dd>$0.00</dd></div>
+  </dl>
+
+  {% if plan_selected %}
+    <p class="notice" role="status">Demo plan selected. No charge, payment transaction, subscription, or invoice was created.</p>
+  {% else %}
+    {% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h3>Selection was not saved</h3><p>Confirm that you understand this is a no-charge local preview.</p>{{ form.non_field_errors }}</div>{% endif %}
+    <form method="post" data-submit-once>
+      {% csrf_token %}
+      <div class="field">{{ form.confirm_no_charge.as_field_group }}</div>
+      <button type="submit">Confirm demo plan — no charge</button>
+    </form>
+  {% endif %}
+  <p><a href="{% url 'customer_demo_hub' %}">Back to customer demo</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/assignment-support-review.schema.json",
+  "title": "Care4 Assignment Discussion Support Review 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "review_id",
+    "organization_id",
+    "care_recipient_pseudonymous_id",
+    "operational_mode",
+    "neutral_ordering",
+    "requirements",
+    "candidate_entries",
+    "human_decision",
+    "automatic_assignment",
+    "automatic_rejection",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "review_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "care_recipient_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "operational_mode": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/operationalMode"
+    },
+    "neutral_ordering": {
+      "type": "string",
+      "enum": [
+        "ALPHABETICAL_PSEUDONYM",
+        "STABLE_RANDOM_WITH_RECORDED_SEED"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "requirement_code",
+          "description",
+          "source",
+          "job_or_care_relevance_confirmed"
+        ],
+        "properties": {
+          "requirement_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "description": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "source": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+          },
+          "job_or_care_relevance_confirmed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "candidate_entries": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidate_pseudonymous_id",
+          "neutral_display_label",
+          "confirmed_matches",
+          "unresolved_requirements",
+          "explicit_conflicts",
+          "missing_evidence",
+          "stale_evidence",
+          "reviewed_simulation_observations",
+          "training_status"
+        ],
+        "properties": {
+          "candidate_pseudonymous_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          },
+          "neutral_display_label": {
+            "type": "string",
+            "pattern": "^Care Worker [A-Z]-[0-9]{3,8}$",
+            "maxLength": 32
+          },
+          "confirmed_matches": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+          },
+          "unresolved_requirements": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+          },
+          "explicit_conflicts": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+          },
+          "missing_evidence": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+          },
+          "stale_evidence": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+          },
+          "reviewed_simulation_observations": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+          },
+          "training_status": {
+            "type": "string",
+            "enum": [
+              "NO_PLAN",
+              "PLANNED",
+              "IN_PROGRESS",
+              "COMPLETED",
+              "EXPIRED"
+            ]
+          }
+        }
+      }
+    },
+    "human_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_pseudonymous_id",
+        "decision",
+        "reason",
+        "overrides",
+        "unresolved_risk",
+        "additional_training_required",
+        "decided_at"
+      ],
+      "properties": {
+        "reviewer_pseudonymous_id": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "CONTINUE_HUMAN_DISCUSSION",
+            "REQUEST_MORE_INFORMATION",
+            "REQUEST_ADDITIONAL_TRAINING",
+            "NO_ASSIGNMENT_DECISION_RECORDED"
+          ]
+        },
+        "reason": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+        },
+        "overrides": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          }
+        },
+        "unresolved_risk": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "additional_training_required": {
+          "type": "boolean"
+        },
+        "decided_at": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+        }
+      }
+    },
+    "automatic_assignment": {
+      "type": "boolean",
+      "const": false
+    },
+    "automatic_rejection": {
+      "type": "boolean",
+      "const": false
+    },
+    "created_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    }
+  }
+}

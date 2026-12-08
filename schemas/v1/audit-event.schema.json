@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/audit-event.schema.json",
+  "title": "Care4 Minimal Audit Chain Event 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "organization_id",
+    "event_id",
+    "sequence",
+    "timestamp",
+    "actor_pseudonymous_id",
+    "action_code",
+    "object_type",
+    "object_pseudonymous_id",
+    "policy_or_schema_version",
+    "prior_event_hash",
+    "current_event_hash",
+    "result_code"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "event_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9223372036854775807
+    },
+    "timestamp": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "actor_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "action_code": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._]{0,79}$",
+      "maxLength": 80
+    },
+    "object_type": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+      "maxLength": 64
+    },
+    "object_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "policy_or_schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "prior_event_hash": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "current_event_hash": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "result_code": {
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "DENIED",
+        "VALIDATION_FAILED",
+        "CONFLICT",
+        "UNAVAILABLE",
+        "PARTIAL_FAILURE",
+        "TOMBSTONED"
+      ]
+    }
+  }
+}

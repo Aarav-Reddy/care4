@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Linked practice attempt{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Practice and retest</p>
+    <h1>Linked practice attempt</h1>
+    <p>This reuses the exact baseline profile, scenario set, and rubric. It does not prove that training caused a change.</p>
+  </div>
+  <span class="status-chip">{{ retest.get_state_display }}</span>
+</header>
+
+<dl class="metadata-grid">
+  <div><dt>Care worker</dt><dd>{{ retest.worker.display_code }}</dd></div>
+  <div><dt>Profile version</dt><dd>{{ retest.profile_version.version_number }}</dd></div>
+  <div><dt>Scenario-set version</dt><dd>{{ retest.scenario_set.scenario_set_version }}</dd></div>
+  <div><dt>Rubric version</dt><dd>{{ retest.rubric_version }}</dd></div>
+</dl>
+
+{% if candidate_mode %}
+  {% if retest.retest_session.notice_acceptance_id %}
+    <p><a class="button" href="{% url 'simulations:session' retest.retest_session.id %}">Open my practice attempt</a></p>
+  {% else %}
+    <p><a class="button" href="{% url 'simulations:candidate_notice' retest.retest_session.id %}">Review notice and begin</a></p>
+  {% endif %}
+{% else %}
+  <p>The care worker participates through their own authenticated account. Staff cannot impersonate the candidate.</p>
+  <p><a href="{% url 'simulations:sessions' %}">View staff-safe session status</a></p>
+{% endif %}
+
+{% if comparison %}
+  <p><a href="{% url 'workforce:comparison_detail' comparison.id %}">View the current neutral before/after comparison</a></p>
+{% elif can_compare %}
+  <form method="post" action="{% url 'workforce:comparison_create' retest.id %}">
+    {% csrf_token %}
+    <button type="submit">Create comparison after human review</button>
+  </form>
+  <p>A comparison is available only after the retest has a finalized human-reviewed assessment.</p>
+{% else %}
+  <p>No current human-reviewed comparison is available.</p>
+{% endif %}
+
+<details>
+  <summary>Technical version details</summary>
+  <dl>
+    <dt>Baseline assessment</dt><dd>{{ retest.baseline_assessment.id }}</dd>
+    <dt>Retest session</dt><dd>{{ retest.retest_session.id }}</dd>
+  </dl>
+</details>
+
+<p><a href="{% url 'workforce:training_detail' retest.training_plan.id %}">Back to training plan</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Export request{% endblock %}
+{% block content %}
+<h1>Request a privacy export</h1>
+<div class="notice"><p>Raw media is excluded by default. The generated file is encrypted at rest, access-controlled, short-lived, and schema validated. A downloaded copy leaves Care4-controlled retention and access controls.</p></div>
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Export was not generated</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Generate bounded export</button></form>
+{% endblock %}
+

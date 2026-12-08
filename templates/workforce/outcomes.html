@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Outcome follow-up{% endblock %}
+{% block content %}
+<h1>Outcome follow-up</h1>
+<p>Tenant-local descriptive observations support future validation. They do not establish that a simulation caused or prevented an outcome.</p>
+<p>
+  <a href="{% url 'workforce:metrics' %}">View local descriptive metrics</a>
+  {% if can_create %} · <a href="{% url 'workforce:outcome_create' %}">Record an outcome follow-up</a>{% endif %}
+</p>
+{% if outcomes %}
+<div class="table-scroll">
+  <table>
+    <thead><tr><th>Category</th><th>Window</th><th>Date</th><th>Source label</th><th>Verification</th></tr></thead>
+    <tbody>
+    {% for item in outcomes %}
+      <tr>
+        <td>{{ item.get_category_display }}</td>
+        <td>{{ item.get_observation_window_display }}</td>
+        <td>{{ item.observed_on }}</td>
+        <td>{{ item.get_source_label_display }}</td>
+        <td>{{ item.verification_status }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No outcome observations are available.</p>
+{% endif %}
+{% endblock %}

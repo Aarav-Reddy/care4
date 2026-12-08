@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Retention status{% endblock %}
+{% block content %}
+<h1>Retention status</h1>
+<p>Current UTC time: {{ now|date:"c" }}</p>
+<h2>Raw routine media</h2>
+{% if interactions %}<ul>{% for item in interactions %}<li>{{ item.id }} · expires {{ item.media_expires_at|date:"c" }}{% if item.hold_until %} · documented hold until {{ item.hold_until|date:"c" }}{% endif %}</li>{% endfor %}</ul>{% else %}<p>No retained raw media.</p>{% endif %}
+<h2>Generated exports</h2>
+{% if exports %}<ul>{% for item in exports %}<li>{{ item.get_export_kind_display }} · {{ item.id }} · expires {{ item.expires_at|date:"c" }}</li>{% endfor %}</ul>{% else %}<p>No retained exports.</p>{% endif %}
+<p>Application-managed retention does not control operating-system snapshots, external backup software, or manually copied files.</p>
+{% endblock %}

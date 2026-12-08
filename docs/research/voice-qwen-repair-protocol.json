@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "statusAtRegistration": "The contextual comparison was already known. Wav2Vec2 reported one substitution in the six-reading arm. Whisper reported zero errors in both arms. This follow-up is post hoc. No alternate render, alternate transcript, or alternate speaker ranking was available.",
+  "panel": "preference",
+  "inputSha256": {
+    "preference-stimuli.json": "293555e60b273a0dadbd3b9760395446b21de08672bea97508b96dc55cdeeef2",
+    "preference-ctxtwo-full.json": "de6cc1a505b2a3c9ee20358109ee6fa958f27e0aea6538a23625de5e6c07581d",
+    "preference-ctxsix-full.json": "694eca60d27b742459c5fb3e23f35c181da8e83b7ba25076d8a14d4937f43e25"
+  },
+  "baselineReportSha256": "f9bd7edf3be762db31c7f14c79f0b3757f0132bc6b7b4a41d3f14cd756974aa4",
+  "arms": {
+    "ctxtwo": "repairtwo",
+    "ctxsix": "repairsix"
+  },
+  "casesPerArm": 16,
+  "recognizer": "Use the same local quantized Wav2Vec2 base 960h recognizer and deterministic word alignment as the original contextual comparison. Verify the original render against its stored PCM hash and its recognized words against the frozen baseline. A failed verification stops the run.",
+  "trigger": "Apply the same rule to all original clips in both arms. Attempt a retry only when the original Wav2Vec2 transcript has at least one substitution, deletion, or insertion.",
+  "seed": {
+    "base": 63000,
+    "speakerStep": 100,
+    "retryOffset": 10000
+  },
+  "retry": "Generate one alternate per flagged clip. Add the retry offset to the original seed. Keep the exact sentence, enrollment, speaker-vector pooling, two passages, model checkpoint, and decoder settings. Keep each original render and every completed alternate.",
+  "selection": "Select the alternate only if it has fewer Wav2Vec2 word edits, introduces no deletion of an additional target position, introduces no new polarity edit, and loses no target negation. A polarity edit is new if its type, position, expected word, or heard word differs from all original polarity edits. Otherwise keep the original. Speaker ranking, Whisper, and listening judgments take no part in selection.",
+  "evaluation": "Score all selected clips, including unchanged originals. Compare both repaired arms with the original contextual arms. Report all attempts and decisions. Report word edits and lost negations for Wav2Vec2 and Whisper separately, along with speaker rank and acoustics.",
+  "scope": "Use only the four frozen synthetic speakers and four held-out sentences from the contextual comparison. Run all models locally. Store private trial artifacts with the original synthetic inputs. The outcomes apply to this retrospective panel."
+}

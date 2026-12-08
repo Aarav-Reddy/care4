@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/routine-interaction-annotation.schema.json",
+  "title": "Care4 Routine Interaction Annotation 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "labeledObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "source_label"
+      ],
+      "properties": {
+        "text": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+        },
+        "source_label": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sourceLabel"
+        }
+      }
+    },
+    "nullableLabeledObservation": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/labeledObservation"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "annotation_id",
+    "organization_id",
+    "recipient_pseudonymous_id",
+    "routine",
+    "immediately_preceded_by",
+    "request_made",
+    "initial_response",
+    "communication_characteristics",
+    "helpful_response_tried",
+    "observed_outcome",
+    "previously_reported_unhelpful_response",
+    "effectiveness_observations",
+    "annotator_pseudonymous_id",
+    "observed_at",
+    "media_id"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "annotation_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "recipient_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "routine": {
+      "$ref": "#/$defs/labeledObservation"
+    },
+    "immediately_preceded_by": {
+      "$ref": "#/$defs/labeledObservation"
+    },
+    "request_made": {
+      "$ref": "#/$defs/labeledObservation"
+    },
+    "initial_response": {
+      "$ref": "#/$defs/labeledObservation"
+    },
+    "communication_characteristics": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "characteristic",
+          "observation",
+          "source_label"
+        ],
+        "properties": {
+          "characteristic": {
+            "type": "string",
+            "enum": [
+              "SPEECH_PACE",
+              "APPROXIMATE_VOLUME",
+              "RESPONSE_LATENCY",
+              "PAUSE_PATTERN",
+              "REPEATED_WORDS",
+              "REPEATED_QUESTIONS",
+              "REPEATED_STORIES",
+              "WORD_FINDING_DIFFICULTY_OBSERVED",
+              "UNFINISHED_SENTENCES",
+              "REDUCED_CLARITY_OR_SLURRING_OBSERVED",
+              "PREFERRED_LANGUAGE",
+              "VOCABULARY",
+              "FORM_OF_ADDRESS",
+              "NONVERBAL_GESTURE"
+            ]
+          },
+          "observation": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "source_label": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sourceLabel"
+          }
+        }
+      }
+    },
+    "helpful_response_tried": {
+      "$ref": "#/$defs/nullableLabeledObservation"
+    },
+    "observed_outcome": {
+      "$ref": "#/$defs/nullableLabeledObservation"
+    },
+    "previously_reported_unhelpful_response": {
+      "$ref": "#/$defs/nullableLabeledObservation"
+    },
+    "effectiveness_observations": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "context",
+          "approach",
+          "appeared_more_effective",
+          "source_label"
+        ],
+        "properties": {
+          "context": {
+            "type": "string",
+            "enum": [
+              "INSTRUCTION_STYLE",
+              "CORRECTION",
+              "INTERRUPTION",
+              "RUSHING",
+              "UNEXPECTED_TOUCH",
+              "ROUTINE_CHANGE",
+              "REASSURANCE",
+              "CONFUSION_WITHDRAWAL_RESISTANCE_OR_ESCALATION"
+            ]
+          },
+          "approach": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "appeared_more_effective": {
+            "type": "boolean"
+          },
+          "source_label": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sourceLabel"
+          }
+        }
+      }
+    },
+    "annotator_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "observed_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "media_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    }
+  }
+}

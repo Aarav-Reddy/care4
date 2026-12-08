@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Neutral evidence comparison{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Human decision support</p>
+    <h1>Neutral evidence comparison</h1>
+    <p>Three evidence views can be compared in stable display-code order. Care4 does not rank, recommend, hire, reject, or calculate a compatibility score.</p>
+  </div>
+  <span class="status-chip status-{{ matrix_status.state|lower }}">{{ matrix_status.state|title }}</span>
+</header>
+
+<section class="notice" aria-labelledby="comparison-boundary-heading">
+  <h2 id="comparison-boundary-heading">A human remains responsible</h2>
+    <p>{{ matrix_status.reason }} The matrix shows reviewed observations and missingness; it does not establish competence, suitability, or a predicted care outcome. Any outcome is recorded separately, without automatic action.</p>
+</section>
+
+<dl class="metadata-grid">
+  <div><dt>Care recipient</dt><dd>{{ review.recipient.display_code }} <span class="fictional-label">Fictional</span></dd></div>
+  <div><dt>Ordering</dt><dd>Display code, A–Z</dd></div>
+  <div><dt>Human decision</dt><dd>{{ review.decision_code|default:"Not recorded" }}</dd></div>
+  <div><dt>Additional practice</dt><dd>{{ review.additional_training_required|yesno:"Requested,Not requested" }}</dd></div>
+</dl>
+<details class="technical-details">
+  <summary>Technical details and pinned reference</summary>
+  <p class="break-anywhere">Discussion reference: {{ review.id }}</p>
+  <p>Matrix schema {{ review.schema_version }}. Internal references are shown only here for audit support.</p>
+</details>
+
+{% if matrix %}
+  <section aria-labelledby="requirements-heading">
+    <h2 id="requirements-heading">Documented requirements</h2>
+    <div class="table-scroll" role="region" aria-label="Documented recipient and assignment requirements" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Requirement</th><th scope="col">Description</th><th scope="col">Use</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+        {% for requirement in matrix.requirements %}
+          <tr>
+            <th scope="row">{{ requirement.code }}</th>
+            <td dir="auto">{{ requirement.description }}</td>
+            <td>{{ requirement.required|yesno:"Required,Context only" }}</td>
+            <td>{{ requirement.source }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4">No requirements were recorded.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="matrix-heading">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">No score · no default outcome sort</p>
+        <h2 id="matrix-heading">Candidate evidence</h2>
+      </div>
+      <p>{{ matrix.limitations }}</p>
+    </div>
+    <div class="table-scroll comparison-scroll" role="region" aria-label="Neutral candidate evidence comparison ordered by display code" tabindex="0">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Fictional candidate</th>
+            <th scope="col">Reviewed evidence and version</th>
+            <th scope="col">Coverage</th>
+            <th scope="col">Missingness and uncertainty</th>
+            <th scope="col">Training</th>
+            <th scope="col">Practice retest</th>
+            <th scope="col">Readiness record</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for row in matrix.rows %}
+          <tr>
+            <th scope="row"><strong>{{ row.display_code }}</strong><br><span class="fictional-label">Fictional</span></th>
+            <td>
+              {{ row.evidence_source }}<br>
+              <span class="muted">{{ row.evidence_version }} · {{ row.freshness }}</span>
+            </td>
+            <td>
+              <strong>Observed:</strong> {{ row.reviewed_simulation_observations|join:", "|default:"None recorded" }}<br>
+              <strong>Confirmed:</strong> {{ row.confirmed_matches|join:", "|default:"None recorded" }}<br>
+              <strong>Unresolved:</strong> {{ row.unresolved_requirements|join:", "|default:"None recorded" }}
+            </td>
+            <td>
+              {{ row.uncertainty }}<br>
+              <span class="muted">Missing: {{ row.missing_evidence|join:", "|default:"none listed" }}; stale: {{ row.stale_evidence|join:", "|default:"none listed" }}</span>
+            </td>
+            <td>{{ row.training_status }}</td>
+            <td>{{ row.retest_status }}</td>
+            <td>{{ row.readiness_status }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7">No care workers are available in this matrix.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% else %}
+  <section class="empty-state">
+    <h2>Comparison unavailable</h2>
+    <p>The encrypted matrix is no longer available. No new decision can be recorded from it.</p>
+  </section>
+{% endif %}
+
+{% if decision %}
+  <section class="evidence-block">
+    <p class="eyebrow">Recorded separately from the matrix</p>
+    <h2>Human discussion decision</h2>
+    <dl>
+      <dt>Reason</dt><dd dir="auto">{{ decision.reason }}</dd>
+      <dt>Overrides</dt><dd dir="auto">{{ decision.overrides|default:"None recorded" }}</dd>
+      <dt>Unresolved risk</dt><dd dir="auto">{{ decision.unresolved_risk|default:"None recorded" }}</dd>
+    </dl>
+  </section>
+{% endif %}
+
+{% if can_decide and matrix and not decision and matrix_status.state == "CURRENT" %}
+  <section>
+    <h2>Record the human discussion</h2>
+    {% if decision_form.errors %}
+    <div class="error-summary" role="alert" aria-live="assertive" tabindex="-1" data-error-summary>
+      <h3>The decision was not saved</h3>
+      {{ decision_form.non_field_errors }}
+    </div>
+    {% endif %}
+    <form method="post" action="{% url 'workforce:assignment_decision' review.id %}" data-submission-lock>
+      {% csrf_token %}
+      {{ decision_form.as_div }}
+      <button type="submit">Record human decision</button>
+    </form>
+  </section>
+{% elif can_decide and not decision %}
+  <section class="prerequisite-guidance">
+    <h2>A new comparison is required</h2>
+    <p>This decision form is unavailable because the snapshot is {{ matrix_status.state|lower }}. Return to discussions and create a current comparison from the authorized evidence.</p>
+  </section>
+{% elif not can_decide %}
+  <p>You have read-only access to this discussion.</p>
+{% endif %}
+
+<p><a href="{% url 'workforce:assignments' %}">Back to assignment discussions</a></p>
+{% endblock %}

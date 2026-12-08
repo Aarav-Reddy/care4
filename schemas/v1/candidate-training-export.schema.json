@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/candidate-training-export.schema.json",
+  "title": "Care4 Candidate-Owned Training Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "organization_id",
+    "candidate_pseudonymous_id",
+    "catalog_version",
+    "state",
+    "module_codes",
+    "suggestion_basis",
+    "module_progress",
+    "approved_at",
+    "assigned_at",
+    "completed_at",
+    "expires_at",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "plan_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "organization_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "candidate_pseudonymous_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "catalog_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"},
+    "state": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "module_codes": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"}
+    },
+    "suggestion_basis": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"}
+    },
+    "module_progress": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["module_code", "module_version", "state", "worker_completed_at", "reviewer_approved_at", "completed_checkpoints"],
+        "properties": {
+          "module_code": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+          "module_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"},
+          "state": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+          "worker_completed_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+          "reviewer_approved_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+          "completed_checkpoints": {
+            "type": "array",
+            "maxItems": 128,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["checkpoint_code", "completed_at"],
+              "properties": {
+                "checkpoint_code": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+                "completed_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "approved_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "assigned_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "completed_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "expires_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "created_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"}
+  }
+}

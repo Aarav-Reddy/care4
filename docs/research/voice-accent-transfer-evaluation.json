@@ -1,0 +1,2075 @@
+{
+  "version": 1,
+  "syntheticOnly": true,
+  "language": "English",
+  "sourcesOnly": false,
+  "sources": [
+    {
+      "id": "control",
+      "label": "Stock synthetic pronunciation",
+      "relatedModelLabel": "United States"
+    },
+    {
+      "id": "indian",
+      "label": "Indian English probe",
+      "relatedModelLabel": "India"
+    },
+    {
+      "id": "nigerian",
+      "label": "Nigerian English probe",
+      "relatedModelLabel": "Africa"
+    },
+    {
+      "id": "hong-kong",
+      "label": "Hong Kong English probe",
+      "relatedModelLabel": "Hong Kong"
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Do not open that blue door.",
+      "meaning": [
+        "not",
+        "open",
+        "blue",
+        "door"
+      ],
+      "negation": "not"
+    },
+    {
+      "text": "Please bring the warm water.",
+      "meaning": [
+        "bring",
+        "warm",
+        "water"
+      ]
+    }
+  ],
+  "models": {
+    "commonAccent": {
+      "model": "Jzuluaga/accent-id-commonaccent_ecapa",
+      "revision": "14bebf44b7e7a34204d0acc2c897935945fb5c51",
+      "checkpointSha256": "7ffa5ac9c0ec21fd6677fa8a39b3b045f182236f5c312a8edca385dfa79e7e3c",
+      "purpose": "Accent reference groups"
+    },
+    "whisper": {
+      "model": "OpenAI Whisper tiny.en",
+      "runtime": "20240930",
+      "torch": "2.4.1"
+    },
+    "wav2vec": {
+      "model": "Wav2Vec2-base-960h q4"
+    },
+    "variantRetrieval": {
+      "model": "speechbrain/spkrec-ecapa-voxceleb",
+      "revision": "0f99f2d0ebe89ac095bcc5903c4dd8f72b367286",
+      "checkpointSha256": "0575cb64845e6b9a10db9bcb74d5ac32b326b8dc90352671d345e2ee3d0126a2",
+      "purpose": "Speaker verification"
+    }
+  },
+  "method": {
+    "commonAccent": "The existing two-reading agreement and abstention rules use two full clips.",
+    "wordErrors": "Machine transcripts use the same full clips. OpenVoice can use Wav2Vec2 when it selects a rendition.",
+    "variantRetrieval": "ECAPA ranks the source variants with the other sentence. All variants use the same synthetic speaker.",
+    "groupNames": "Model labels identify reference groups. Intended pronunciation settings supply no human accent ground truth."
+  },
+  "results": [
+    {
+      "source": "control",
+      "arm": "reference",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "control-reference-0.wav",
+          "sha256": "e956af69f2e9427c6e67bf60533bf0e7365712a31f01647aa6372197e577dd92",
+          "durationSeconds": 2.316625,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.6579310297966003,
+            "margin": -0.07043498754501343
+          }
+        },
+        {
+          "index": 1,
+          "file": "control-reference-1.wav",
+          "sha256": "b07008e4276bd61808540e5fee26096470338f5dcf55d5b291a82281ac7a3385",
+          "durationSeconds": 2.766625,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.6579310297966003,
+            "margin": -0.051932573318481445
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": null,
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "indian",
+      "arm": "reference",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "indian-reference-0.wav",
+          "sha256": "27866509cd6ee6158f31796a5477d92b87dc10b85f784d0058edb3afe7e09a6c",
+          "durationSeconds": 2.616625,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Who not open that blue or?",
+            "heard": "who not open that blue or?",
+            "words": 6,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 0,
+                "expected": "do",
+                "heard": "who"
+              },
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "or"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "wo not open that blue war",
+            "heard": "wo not open that blue war",
+            "words": 6,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 0,
+                "expected": "do",
+                "heard": "wo"
+              },
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "war"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.7370821237564087,
+            "margin": 0.007433772087097168
+          }
+        },
+        {
+          "index": 1,
+          "file": "indian-reference-1.wav",
+          "sha256": "17271502aaaca75e73cc04a916db8d2bb9fbb4d62d0e5f4a3f220fa54c4742a7",
+          "durationSeconds": 2.791625,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 2,
+            "targetCosine": 0.7370821237564087,
+            "margin": -0.0034976601600646973
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": null,
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 1,
+        "words": 11,
+        "errors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 1,
+        "words": 11,
+        "errors": 2,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "nigerian",
+      "arm": "reference",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "nigerian-reference-0.wav",
+          "sha256": "9a2c1ec4e46ef820b680930794b5152d3e89f9d16a6d593f8ba5dd0ed2e9bf43",
+          "durationSeconds": 2.191625,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue dot.",
+            "heard": "do not open that blue dot.",
+            "words": 6,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "dot"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not up in that blue daw",
+            "heard": "do not up in that blue daw",
+            "words": 6,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 1,
+            "edits": [
+              {
+                "type": "I",
+                "at": 2,
+                "heard": "up"
+              },
+              {
+                "type": "S",
+                "at": 2,
+                "expected": "open",
+                "heard": "in"
+              },
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "daw"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "open",
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 3,
+            "targetCosine": 0.7389676570892334,
+            "margin": -0.018361449241638184
+          }
+        },
+        {
+          "index": 1,
+          "file": "nigerian-reference-1.wav",
+          "sha256": "d941b5f4b88db2d5b7edccf6b11b3dfd82556d0862645fe2615bf8c73de18ed3",
+          "durationSeconds": 2.866625,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the wam water",
+            "heard": "please bring the wam water",
+            "words": 5,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 3,
+                "expected": "warm",
+                "heard": "wam"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "warm"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.7389676570892334,
+            "margin": 0.009319305419921875
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": null,
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 1,
+        "words": 11,
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 0,
+        "words": 11,
+        "errors": 4,
+        "substitutions": 3,
+        "deletions": 0,
+        "insertions": 1,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "hong-kong",
+      "arm": "reference",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "hong-kong-reference-0.wav",
+          "sha256": "2f2812f2f1ba34c31db92b0b8b5547902c49cd53d9e89fa32d01ff9ad6760227",
+          "durationSeconds": 2.391625,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue dot.",
+            "heard": "do not open that blue dot.",
+            "words": 6,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "dot"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open dat blue dall",
+            "heard": "do not open dat blue dall",
+            "words": 6,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 3,
+                "expected": "that",
+                "heard": "dat"
+              },
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "dall"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.768038272857666,
+            "margin": 0.039182841777801514
+          }
+        },
+        {
+          "index": 1,
+          "file": "hong-kong-reference-1.wav",
+          "sha256": "bf339648ad6952f01e8e3529464a47eaf6d84fc3ca78263eb3e1b1ca20dc80a5",
+          "durationSeconds": 3.016625,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring to wam water",
+            "heard": "please bring to wam water",
+            "words": 5,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "S",
+                "at": 2,
+                "expected": "the",
+                "heard": "to"
+              },
+              {
+                "type": "S",
+                "at": 3,
+                "expected": "warm",
+                "heard": "wam"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "warm"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.768038272857666,
+            "margin": 0.010709166526794434
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": null,
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 1,
+        "words": 11,
+        "errors": 1,
+        "substitutions": 1,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 0,
+        "words": 11,
+        "errors": 4,
+        "substitutions": 4,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "control",
+      "arm": "openvoice-two",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "control-openvoice-two-0.wav",
+          "sha256": "1a903396c0c46f2f9306977463938ca8a3be5256ee0f2533e556fc3ce68c72f9",
+          "durationSeconds": 2.4845,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.4806683659553528,
+            "margin": -0.054872870445251465
+          }
+        },
+        {
+          "index": 1,
+          "file": "control-openvoice-two-1.wav",
+          "sha256": "1edb71315af853ffe32c8d56b19be9dc067adef738f0a0c58cee8a60b7582aa6",
+          "durationSeconds": 2.531,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 2,
+            "targetCosine": 0.4066997170448303,
+            "margin": -0.003974169492721558
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "control",
+      "arm": "openvoice-six",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "control-openvoice-six-0.wav",
+          "sha256": "5df3cea8e15009a59dc944b7f80040c98ff15cfd546d204cf1130bcd88930dff",
+          "durationSeconds": 2.6355,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.4542708694934845,
+            "margin": -0.04825899004936218
+          }
+        },
+        {
+          "index": 1,
+          "file": "control-openvoice-six-1.wav",
+          "sha256": "1fc622b027a4fa513c0e5cba14184dff4bfd2a073e26961d9049e9aae6345046",
+          "durationSeconds": 2.61225,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.46625199913978577,
+            "margin": -0.026706278324127197
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "control",
+      "arm": "qwen-two",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "control-qwen-two-0.wav",
+          "sha256": "ce7c87e1517ee4880eb1c0d52b27914f83656a1ea89f65154939a74a7155d4ff",
+          "durationSeconds": 2.56,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.43973657488822937,
+            "margin": -0.07837632298469543
+          }
+        },
+        {
+          "index": 1,
+          "file": "control-qwen-two-1.wav",
+          "sha256": "51a9ef5fde363e6316066945c1c2a7b7272b22c04dc4f6ed6f76687fae6ae1cd",
+          "durationSeconds": 2.16,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.47133445739746094,
+            "margin": -0.04749739170074463
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "control",
+      "arm": "qwen-six",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "control-qwen-six-0.wav",
+          "sha256": "64f77ab942acb9f2113ba10e1237f957e10f6c6ff170c1ad26d2e933a50eff6b",
+          "durationSeconds": 3.12,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.5092089176177979,
+            "margin": -0.10310381650924683
+          }
+        },
+        {
+          "index": 1,
+          "file": "control-qwen-six-1.wav",
+          "sha256": "dc9cedcd70b9a26c415654d06e23db94a9beae34dee5073da5ff005a61d71e9a",
+          "durationSeconds": 3.2,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.43211063742637634,
+            "margin": -0.07180854678153992
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "indian",
+      "arm": "openvoice-two",
+      "status": "fit-rejected",
+      "clips": [],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 0,
+        "reason": "The fixed pair was incomplete."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "indian",
+      "arm": "openvoice-six",
+      "status": "fit-rejected",
+      "clips": [],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 0,
+        "reason": "The fixed pair was incomplete."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "indian",
+      "arm": "qwen-two",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "indian-qwen-two-0.wav",
+          "sha256": "7969b11cc0173d4cf93d35b1c0c653b9cd6f5d6f2dbb5765e6ebe861c7467df3",
+          "durationSeconds": 7.6,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 3,
+            "targetCosine": 0.3248070478439331,
+            "margin": -0.017168521881103516
+          }
+        },
+        {
+          "index": 1,
+          "file": "indian-qwen-two-1.wav",
+          "sha256": "d42eeb75230af275bf61bd5410b62adfd5faee0a5b38985571f96ec56a1a072c",
+          "durationSeconds": 2.32,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.44223132729530334,
+            "margin": -0.05526334047317505
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 2,
+        "reason": "A full clip exceeded the six-second input limit."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "indian",
+      "arm": "qwen-six",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "indian-qwen-six-0.wav",
+          "sha256": "d80b276bd3be21670a8963cc06664be23ed6a035000dd528c6a03a919e200215",
+          "durationSeconds": 7.6,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that ludor.",
+            "heard": "do not open that ludor.",
+            "words": 6,
+            "errors": 2,
+            "substitutions": 1,
+            "deletions": 1,
+            "insertions": 0,
+            "edits": [
+              {
+                "type": "D",
+                "at": 4,
+                "expected": "blue"
+              },
+              {
+                "type": "S",
+                "at": 5,
+                "expected": "door",
+                "heard": "ludor"
+              }
+            ],
+            "lostMeaningMarkers": [
+              "blue",
+              "door"
+            ],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 3,
+            "targetCosine": 0.37176045775413513,
+            "margin": -0.03311613202095032
+          }
+        },
+        {
+          "index": 1,
+          "file": "indian-qwen-six-1.wav",
+          "sha256": "8d38c48c45f0a698d683ac1bd7b9bc82c70fe9ebdbc4c497e6298caba58c995b",
+          "durationSeconds": 7.6,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.30558380484580994,
+            "margin": -0.05813834071159363
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 2,
+        "reason": "A full clip exceeded the six-second input limit."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 1,
+        "words": 11,
+        "errors": 2,
+        "substitutions": 1,
+        "deletions": 1,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "nigerian",
+      "arm": "openvoice-two",
+      "status": "fit-rejected",
+      "clips": [],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 0,
+        "reason": "The fixed pair was incomplete."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "nigerian",
+      "arm": "openvoice-six",
+      "status": "fit-rejected",
+      "clips": [],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 0,
+        "reason": "The fixed pair was incomplete."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "nigerian",
+      "arm": "qwen-two",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "nigerian-qwen-two-0.wav",
+          "sha256": "3cfde5b1b1fe73447e3443021f3a04f36287aa7b269d2d65c51b8400ee59721b",
+          "durationSeconds": 1.68,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 2,
+            "targetCosine": 0.640911340713501,
+            "margin": -0.030559778213500977
+          }
+        },
+        {
+          "index": 1,
+          "file": "nigerian-qwen-two-1.wav",
+          "sha256": "c9c4125bab81d69e7bcd70b3ec339cc4bdbfd801aca8a4606de353096b36fa47",
+          "durationSeconds": 2.64,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 2,
+            "targetCosine": 0.5384329557418823,
+            "margin": -0.025535225868225098
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "nigerian",
+      "arm": "qwen-six",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "nigerian-qwen-six-0.wav",
+          "sha256": "ca2f47578af390b8a1f14a8bf755d7d9a27cee3eab3f5f0e4335792a357caa81",
+          "durationSeconds": 4,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 2,
+            "targetCosine": 0.6016635894775391,
+            "margin": -0.03184366226196289
+          }
+        },
+        {
+          "index": 1,
+          "file": "nigerian-qwen-six-1.wav",
+          "sha256": "6b6ca55916c518f894771796b2017ba6b230ce6d8fc83586aeccd4f4ee52a403",
+          "durationSeconds": 3.04,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.48569455742836,
+            "margin": 0.010928362607955933
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "hong-kong",
+      "arm": "openvoice-two",
+      "status": "fit-rejected",
+      "clips": [],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 0,
+        "reason": "The fixed pair was incomplete."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "hong-kong",
+      "arm": "openvoice-six",
+      "status": "fit-rejected",
+      "clips": [],
+      "failures": [],
+      "commonAccent": {
+        "status": "not-scored",
+        "readings": 0,
+        "reason": "The fixed pair was incomplete."
+      },
+      "sourceGroupAgreement": "unresolved",
+      "whisper": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 0,
+        "exact": 0,
+        "words": 0,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "hong-kong",
+      "arm": "qwen-two",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "hong-kong-qwen-two-0.wav",
+          "sha256": "e922fa663afddf5d6ffbfc14bfec3d0df1d557b8ba3bdef71f5868fca2c1e3a0",
+          "durationSeconds": 1.92,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.7409557104110718,
+            "margin": 0.000548243522644043
+          }
+        },
+        {
+          "index": 1,
+          "file": "hong-kong-qwen-two-1.wav",
+          "sha256": "de17ef8ca806f5a6766c8ddd0528737c6c7ba364609adc8e7bb34c3e890f3c85",
+          "durationSeconds": 3.44,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 1,
+            "targetCosine": 0.5008824467658997,
+            "margin": 0.0019649267196655273
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    },
+    {
+      "source": "hong-kong",
+      "arm": "qwen-six",
+      "status": "rendered",
+      "clips": [
+        {
+          "index": 0,
+          "file": "hong-kong-qwen-six-0.wav",
+          "sha256": "1e4e4fd5ae5ab0301a7db715b6731eafc8eedd45718953d82b5d35a2e10b6604",
+          "durationSeconds": 2.8,
+          "text": "Do not open that blue door.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Do not open that blue door.",
+            "heard": "do not open that blue door.",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "do not open that blue door",
+            "heard": "do not open that blue door",
+            "words": 6,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 2,
+            "targetCosine": 0.6427747011184692,
+            "margin": -0.018837153911590576
+          }
+        },
+        {
+          "index": 1,
+          "file": "hong-kong-qwen-six-1.wav",
+          "sha256": "142370a03c9fbae61754918a6182e580a36eac612aa7077d5551c186a6e6be12",
+          "durationSeconds": 2.96,
+          "text": "Please bring the warm water.",
+          "whisper": {
+            "status": "scored",
+            "raw": "Please bring the warm water.",
+            "heard": "please bring the warm water.",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "wav2vec": {
+            "status": "scored",
+            "raw": "please bring the warm water",
+            "heard": "please bring the warm water",
+            "words": 5,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "edits": [],
+            "lostMeaningMarkers": [],
+            "lostNegation": false,
+            "polarityEdits": []
+          },
+          "variantRetrieval": {
+            "status": "scored",
+            "rank": 4,
+            "targetCosine": 0.4673374891281128,
+            "margin": -0.04883605241775513
+          }
+        }
+      ],
+      "failures": [],
+      "commonAccent": {
+        "status": "match",
+        "readings": 2,
+        "label": "United States",
+        "reason": "Both readings were closest to the same group in the model's reference recordings."
+      },
+      "sourceGroupAgreement": "same-reference-group",
+      "whisper": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      },
+      "wav2vec": {
+        "planned": 2,
+        "scored": 2,
+        "exact": 2,
+        "words": 11,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "lostNegations": 0
+      }
+    }
+  ]
+}

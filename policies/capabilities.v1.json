@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.0",
+  "schema_id": "https://care4.local/schemas/v1/capability-manifest.schema.json",
+  "manifest_version": "1.6",
+  "default_operational_mode": "DEMO",
+  "supported_operational_modes": [
+    "DEMO",
+    "TRAINING",
+    "SHADOW"
+  ],
+  "unsupported_operational_modes": [
+    "HIRING_DECISION",
+    "AUTO_REJECT",
+    "AUTO_ASSIGN",
+    "CLINICAL"
+  ],
+  "capabilities": [
+    {
+      "code": "server_rendered_local_interface",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Server-rendered semantic HTML, local CSS, and small local JavaScript modules.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "No external assets, trackers, content delivery networks, or public registration are permitted."
+    },
+    {
+      "code": "local_sqlite_storage",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Customer-controlled SQLite storage under the repository-local runtime root.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "A future PostgreSQL path requires separate deployment, security, and migration review."
+    },
+    {
+      "code": "tenant_sensitive_data_encryption",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Tenant-scoped application encryption for sensitive payloads and vault objects.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Encryption reduces exposure from copied storage but does not protect an unlocked application or a compromised local administrator."
+    },
+    {
+      "code": "deterministic_scenario_generation",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Versioned rule-based compilation from authorized published profile facts and published templates.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Generated scenarios are representative simulations, not exact predictions, medical advice, or automated decisions."
+    },
+    {
+      "code": "text_simulation",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Accessible deterministic text simulation using only versioned state-machine transitions.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Optional rationale is reviewer evidence only and is never automatically classified or scored."
+    },
+    {
+      "code": "human_reviewed_assessment",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Criterion-level findings tied to observable actions and exact simulation turns.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Finalization requires an authorized human and cannot create an automatic hiring, rejection, or assignment outcome."
+    },
+    {
+      "code": "signed_assessment_packages",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Organization-scoped Ed25519 signatures over canonical assessment packages.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Signatures detect package modification but do not establish truth, clinical validity, legal compliance, or reviewer correctness."
+    },
+    {
+      "code": "authorized_redacted_result_sharing",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "An encrypted least-data projection of one current human-reviewed result is available inside Care4 to an exactly mapped care recipient or family contributor.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Both the care recipient and candidate require active purpose-specific result-sharing permission. Access revalidates permissions, notice, assessment retention, current signed package, and appeal state; publisher preview is separately authorized and audited. No email or external delivery occurs."
+    },
+    {
+      "code": "append_only_audit_hash_chain",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Per-organization canonical hash chains over minimal pseudonymous audit metadata.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "The chain detects modification but is not immutable against a database administrator who can rewrite the database and verifier."
+    },
+    {
+      "code": "privacy_export_and_deletion",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Authorized local export, retention, revocation, and resumable deletion workflows.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Operating-system snapshots, external backups, and manually copied exports remain outside application deletion."
+    },
+    {
+      "code": "local_descriptive_metrics",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Organization-local descriptive aggregates with denominators, missing counts, date ranges, and caveats.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Metrics do not infer causation and are not predictive, clinical, fairness, or legal validation."
+    },
+    {
+      "code": "routine_media_capture",
+      "status": "DISABLED",
+      "active": false,
+      "description": "Bounded customer-controlled routine interaction capture behind feature, organization, consent, authority, disclosure, and attestation gates.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Disabled by default; never automatic, continuous, covert, intimate, provocative, or available to candidates."
+    },
+    {
+      "code": "non_identifying_local_synthetic_speech",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Optional non-identifying presentation from a strict encrypted communication style and deterministic utterance plan, rendered by a browser-reported local voice or the verified KittenTTS Nano 0.8 model in the English loopback demo.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Separate consent, accepted authority, published profile/style, organization enablement, supported mode, and conflict checks are required. The optional demo worker reads public model assets from the loopback server. Generated samples stay in browser memory. Candidate recording, raw recording playback, voice matching, export, remote synthesis, and speech scoring are prohibited. Browser and installed local-voice support vary and cannot be verified by the server.",
+      "runtime_support": "UNAVAILABLE_SERVER_SIDE",
+      "fallback_capability": "text_simulation"
+    },
+    {
+      "code": "local_speech_to_text",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Wav2Vec2 converts up to 12 seconds of English speech to an editable transcript in the candidate’s browser.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "The candidate opts in for each turn. Audio and draft words stay in browser memory. Only the confirmed structured action enters the simulation. No voice traits are assessed.",
+      "runtime_support": "UNAVAILABLE_SERVER_SIDE",
+      "fallback_capability": "text_simulation"
+    },
+    {
+      "code": "local_text_generation",
+      "status": "FUTURE_REVIEW_REQUIRED",
+      "active": false,
+      "description": "Potential future governed local text-generation boundary.",
+      "data_flow": "NOT_IMPLEMENTED",
+      "governance_note": "No local model is bundled or downloaded and no profile, simulation, or assessment data enters this boundary."
+    },
+    {
+      "code": "model_assisted_scenario_drafting",
+      "status": "FUTURE_REVIEW_REQUIRED",
+      "active": false,
+      "description": "Potential future bounded drafting adapter.",
+      "data_flow": "NOT_IMPLEMENTED",
+      "governance_note": "No vendor SDK, model, network path, prompt submission, or fallback exists; governance review is required before implementation."
+    },
+    {
+      "code": "care_system_integrations",
+      "status": "FUTURE_REVIEW_REQUIRED",
+      "active": false,
+      "description": "Potential future approved customer care-system adapters.",
+      "data_flow": "NOT_IMPLEMENTED",
+      "governance_note": "No integration or external data flow exists; each producer, consumer, tenant boundary, and authorization rule requires review."
+    },
+    {
+      "code": "privacy_preserving_aggregate_analytics",
+      "status": "FUTURE_REVIEW_REQUIRED",
+      "active": false,
+      "description": "Potential future secure aggregation and differentially private benchmark boundary.",
+      "data_flow": "NOT_IMPLEMENTED",
+      "governance_note": "Federated analytics are not implemented; explicit customer opt-in, threat modeling, and independent review would be required."
+    },
+    {
+      "code": "external_http_clients",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Application-initiated external HTTP client behavior.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Runtime operation is offline and active application code must not initiate external HTTP requests."
+    },
+    {
+      "code": "remote_api_endpoints",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Remote model, storage, analytics, identity, payment, email, or other API endpoints.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "No remote endpoint may receive Care4 data in this build."
+    },
+    {
+      "code": "telemetry",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Outbound product, diagnostic, usage, or crash telemetry.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "No telemetry destination, SDK, or background transmission is permitted."
+    },
+    {
+      "code": "analytics",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Third-party or cross-customer analytics and person-level behavioral tracking.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Only the separate local_descriptive_metrics capability is active; it remains tenant-local and sends nothing."
+    },
+    {
+      "code": "candidate_camera_capture",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Camera capture in candidate or care-worker simulation and assessment workflows.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Candidate video is not collected, required, analyzed, or scored."
+    },
+    {
+      "code": "candidate_microphone_capture",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Optional microphone input for a single practice turn in the fictional C-201 loopback interview.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "The candidate opts in for each turn. Audio and draft words stay in browser memory. Only the confirmed structured action enters the simulation. No voice traits are assessed.",
+      "runtime_support": "UNAVAILABLE_SERVER_SIDE",
+      "fallback_capability": "text_simulation"
+    },
+    {
+      "code": "candidate_audio_capture",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Reusable candidate audio recording, transfer, retention, or microphone access outside the authorized fictional practice turn.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "The only permitted input is temporary on-device dictation in the C-201 loopback rehearsal."
+    },
+    {
+      "code": "candidate_voice_analysis",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Classification, measurement, or scoring of a candidate’s voice characteristics.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Care4 does not receive candidate voice data and must not infer accent, emotion, disability, identity, personality, or another construct from it."
+    },
+    {
+      "code": "remote_text_to_speech",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Remote, hosted, or network-backed text-to-speech in a sensitive Care4 workflow.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Synthetic speech must not send dialogue, profile content, candidate data, or identifiers to a remote speech service."
+    },
+    {
+      "code": "care_recipient_raw_audio_playback_to_candidate",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Playback of a care recipient's raw routine recording or extracted audio to a candidate.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Candidate simulation may present synthetic text and optional non-identifying browser-local speech only; raw care-recipient media remains inaccessible."
+    },
+    {
+      "code": "generated_voice_export",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Saving, downloading, persisting, or exporting generated synthetic voice output.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Browser-local speech is transient presentation only and must not produce a reusable audio artifact."
+    },
+    {
+      "code": "facial_analysis",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Analysis of faces, expressions, gaze, or appearance.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "No face-derived feature may affect training, assessment, assignment discussion, or another decision."
+    },
+    {
+      "code": "face_recognition",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Face recognition, matching, templates, or identity inference.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "No biometric face data is collected or used as identity evidence."
+    },
+    {
+      "code": "emotion_recognition",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Emotion inference from face, voice, language, behavior, or any other proxy.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Care4 evaluates only explicit structured actions under a versioned rubric."
+    },
+    {
+      "code": "accent_scoring",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Workforce accent detection, demographic classification, quality scoring, or use as a protected-class proxy.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Language ability may be entered and confirmed by a human only when genuinely relevant; accent is never scored."
+    },
+    {
+      "code": "voiceprint_creation",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Biometric voiceprint, speaker identification, or identity verification from voice.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Routine media is never identity evidence. The private synthesis worker uses a temporary speaker representation solely to condition generated speech. It supports no identification or matching of people."
+    },
+    {
+      "code": "exact_voice_cloning",
+      "status": "FUTURE_REVIEW_REQUIRED",
+      "active": false,
+      "description": "Verified exact voice reproduction on new speech.",
+      "data_flow": "NOT_IMPLEMENTED",
+      "governance_note": "Exact fidelity requires independent evidence. Private self-voice cloning requires separate speaker permission. The local My voice page labels every generated sentence as synthetic."
+    },
+    {
+      "code": "self_voice_pronunciation_analysis",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Compare a consenting adult's readings with 16 English accent references and detect sound patterns across individual words on their device.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Private enrollment only. Report a feature or an uncertain result to the speaker. Exclude nationality, ethnicity, identity, ability and workforce assessment."
+    },
+    {
+      "code": "self_voice_synthesis",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "Use a consenting adult's live readings to adapt local model parameters and clone their voice on newly typed English sentences.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "One private session on the speaker's device. The speaker grants revocable permission for private playback. No reuse, export, model sharing or workforce access."
+    },
+    {
+      "code": "self_voice_extended_enrollment",
+      "status": "ACTIVE_LOCAL",
+      "active": true,
+      "description": "An adult can authorize four extra live readings for local voice imitation. Six individually started readings allow up to 36 seconds of capture.",
+      "data_flow": "LOCAL_ONLY",
+      "governance_note": "Standard enrollment uses two readings. Separate v4 synthesis permission selects six. Optional v5 comparison permission fits both voices from the same readings. The operator-enabled v6 listening trial requires separate speaker consent for an experimental six-reading fit. Both voices speak the same typed sentence. Accent feedback uses the first two readings. Withdrawal or five-minute expiry clears both profiles and their clips."
+    },
+    {
+      "code": "personality_inference",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Personality, empathy, trustworthiness, honesty, credibility, intent, or culture-fit inference.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "No such construct is collected, inferred, scored, ranked, or used as evidence."
+    },
+    {
+      "code": "automatic_hire",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Automatic hiring, suitability recommendation, or employment approval.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Care4 supports training and shadow assessment only; a human remains responsible for employment decisions."
+    },
+    {
+      "code": "automatic_reject",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Automatic rejection, removal, suspension, or adverse employment recommendation.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Critical flags require human review and cannot automatically reject or remove a person."
+    },
+    {
+      "code": "automatic_assignment",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Automatic caregiver assignment, matching rank, or guaranteed compatibility decision.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Assignment Discussion Support uses neutral comparison and requires a documented human decision."
+    },
+    {
+      "code": "diagnosis",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Clinical, psychological, cognitive, behavioral, or other diagnosis or diagnostic inference.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Reported and observed information remains source-labeled; Care4 is not a clinical decision system."
+    },
+    {
+      "code": "scraping",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Web, social-media, public-record, or third-party content scraping.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Only customer-authorized local inputs are processed."
+    },
+    {
+      "code": "covert_recording",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Hidden, continuous, background, intimate, provocative, or non-consensual recording.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Routine capture, when separately enabled, is explicit, bounded, visible, stoppable, and subject to current willingness and third-party safeguards."
+    },
+    {
+      "code": "general_model_training",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Training or fine-tuning a general-purpose model on customer or personal content.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "No training purpose is offered and operational data is never silently repurposed."
+    },
+    {
+      "code": "runtime_package_download",
+      "status": "PROHIBITED",
+      "active": false,
+      "description": "Runtime installation or downloading of packages, models, voices, media, fonts, templates, or executable artifacts.",
+      "data_flow": "NO_DATA_FLOW",
+      "governance_note": "Bootstrap uses a locked local environment; application runtime must remain offline."
+    }
+  ]
+}

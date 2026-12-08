@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Training plan{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Human-reviewed learning plan</p>
+    <h1>Training for {{ plan.worker.display_code }}</h1>
+    <p>Practice is linked to observed scenario evidence. Completion records participation; it is not certification or proof of suitability.</p>
+  </div>
+  <span class="status-chip">{{ plan.get_state_display }}</span>
+</header>
+
+<dl class="metadata-grid">
+  <div><dt>Catalog</dt><dd>Version {{ plan.catalog_version }}</dd></div>
+  <div><dt>Consent</dt><dd>{% if plan.consent_grant_id %}Bound and rechecked{% else %}Unavailable; actions fail closed{% endif %}</dd></div>
+  <div><dt>Approved by</dt><dd>{{ plan.approved_by.display_label|default:"Not yet approved" }}</dd></div>
+  <div><dt>Assigned</dt><dd>{{ plan.assigned_at|date:"M j, Y, P"|default:"Not yet assigned" }}</dd></div>
+</dl>
+
+{% if modules %}
+<section aria-labelledby="modules-heading">
+  <h2 id="modules-heading">Learning modules</h2>
+  <div class="card-grid">
+  {% for module in modules %}
+    <article class="card">
+      <header>
+        <p class="eyebrow">Module {{ forloop.counter }}</p>
+        <h3>{{ module.title }}</h3>
+        <p>{% if module.progress %}{{ module.progress.get_state_display }}{% else %}Available after assignment{% endif %}</p>
+      </header>
+
+      <h4>Learning objectives and checkpoints</h4>
+      <ul class="checklist">
+      {% for checkpoint in module.checkpoints %}
+        <li>
+          <span aria-hidden="true">{% if checkpoint.completed %}✓{% else %}○{% endif %}</span>
+          {{ checkpoint.title }}
+          <span class="visually-hidden">{% if checkpoint.completed %}Completed{% else %}Not completed{% endif %}</span>
+        </li>
+      {% endfor %}
+      </ul>
+
+      {% if module.basis_titles %}
+      <p><strong>Why this applies:</strong> Human-reviewed evidence called for practice in {{ module.basis_titles|join:", " }}.</p>
+      {% endif %}
+      {% if module.scenario_labels %}
+      <p><strong>Scenario linkage:</strong> {{ module.scenario_labels|join:", " }}.</p>
+      {% endif %}
+      <p><strong>Boundary:</strong> {{ module.limitations|join:" " }}</p>
+
+      {% if can_progress and module.progress %}
+      {% if plan.state == "ASSIGNED" or plan.state == "IN_PROGRESS" %}
+        {% if not module.all_checkpoints_complete %}
+        <form method="post" action="{% url 'workforce:training_checkpoint' plan.id module.progress.id %}">
+          {% csrf_token %}
+          {{ module.checkpoint_form.as_div }}
+          <button type="submit">Record checkpoint</button>
+        </form>
+        {% elif module.progress.state == "IN_PROGRESS" %}
+        <form method="post" action="{% url 'workforce:training_module_complete' plan.id module.progress.id %}">
+          {% csrf_token %}
+          {{ module.completion_form.as_div }}
+          <button type="submit">Mark my module work complete</button>
+        </form>
+        {% endif %}
+      {% endif %}
+      {% endif %}
+
+      {% if can_review and module.progress.state == "WORKER_COMPLETED" %}
+      <form method="post" action="{% url 'workforce:training_module_approve' plan.id module.progress.id %}">
+        {% csrf_token %}
+        {{ module.approval_form.as_div }}
+        <button type="submit">Approve completed module</button>
+      </form>
+      {% endif %}
+
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <dt>Stable module code</dt><dd>{{ module.code }}</dd>
+          <dt>Module version</dt><dd>{{ module.version }}</dd>
+          {% if module.basis_codes %}<dt>Criterion codes</dt><dd>{{ module.basis_codes|join:", " }}</dd>{% endif %}
+        </dl>
+      </details>
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% elif details %}
+<p>This plan has no reviewed modules and cannot be approved.</p>
+{% else %}
+<p>Encrypted plan details were erased under an approved privacy operation. No action is available.</p>
+{% endif %}
+
+{% if can_review and has_transition and details %}
+<section aria-labelledby="review-heading">
+  <h2 id="review-heading">Plan review</h2>
+  <form method="post" action="{% url 'workforce:training_transition' plan.id %}">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button type="submit">Record reviewed plan transition</button>
+  </form>
+</section>
+{% endif %}
+
+{% if plan.state == "COMPLETED" and can_create_retest %}
+<section aria-labelledby="practice-heading">
+  <h2 id="practice-heading">Practice again with the pinned scenario set</h2>
+  <p>The candidate receives a new ordinary attempt. The same profile, scenario, and rubric versions remain visible, and every exact consent is checked again.</p>
+  <form method="post" action="{% url 'workforce:practice_retest_create' plan.id %}">
+    {% csrf_token %}
+    {{ retest_form.as_div }}
+    <button type="submit">Create linked practice attempt</button>
+  </form>
+</section>
+{% endif %}
+
+{% if retests %}
+<section aria-labelledby="retests-heading">
+  <h2 id="retests-heading">Linked practice attempts</h2>
+  <ul>
+  {% for retest in retests %}
+    <li><a href="{% url 'workforce:retest_detail' retest.id %}">Practice attempt {{ forloop.counter }}</a> · {{ retest.get_state_display }}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<p><a href="{% url 'workforce:training' %}">Back to training plans</a></p>
+{% endblock %}

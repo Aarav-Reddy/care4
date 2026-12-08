@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/media-metadata.schema.json",
+  "title": "Care4 Encrypted Routine Media Metadata 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "media_id",
+    "organization_id",
+    "recipient_pseudonymous_id",
+    "internal_name",
+    "declared_content_type",
+    "validated_container",
+    "extension",
+    "plaintext_size_bytes",
+    "declared_duration_seconds",
+    "plaintext_sha256",
+    "purpose",
+    "consent_grant_id",
+    "upload_state",
+    "operator_attestations",
+    "uploaded_at",
+    "expires_at",
+    "hold_status",
+    "raw_export_allowed"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "media_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "recipient_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "internal_name": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{32,64}\\.vault$",
+      "maxLength": 70
+    },
+    "declared_content_type": {
+      "type": "string",
+      "enum": [
+        "audio/webm",
+        "video/webm",
+        "audio/ogg",
+        "video/mp4"
+      ]
+    },
+    "validated_container": {
+      "type": "string",
+      "enum": [
+        "WEBM",
+        "OGG",
+        "ISO_BASE_MEDIA"
+      ]
+    },
+    "extension": {
+      "type": "string",
+      "enum": [
+        ".webm",
+        ".ogg",
+        ".mp4"
+      ]
+    },
+    "plaintext_size_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 15728640
+    },
+    "declared_duration_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 120
+    },
+    "plaintext_sha256": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+    },
+    "purpose": {
+      "type": "string",
+      "const": "ROUTINE_RECORDING"
+    },
+    "consent_grant_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "upload_state": {
+      "type": "string",
+      "enum": [
+        "PENDING_CONFIRMATION",
+        "FINALIZED",
+        "REJECTED",
+        "DELETED",
+        "DELETION_FAILED"
+      ]
+    },
+    "operator_attestations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visible_disclosure_given",
+        "recipient_willing_at_confirmation",
+        "context_not_prohibited",
+        "third_parties_authorized_or_absent",
+        "not_deliberately_provoked"
+      ],
+      "properties": {
+        "visible_disclosure_given": {
+          "type": "boolean",
+          "const": true
+        },
+        "recipient_willing_at_confirmation": {
+          "type": "boolean",
+          "const": true
+        },
+        "context_not_prohibited": {
+          "type": "boolean",
+          "const": true
+        },
+        "third_parties_authorized_or_absent": {
+          "type": "boolean",
+          "const": true
+        },
+        "not_deliberately_provoked": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "uploaded_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "expires_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "hold_status": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "PRIVACY_ADMIN_HOLD"
+      ]
+    },
+    "raw_export_allowed": {
+      "type": "boolean",
+      "const": false
+    }
+  }
+}

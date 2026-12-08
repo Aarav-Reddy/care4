@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>My voice practice · Care4</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/voice.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>My voice practice</h1>
+  <p>This optional experiment runs on this device. Use it alone in a quiet place.</p>
+  <p>You can record one short phrase for up to four seconds. Your browser sends it to the local Care4 process on this device.</p>
+  <p>Care4 holds the recording in memory during processing. Session results expire after five minutes or when you withdraw.</p>
+  <p>You can switch to the terminal while pairing. After you confirm consent, hiding or closing this page ends the session. If the browser disconnects, the local process clears the session after 18 seconds.</p>
+  <p>Your agency receives no results. Use the text exercise below if you prefer to keep your microphone off.</p>
+  <section id="pairing" hidden>
+    <h2>Pair this tab</h2>
+    <p>Type <strong id="pairCode"></strong> in the terminal that started Care4. Press Enter within 60 seconds.</p>
+  </section>
+  <fieldset id="choices" data-notice="v1" disabled>
+    <legend>Choose what Care4 may do</legend>
+    <label><input type="checkbox" id="adult"> I am at least 18 years old.</label>
+    <label><input type="checkbox" id="self"> I will speak live using only my own voice. No other person will be recorded.</label>
+    <label><input type="checkbox" id="analysis"> Compare how I say “more” or “after” in the displayed phrase with model pronunciation examples. Show the private result to me.</label>
+    <label><input type="checkbox" id="synthesis"> Fit a voice model to my reading. Let me play fixed practice phrases using an AI imitation of my voice.</label>
+    <label><input type="checkbox" id="grant"> I give Care4 revocable permission to use my voice for these choices in this session. I keep my voice rights.</label>
+    <p>Your permission ends with this session. Care4 cannot distribute the imitation or use your recording for future model training.</p>
+    <p>If another person speaks, select Withdraw and clear session. You can also withdraw at any time. Consent notice v1.</p>
+    <p>The model can miss a pronunciation. One word cannot establish your overall accent. The imitation may sound different from you.</p>
+    <p>The phrase check cannot verify who spoke. Care4 does not grade you or use this session for employment decisions.</p>
+    <button id="consent" disabled>Confirm my choices</button>
+  </fieldset>
+  <section id="mic" hidden>
+    <h2>Record one short phrase</h2>
+    <p>Say <strong id="prompt"></strong> when the microphone turns on. Stop as soon as you finish.</p>
+    <button id="record" disabled>Start microphone</button>
+    <button id="stop" disabled>Stop and use this take</button>
+  </section>
+  <p id="status" role="status" aria-live="polite">Microphone off. Opening the local session.</p>
+  <p id="result" aria-live="polite"></p>
+  <section id="playback" hidden>
+    <h2>Synthetic playback</h2>
+    <p>Choose a practice phrase. A local AI model will imitate your voice.</p>
+    <div id="phrases"></div>
+    <button id="stopAudio" disabled>Stop playback</button>
+  </section>
+  <button id="withdraw">Withdraw and clear session</button>
+  <details id="textPractice">
+    <summary>Practice with text only</summary>
+    <p>A fictional client says, “Please give me a moment.” How would you respond?</p>
+    <details><summary>Read a possible response</summary><p>“Of course. Tell me when you are ready.”</p></details>
+  </details>
+</main>
+</body>
+</html>

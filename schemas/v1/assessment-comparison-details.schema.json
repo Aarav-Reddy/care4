@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/assessment-comparison-details.schema.json",
+  "title": "Care4 Encrypted Neutral Assessment Comparison Details 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "baseline_assessment_id",
+    "retest_assessment_id",
+    "baseline_amendment_number",
+    "retest_amendment_number",
+    "baseline_rubric_version",
+    "retest_rubric_version",
+    "profile_version",
+    "scenario_set_version",
+    "criteria",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "baseline_assessment_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "retest_assessment_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "baseline_amendment_number": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "retest_amendment_number": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "baseline_rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "retest_rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "scenario_set_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "criteria": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_code",
+          "baseline_finding",
+          "retest_finding",
+          "difference_code"
+        ],
+        "properties": {
+          "criterion_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "baseline_finding": {
+            "$ref": "#/$defs/nullableFinding"
+          },
+          "retest_finding": {
+            "$ref": "#/$defs/nullableFinding"
+          },
+          "difference_code": {
+            "type": "string",
+            "enum": [
+              "BASELINE_NOT_OBSERVED",
+              "RETEST_NOT_OBSERVED",
+              "SAME_REVIEWED_FINDING",
+              "DIFFERENT_REVIEWED_FINDING"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+      }
+    }
+  },
+  "$defs": {
+    "nullableFinding": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "DEMONSTRATED",
+            "PARTIALLY_DEMONSTRATED",
+            "NOT_DEMONSTRATED",
+            "NOT_OBSERVABLE",
+            "REVIEW_REQUIRED"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

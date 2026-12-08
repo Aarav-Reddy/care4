@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ error_title }} · Care4</title>
+  <link rel="stylesheet" href="{% static 'css/care4.css' %}">
+</head>
+<body class="error-page">
+  <a class="skip-link" href="#main-content">Skip to recovery options</a>
+  <header class="simple-header"><a class="brand" href="/">Care4</a><span class="demo-pill">Local private prototype</span></header>
+  <main id="main-content" tabindex="-1" class="error-shell">
+    <p class="eyebrow">Error {{ status_code }}</p>
+    <h1>{{ error_title }}</h1>
+    <p class="lede">{{ explanation }}</p>
+    <div class="action-row">
+      {% if user.is_authenticated %}<a class="button" href="/">Return to workspace</a>{% else %}<a class="button" href="/sign-in/">Return to sign in</a>{% endif %}
+      <a class="button button-secondary" href="/help/">Help and limitations</a>
+    </div>
+  </main>
+</body>
+</html>

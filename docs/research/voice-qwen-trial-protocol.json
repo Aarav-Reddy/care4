@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "statusAtRegistration": "No Qwen output has been generated or scored.",
+  "purpose": "Test whether more enrollment readings improve the proposed Qwen speaker conditioning. Compare it with Care4's installed two-reading and experimental six-reading OpenVoice on the same recordings.",
+  "modelSource": "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "sourcePanel": "docs/research/voice-paired-preference-protocol.json",
+  "seed": "63000 + 100 times the zero-based speaker index + the zero-based sentence index.",
+  "inputs": "Use the same 16 kHz synthetic enrollment captures. Use prompt one as the audio and transcript context in both Qwen arms. Combine the first two or all six per-reading speaker vectors at equal weight after unit normalization. Scale the result to the mean input vector norm. Use the same seed per speaker and sentence in both arms. Do not select retries using evaluator output.",
+  "pilot": "Use the first two speakers in the panel order, Kokoro Isabella and Kitten 3-f. Use the first two held-out texts for each. Preserve separate two-reading and six-reading outputs. Use all sixteen existing reference clips when computing different-text speaker rank and cosine. Only compare corresponding cases from each baseline.",
+  "measures": "Report each arm's cosine to the correct speaker on different text, first-place rank, margin over the nearest other speaker, all word insertions, deletions and substitutions, and losses of negation. Score generated clips with Wav2Vec2 and independently with Whisper tiny.en when available.",
+  "expansionRule": "Proceed to all 16 paired cases if all four pilot cases complete, the Qwen six arm has a higher mean target cosine than both two-reading arms, and it has no additional word deletions or negation losses under either recognizer compared with the Care4 two-reading arm. Keep the pilot in the final report. Treat any incomplete pilot as inconclusive.",
+  "decision": "A four-case pilot alone cannot replace the app default. A complete sixteen-case comparison must meet the original paired study gates against both two-reading baselines, with no increase in independently recognized word errors or deletions.",
+  "limits": "The corpus and existing model results were known before this new comparison. This is an architecture comparison on synthetic speech, not external validation on people."
+}

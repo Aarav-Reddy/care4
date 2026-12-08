@@ -1,0 +1,402 @@
+{
+  "development": {
+    "split": "development",
+    "conditions": 4,
+    "featureDecisions": 8,
+    "counts": {
+      "correct": 3,
+      "wrong": 0,
+      "abstained": 5
+    },
+    "rows": [
+      {
+        "voice": "expr-voice-3-m",
+        "expected": {
+          "rhoticity": "r_present",
+          "bath": "short_a"
+        },
+        "returned": {
+          "rhoticity": "r_present",
+          "bath": "short_a"
+        },
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": "r_present",
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "for",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_present"
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": "short_a",
+            "words": [
+              {
+                "word": "last",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "task",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "ask",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "after",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "class",
+                "alignment": "exact",
+                "decision": "short_a"
+              }
+            ]
+          }
+        ],
+        "reason": "At least two distinct words supported each reported pattern."
+      },
+      {
+        "voice": "expr-voice-3-m",
+        "expected": {
+          "rhoticity": "r_absent",
+          "bath": "broad_a"
+        },
+        "returned": {
+          "bath": "broad_a"
+        },
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": null
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": "broad_a",
+            "words": [
+              {
+                "word": "last",
+                "alignment": "vowel_spelling",
+                "decision": "broad_a"
+              },
+              {
+                "word": "task",
+                "alignment": "vowel_spelling",
+                "decision": "broad_a"
+              }
+            ]
+          }
+        ],
+        "reason": "Only one prompted reading passed. At least two distinct words supported each reported pattern."
+      },
+      {
+        "voice": "expr-voice-4-f",
+        "expected": {
+          "rhoticity": "r_absent",
+          "bath": "short_a"
+        },
+        "returned": {},
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": []
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": null,
+            "words": []
+          }
+        ],
+        "reason": "The local recognizer could not confirm enough words in both prompted readings."
+      },
+      {
+        "voice": "expr-voice-4-f",
+        "expected": {
+          "rhoticity": "r_present",
+          "bath": "broad_a"
+        },
+        "returned": {},
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": "r_present"
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": null,
+            "words": [
+              {
+                "word": "last",
+                "alignment": "vowel_spelling",
+                "decision": "broad_a"
+              },
+              {
+                "word": "task",
+                "alignment": "vowel_spelling",
+                "decision": "short_a"
+              }
+            ]
+          }
+        ],
+        "reason": "Only one prompted reading passed. The sound comparisons did not agree across enough distinct words."
+      }
+    ]
+  },
+  "heldOut": {
+    "split": "held_out",
+    "conditions": 4,
+    "featureDecisions": 8,
+    "counts": {
+      "correct": 3,
+      "wrong": 0,
+      "abstained": 5
+    },
+    "rows": [
+      {
+        "voice": "expr-voice-5-m",
+        "expected": {
+          "rhoticity": "r_present",
+          "bath": "short_a"
+        },
+        "returned": {
+          "rhoticity": "r_present",
+          "bath": "short_a"
+        },
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": "r_present",
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "for",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_present"
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": "short_a",
+            "words": [
+              {
+                "word": "last",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "task",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "ask",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "after",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "class",
+                "alignment": "exact",
+                "decision": null
+              }
+            ]
+          }
+        ],
+        "reason": "At least two distinct words supported each reported pattern."
+      },
+      {
+        "voice": "expr-voice-5-m",
+        "expected": {
+          "rhoticity": "r_absent",
+          "bath": "broad_a"
+        },
+        "returned": {
+          "bath": "broad_a"
+        },
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_absent"
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": null
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": "broad_a",
+            "words": [
+              {
+                "word": "last",
+                "alignment": "vowel_spelling",
+                "decision": "broad_a"
+              },
+              {
+                "word": "task",
+                "alignment": "exact",
+                "decision": "broad_a"
+              }
+            ]
+          }
+        ],
+        "reason": "Only one prompted reading passed. At least two distinct words supported each reported pattern."
+      },
+      {
+        "voice": "expr-voice-5-f",
+        "expected": {
+          "rhoticity": "r_absent",
+          "bath": "short_a"
+        },
+        "returned": {},
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": []
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": null,
+            "words": []
+          }
+        ],
+        "reason": "The local recognizer could not confirm enough words in both prompted readings."
+      },
+      {
+        "voice": "expr-voice-5-f",
+        "expected": {
+          "rhoticity": "r_present",
+          "bath": "broad_a"
+        },
+        "returned": {},
+        "evidence": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": "r_present"
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": null,
+            "words": [
+              {
+                "word": "last",
+                "alignment": "vowel_spelling",
+                "decision": "short_a"
+              },
+              {
+                "word": "task",
+                "alignment": "vowel_spelling",
+                "decision": "broad_a"
+              }
+            ]
+          }
+        ],
+        "reason": "Only one prompted reading passed. The sound comparisons did not agree across enough distinct words."
+      }
+    ]
+  }
+}

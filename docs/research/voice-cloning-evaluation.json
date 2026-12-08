@@ -1,0 +1,524 @@
+{
+  "type": "synthetic only",
+  "example": {
+    "voice": "Kokoro Isabella",
+    "text": "Please bring the blue blanket.",
+    "order": [
+      "reference",
+      "stock",
+      "full"
+    ],
+    "wavSha256": "3d00fd2b4dea94e36f35ac52db87c1b9c51e3676ab46166d7ba8162cc0cb231c"
+  },
+  "enrollments": [
+    {
+      "voice": "Kokoro Isabella",
+      "profile": true,
+      "analysis": {
+        "status": "uncertain",
+        "feature": "Pronunciation across prompted words",
+        "match": null,
+        "reason": "The sound comparisons did not agree across enough distinct words.",
+        "features": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": null,
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "for",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": null
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": null,
+            "words": [
+              {
+                "word": "last",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "task",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "ask",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "after",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "class",
+                "alignment": "exact",
+                "decision": null
+              }
+            ]
+          }
+        ],
+        "settings": {},
+        "reference": {
+          "status": "match",
+          "readings": 2,
+          "label": "England",
+          "reason": "Both readings were closest to the same group in the model's reference recordings."
+        }
+      }
+    },
+    {
+      "voice": "Kitten mixture 0.81, minus three semitones",
+      "profile": true,
+      "analysis": {
+        "status": "match",
+        "feature": "Pronunciation across prompted words",
+        "match": "r_present, short_a",
+        "reason": "At least two distinct words supported each reported pattern.",
+        "features": [
+          {
+            "id": "rhoticity",
+            "label": "R sound after a vowel",
+            "decision": "r_present",
+            "words": [
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "care",
+                "alignment": "exact",
+                "decision": "r_present"
+              },
+              {
+                "word": "for",
+                "alignment": "exact",
+                "decision": null
+              },
+              {
+                "word": "more",
+                "alignment": "exact",
+                "decision": "r_present"
+              }
+            ]
+          },
+          {
+            "id": "bath",
+            "label": "Vowel in the BATH word set",
+            "decision": "short_a",
+            "words": [
+              {
+                "word": "last",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "task",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "ask",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "after",
+                "alignment": "exact",
+                "decision": "short_a"
+              },
+              {
+                "word": "class",
+                "alignment": "exact",
+                "decision": "short_a"
+              }
+            ]
+          }
+        ],
+        "settings": {
+          "rhoticity": "r_present",
+          "bath": "short_a"
+        },
+        "reference": {
+          "status": "match",
+          "readings": 2,
+          "label": "United States",
+          "reason": "Both readings were closest to the same group in the model's reference recordings."
+        }
+      }
+    }
+  ],
+  "summary": {
+    "reference": {
+      "clips": 6,
+      "envelopeDb": null,
+      "pitchSemitones": null,
+      "contourSemitones": null,
+      "durationMs": null,
+      "words": 34,
+      "wordErrors": 0
+    },
+    "stock": {
+      "clips": 6,
+      "envelopeDb": 2.5004990223452226,
+      "pitchSemitones": 4.161990522620211,
+      "contourSemitones": 3.3017718870042807,
+      "durationMs": 655.5625000000001,
+      "words": 34,
+      "wordErrors": 0
+    },
+    "matched": {
+      "clips": 6,
+      "envelopeDb": 1.8097786646857628,
+      "pitchSemitones": 0.9665616473786806,
+      "contourSemitones": 2.2721065589737077,
+      "durationMs": 659.7291666666669,
+      "words": 34,
+      "wordErrors": 1
+    },
+    "swapped": {
+      "clips": 6,
+      "envelopeDb": 1.9590472174690454,
+      "pitchSemitones": 3.2384305839604743,
+      "contourSemitones": 2.900842420732621,
+      "durationMs": 659.7291666666669,
+      "words": 34,
+      "wordErrors": 1
+    },
+    "full": {
+      "clips": 6,
+      "envelopeDb": 1.8580734462855508,
+      "pitchSemitones": 0.9206217165709977,
+      "contourSemitones": 2.343672014950074,
+      "durationMs": 246.34374999999991,
+      "words": 34,
+      "wordErrors": 0
+    }
+  },
+  "matchedBeatsSwappedSpectral": 3,
+  "rows": [
+    {
+      "voice": "Kokoro Isabella",
+      "text": "Please bring the blue blanket.",
+      "reference": {
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "stock": {
+        "envelopeDb": 3.2543404520541834,
+        "pitchSemitones": 4.896006098891718,
+        "contourSemitones": 3.3457266130750805,
+        "durationMs": 216.62500000000006,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "matched": {
+        "envelopeDb": 2.4644578361352982,
+        "pitchSemitones": 0.3336038560169089,
+        "contourSemitones": 1.500916732600737,
+        "durationMs": 207.87500000000003,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "swapped": {
+        "envelopeDb": 2.3239023162444816,
+        "pitchSemitones": 3.714612595950123,
+        "contourSemitones": 3.0557754477987684,
+        "durationMs": 207.87500000000003,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "full": {
+        "envelopeDb": 2.8373822947908187,
+        "pitchSemitones": 0.10767850970120899,
+        "contourSemitones": 1.7113662237057992,
+        "durationMs": 12.750000000000039,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      }
+    },
+    {
+      "voice": "Kitten mixture 0.81, minus three semitones",
+      "text": "Please bring the blue blanket.",
+      "reference": {
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "stock": {
+        "envelopeDb": 2.265607697605288,
+        "pitchSemitones": 0.50392903890686,
+        "contourSemitones": 1.7961668981952514,
+        "durationMs": 850.0000000000001,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "matched": {
+        "envelopeDb": 1.9393109735608254,
+        "pitchSemitones": 0.6774644640347354,
+        "contourSemitones": 1.459957341069456,
+        "durationMs": 858.7500000000001,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "swapped": {
+        "envelopeDb": 1.775362554667114,
+        "pitchSemitones": 4.0584732039679485,
+        "contourSemitones": 2.072268713857914,
+        "durationMs": 858.7500000000001,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      },
+      "full": {
+        "envelopeDb": 2.2402861031267958,
+        "pitchSemitones": 0.03403767862576353,
+        "contourSemitones": 1.805050109941487,
+        "durationMs": 395.12500000000017,
+        "asr": {
+          "errors": 0,
+          "words": 5
+        }
+      }
+    },
+    {
+      "voice": "Kokoro Isabella",
+      "text": "I cannot take the last cup.",
+      "reference": {
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "stock": {
+        "envelopeDb": 2.594412985639936,
+        "pitchSemitones": 5.67856951151044,
+        "contourSemitones": 3.0004798813707723,
+        "durationMs": 208.37499999999974,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "matched": {
+        "envelopeDb": 1.3804754059579076,
+        "pitchSemitones": 0.4664217439170013,
+        "contourSemitones": 1.6383074854246213,
+        "durationMs": 219.125,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "swapped": {
+        "envelopeDb": 2.1753774020672005,
+        "pitchSemitones": 3.420181351354526,
+        "contourSemitones": 3.945685523135653,
+        "durationMs": 219.125,
+        "asr": {
+          "errors": 1,
+          "words": 6
+        }
+      },
+      "full": {
+        "envelopeDb": 1.2873301329967148,
+        "pitchSemitones": 0.9331213073435664,
+        "contourSemitones": 1.6390616326345573,
+        "durationMs": 288.74999999999983,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      }
+    },
+    {
+      "voice": "Kitten mixture 0.81, minus three semitones",
+      "text": "I cannot take the last cup.",
+      "reference": {
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "stock": {
+        "envelopeDb": 1.8992865453060166,
+        "pitchSemitones": 5.007910056656434,
+        "contourSemitones": 3.6077189342481955,
+        "durationMs": 1150,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "matched": {
+        "envelopeDb": 0.7675618766826832,
+        "pitchSemitones": 2.749521896500521,
+        "contourSemitones": 5.583413116622697,
+        "durationMs": 1160.7500000000002,
+        "asr": {
+          "errors": 1,
+          "words": 6
+        }
+      },
+      "swapped": {
+        "envelopeDb": 0.9522685107935559,
+        "pitchSemitones": 0.20423771093700532,
+        "contourSemitones": 3.1920535627408757,
+        "durationMs": 1160.7500000000002,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "full": {
+        "envelopeDb": 0.6322697503398832,
+        "pitchSemitones": 3.8065837239165368,
+        "contourSemitones": 4.252180808435639,
+        "durationMs": 197.62499999999994,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      }
+    },
+    {
+      "voice": "Kokoro Isabella",
+      "text": "Please wait by the garden door.",
+      "reference": {
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "stock": {
+        "envelopeDb": 3.1592175665914843,
+        "pitchSemitones": 6.844123356216949,
+        "contourSemitones": 5.057000188730919,
+        "durationMs": 233.3750000000001,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "matched": {
+        "envelopeDb": 2.4536092620547936,
+        "pitchSemitones": 0.5993296366092573,
+        "contourSemitones": 2.0837214182317036,
+        "durationMs": 235.12500000000003,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "swapped": {
+        "envelopeDb": 2.964854054863434,
+        "pitchSemitones": 3.8296899954844204,
+        "contourSemitones": 2.9804695347071926,
+        "durationMs": 235.12500000000003,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "full": {
+        "envelopeDb": 2.3426395748868414,
+        "pitchSemitones": 0.15045374387201166,
+        "contourSemitones": 2.026025231287928,
+        "durationMs": 293.1874999999997,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      }
+    },
+    {
+      "voice": "Kitten mixture 0.81, minus three semitones",
+      "text": "Please wait by the garden door.",
+      "reference": {
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "stock": {
+        "envelopeDb": 1.8301288868744257,
+        "pitchSemitones": 2.041405073538868,
+        "contourSemitones": 3.0035388064054658,
+        "durationMs": 1275.0000000000005,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "matched": {
+        "envelopeDb": 1.853256633723067,
+        "pitchSemitones": 0.9730282871936599,
+        "contourSemitones": 1.3663232598930304,
+        "durationMs": 1276.7500000000002,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "swapped": {
+        "envelopeDb": 1.5625184661784877,
+        "pitchSemitones": 4.2033886460688255,
+        "contourSemitones": 2.1588017421553225,
+        "durationMs": 1276.7500000000002,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      },
+      "full": {
+        "envelopeDb": 1.8085328215722511,
+        "pitchSemitones": 0.49185533596689923,
+        "contourSemitones": 2.628348083695032,
+        "durationMs": 290.6249999999999,
+        "asr": {
+          "errors": 0,
+          "words": 6
+        }
+      }
+    }
+  ]
+}

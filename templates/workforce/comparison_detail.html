@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Before and after evidence{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow">Neutral evidence comparison</p>
+    <h1>Baseline and practice observations</h1>
+    <p>This page describes differences between human-reviewed findings. It does not claim improvement, causation, competence, fit, or employment suitability.</p>
+  </div>
+  <span class="status-chip">{{ comparison.get_state_display }}</span>
+</header>
+
+{% if details %}
+<div class="table-scroll" role="region" aria-label="Criterion-level baseline and practice comparison" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Observable criterion</th>
+        <th scope="col">Baseline</th>
+        <th scope="col">Practice retest</th>
+        <th scope="col">What differs</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in details.criteria %}
+      <tr>
+        <th scope="row">{{ item.criterion_title }}</th>
+        <td>{{ item.baseline_label }}</td>
+        <td>{{ item.retest_label }}</td>
+        <td>{{ item.difference_label }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4">Neither assessment contained a reviewed criterion finding.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<h2>Limits</h2>
+<ul>{% for limitation in details.limitations %}<li>{{ limitation }}</li>{% endfor %}</ul>
+
+<details>
+  <summary>Technical version details</summary>
+  <dl>
+    <dt>Comparison rule</dt><dd>{{ comparison.rule_version }}</dd>
+    <dt>Comparison version</dt><dd>{{ comparison.comparison_version }}</dd>
+    <dt>Baseline assessment amendment</dt><dd>{{ details.baseline_amendment_number }}</dd>
+    <dt>Retest assessment amendment</dt><dd>{{ details.retest_amendment_number }}</dd>
+    <dt>Profile version</dt><dd>{{ details.profile_version }}</dd>
+    <dt>Scenario-set version</dt><dd>{{ details.scenario_set_version }}</dd>
+    <dt>Baseline rubric</dt><dd>{{ details.baseline_rubric_version }}</dd>
+    <dt>Retest rubric</dt><dd>{{ details.retest_rubric_version }}</dd>
+  </dl>
+</details>
+{% else %}
+<p>The encrypted comparison was erased under an approved privacy operation.</p>
+{% endif %}
+
+<p><a href="{% url 'workforce:retest_detail' comparison.retest.id %}">Back to linked practice attempt</a></p>
+{% endblock %}

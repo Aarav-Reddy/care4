@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Correction and appeal{% endblock %}
+{% block content %}
+<h1>Candidate correction and appeal</h1>
+<p>Request accountable human review of evidence, context, accommodation delivery, or an error. Submitting an appeal must not create an automatic adverse decision.</p>
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Appeal was not submitted</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Submit for human response</button></form>
+{% endblock %}
+

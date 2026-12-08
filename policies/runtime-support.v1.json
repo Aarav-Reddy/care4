@@ -1,0 +1,18 @@
+{
+  "maximum_exclusive": [
+    3,
+    15
+  ],
+  "minimum": [
+    3,
+    11
+  ],
+  "schema_id": "https://care4.local/schemas/v1/runtime-support.schema.json",
+  "schema_version": "1.0",
+  "supported_minor_versions": [
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14"
+  ]
+}

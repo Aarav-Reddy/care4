@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/system-draft-disposition.schema.json",
+  "title": "Care4 Human System-Draft Disposition 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "draft_id", "assessment_id", "criterion_code", "disposition", "finding", "human_explanation", "uncertainty_or_missing_information", "dismissal_reason", "actor_id"],
+  "properties": {
+    "schema_version": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"},
+    "draft_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "assessment_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "criterion_code": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "disposition": {"type": "string", "enum": ["ACCEPTED", "AMENDED", "DISMISSED"]},
+    "finding": {"oneOf": [{"type": "null"}, {"type": "string", "enum": ["DEMONSTRATED", "PARTIALLY_DEMONSTRATED", "NOT_DEMONSTRATED", "NOT_OBSERVABLE", "REVIEW_REQUIRED"]}]},
+    "human_explanation": {"type": "string", "maxLength": 2000},
+    "uncertainty_or_missing_information": {"type": "string", "maxLength": 1000},
+    "dismissal_reason": {"type": "string", "maxLength": 2000},
+    "actor_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"}
+  }
+}

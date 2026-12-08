@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/simulation-session.schema.json",
+  "title": "Care4 Text Simulation Session 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "organization_id",
+    "candidate_pseudonymous_id",
+    "care_recipient_pseudonymous_id",
+    "scenario_instance_id",
+    "scenario_version",
+    "profile_version",
+    "ontology_version",
+    "rubric_version",
+    "policy_version",
+    "operational_mode",
+    "state",
+    "notice_acceptance_id",
+    "accommodation_requested",
+    "accommodation_delivery_status",
+    "current_scenario_state",
+    "turns",
+    "optimistic_version",
+    "started_at",
+    "updated_at",
+    "completed_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "session_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "candidate_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "care_recipient_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "scenario_instance_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "scenario_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "ontology_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "policy_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "operational_mode": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/operationalMode"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "NOT_STARTED",
+        "IN_PROGRESS",
+        "PAUSED",
+        "COMPLETED",
+        "ABANDONED",
+        "INVALIDATED"
+      ]
+    },
+    "notice_acceptance_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "accommodation_requested": {
+      "type": "boolean"
+    },
+    "accommodation_delivery_status": {
+      "type": "string",
+      "enum": [
+        "NOT_REQUESTED",
+        "PENDING",
+        "DELIVERED",
+        "UNAVAILABLE_REVIEW_REQUIRED"
+      ]
+    },
+    "current_scenario_state": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+    },
+    "turns": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "turn_id",
+          "sequence",
+          "state_before",
+          "structured_action_codes",
+          "clarifying_question_code",
+          "optional_rationale",
+          "rationale_automatically_scored",
+          "state_after",
+          "synthetic_dialogue",
+          "created_at"
+        ],
+        "properties": {
+          "turn_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "state_before": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "structured_action_codes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+            }
+          },
+          "clarifying_question_code": {
+            "oneOf": [
+              {
+                "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "optional_rationale": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rationale_automatically_scored": {
+            "type": "boolean",
+            "const": false
+          },
+          "state_after": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "synthetic_dialogue": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "created_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          }
+        }
+      }
+    },
+    "optimistic_version": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "started_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "updated_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    },
+    "completed_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "enum": [
+              "IN_PROGRESS",
+              "PAUSED",
+              "COMPLETED",
+              "ABANDONED"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "notice_acceptance_id": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+          },
+          "started_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "COMPLETED"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "properties": {
+          "completed_at": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+          },
+          "turns": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

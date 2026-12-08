@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "syntheticOnly": true,
+  "frozenFitSettings": true,
+  "speakersTrained": 2,
+  "rankingCandidates": 9,
+  "testSentencesPerSpeaker": 2,
+  "families": {
+    "tokenPredictor": {
+      "role": "registered synthetic assessment",
+      "sha256": {
+        "outputs.json": "cbf29fe889ad6dd4d842bf1a64c32a57d81dc22b4e3914f71d7388068afa1e89",
+        "adapter-score.json": "9402d7c8f2a9a25038f949a92d1a9006842e5bc892c488c602ddce778e171592",
+        "expanded-score.json": "1b00035489f34eba544294e04846b97d061b4e9b9c96a7f4c7f1cd7d31f4d8b2",
+        "word-measure.json": "80242d0d75c6ed0011985e16231239719a98600c8b51dfec5067bd858a542f30",
+        "word-whisper-posthoc.json": "5d5120d8a33f6e78fbcbcff743bf556f833c5f40bebe57cd475a70f2754645dc"
+      },
+      "identicalBaseAndFittedWavPairs": 6,
+      "arms": {
+        "base-two": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.3792139198631048,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21748994663357735,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.195217214632723,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18482314583162082
+        },
+        "base-six": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.4181003551930189,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.2263893336057663,
+          "primaryWordsMeasured": 2,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.2056811835808178,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.21419698061013162
+        },
+        "adapt-two": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.37789597548544407,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21553846076130867,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.19699074174284417,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18323331739866885
+        },
+        "adapt-six": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.42659069038927555,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.24320946633815765,
+          "primaryWordsMeasured": 2,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.19589981520064642,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.2107745156548021
+        }
+      },
+      "strictSixReadingRankGain": false,
+      "fullPrimaryWordCoverage": false
+    },
+    "waveformDecoder": {
+      "role": "registered synthetic assessment",
+      "sha256": {
+        "outputs.json": "0cb1d06afe43bdb7d26851d659e1242c378502299c187e540c258ea9f7b79e8e",
+        "adapter-score.json": "9e91b303d745509b3533ae699cc30bc87000582917e9199e41b9cca09e0fd60b",
+        "expanded-score.json": "29fd98fdaf1d3c741c5c6924e806ba9d54b7109ff76837ea17673ca78459b9ba",
+        "word-measure.json": "81adbfd349e331a39105c0971d16fb280728a59edde4305396c67fa966791077",
+        "word-whisper-posthoc.json": "98af2473a1a957c02a7fec3e334658bfa1cdd75bb14c43e9414869f743647aa1"
+      },
+      "identicalBaseAndFittedWavPairs": 0,
+      "arms": {
+        "base-two": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.3792139198631048,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21748994663357735,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.195217214632723,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18482314583162082
+        },
+        "base-six": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.4181003551930189,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.2263893336057663,
+          "primaryWordsMeasured": 2,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.2056811835808178,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.21419698061013162
+        },
+        "adapt-two": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.3788567241281271,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21786841750144958,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.1953365737290066,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18448520949365782
+        },
+        "adapt-six": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.41738480143249035,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.2267201542854309,
+          "primaryWordsMeasured": 2,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.2040216081351999,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.21408163061838137
+        }
+      },
+      "strictSixReadingRankGain": false,
+      "fullPrimaryWordCoverage": false
+    },
+    "fixedAnchorCombined": {
+      "role": "post-hoc ablation with identical first-two speaker condition in both base slots",
+      "sha256": {
+        "outputs.json": "9ca7d7d412802d044af4a5e64d1852432d2fe0739643cc681d70b3937844a106",
+        "adapter-score.json": "91895bbf84ce34118fa7811351881ca7035c3f9890244c23488b60f65e24d56e",
+        "expanded-score.json": "d4f2c8320d93ea84f4a814a52f3a0e337f315b5e54bd0706d73efd141cacf79c",
+        "word-measure.json": "175679915ff9a876d375c8608dbd21deb4bede1df4fcb23633a4b6d4dc45c87c",
+        "word-whisper-posthoc.json": "806e4d4f475282a4d8d72a059a070a752dd5c4bdeb641f6f40c39470a6cb29bc"
+      },
+      "identicalBaseAndFittedWavPairs": 0,
+      "arms": {
+        "base-two": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.3792139198631048,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21748994663357735,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.195217214632723,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18482314583162082
+        },
+        "base-six": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.3792139310389757,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21748994663357735,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.195217214632723,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18482314583162082
+        },
+        "adapt-two": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.377627981826663,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21593864262104034,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.1971264159445024,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.18298786147863297
+        },
+        "adapt-six": {
+          "utterances": 4,
+          "expectedWords": 32,
+          "whisperWordErrors": 0,
+          "lostNegations": 0,
+          "twoVoiceRankFirst": 4,
+          "twoVoiceMeanMargin": 0.3787502273917198,
+          "nineVoiceRankFirst": 4,
+          "nineVoiceMeanMargin": 0.21781177073717117,
+          "primaryWordsMeasured": 4,
+          "primaryWordsPlanned": 8,
+          "primaryMeanTargetWordDistance": 0.1952523236031188,
+          "additionalWordsMeasured": 8,
+          "additionalMeanTargetWordDistance": 0.1843615856203215
+        }
+      },
+      "strictSixReadingRankGain": false,
+      "fullPrimaryWordCoverage": false
+    }
+  },
+  "primaryDecision": "Neither registered candidate achieved full word-alignment coverage or a higher number of top-ranked speakers than the two-reading baseline.",
+  "unseenAudition": {
+    "text": "The brass key is beside the garden gate.",
+    "transcriptionsExact": {
+      "tokenPredictor": true,
+      "waveformDecoder": true
+    },
+    "purpose": "Independent free-text command check, outside the paired comparison."
+  }
+}

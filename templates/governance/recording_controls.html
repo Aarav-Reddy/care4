@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Organization recording controls{% endblock %}
+{% block content %}
+<h1>Organization recording controls</h1>
+<div class="notice">
+  <p><strong>Global feature gate:</strong> {% if global_recording_gate %}enabled{% else %}disabled{% endif %}.</p>
+  <p>The organization gate is only one requirement. It never replaces exact purpose-specific consent, accepted authority review, visible disclosure, context and third-party attestations, or the duty to stop when the care recipient objects or appears unwilling.</p>
+</div>
+<p>Care4 never starts recording automatically. Intimate care, covert capture, continuous background surveillance, deliberate provocation, manufactured distress, crisis staging, and unsupported third-party capture remain prohibited.</p>
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Recording controls were not changed</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Save organization recording controls</button>
+</form>
+<p><a href="{% url 'governance:privacy_center' %}">Return to privacy center</a></p>
+{% endblock %}

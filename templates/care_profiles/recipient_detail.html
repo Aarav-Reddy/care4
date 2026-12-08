@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ recipient.display_code }}{% endblock %}
+{% block content %}
+<h1>{{ recipient.display_code }}</h1>
+<h2>Profile versions</h2>
+{% if profiles %}<ul>{% for profile in profiles %}<li>Version {{ profile.version_number }} — {{ profile.get_state_display }} · <a href="{% if profile.state == 'DRAFT' and can_contribute %}{% url 'care_profiles:profile_intake' profile.id %}{% else %}{% url 'care_profiles:profile_review' profile.id %}{% endif %}">{% if profile.state == 'DRAFT' and can_contribute %}Continue intake{% else %}Review version{% endif %}</a></li>{% endfor %}</ul>{% else %}<p>No profiles.</p>{% endif %}
+<h2>Non-identifying communication style</h2>
+{% for version in sample_reviews %}<p><a href="{% url 'care_profiles:sample_voice_review' version.id %}">Sample voice permissions for style version {{ version.version_number }}</a></p>{% endfor %}
+{% if communication_styles %}
+<ul>{% for style in communication_styles %}<li>Style version {{ style.version_number }} — {{ style.get_state_display }} · care-profile version {{ style.source_profile_version.version_number }}{% if can_manage_synthetic_speech %} · <a href="{% url 'care_profiles:communication_style_review' style.id %}">Review</a>{% endif %}</li>{% endfor %}</ul>
+{% else %}
+<p>No communication-style version has been entered. This optional feature uses only manually entered, source-labelled characteristics and never the care recipient’s real voice.</p>
+{% endif %}
+{% if can_manage_synthetic_speech %}
+{% for profile in profiles %}{% if profile.state == 'PUBLISHED' %}<p><a href="{% url 'care_profiles:communication_style_intake' profile.id %}">Create or review communication style for profile version {{ profile.version_number }}</a></p>{% endif %}{% endfor %}
+{% endif %}
+<h2>Routine interactions</h2>
+<p>{{ interactions.count }} interaction record{{ interactions.count|pluralize }}.{% if can_contribute %} <a href="{% url 'care_profiles:routine_library' %}">Open library</a>{% endif %}</p>
+{% endblock %}

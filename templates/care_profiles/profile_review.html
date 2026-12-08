@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Profile review{% endblock %}
+{% block content %}
+<header class="page-header"><p class="eyebrow">Human review · fictional data for this demo</p><h1>Review {{ profile.recipient.display_code }}</h1><p>Version {{ profile.version_number }} · <span class="status-chip">{{ profile.get_state_display }}</span></p></header>
+<aside class="notice"><h2>Evidence boundary</h2><p>Recipient and family reports remain reports. Verified records require a different authorized reviewer. Rejected, conflicted, and speculative statements cannot drive scenarios.</p></aside>
+
+<section aria-labelledby="changes-heading"><h2 id="changes-heading">What changed</h2>{% if change_summary.prior_version %}<p>Compared with version {{ change_summary.prior_version }}: {{ change_summary.added }} added or changed, {{ change_summary.removed }} removed or changed, and {{ change_summary.unchanged }} unchanged source-labelled statements.</p>{% else %}<p>This is the first profile version; {{ items|length }} statement{{ items|length|pluralize }} form its initial history.</p>{% endif %}</section>
+
+{% if can_manage_synthetic_speech and profile.state == 'PUBLISHED' %}<p><a href="{% url 'care_profiles:communication_style_intake' profile.id %}">Open optional non-identifying communication presentation</a></p>{% endif %}
+
+<section aria-labelledby="sources-heading"><h2 id="sources-heading">Source review queue</h2>
+{% if items %}<div class="table-scroll" role="region" aria-label="Profile source review queue" tabindex="0"><table><thead><tr><th scope="col">Category</th><th scope="col">Statement and source</th><th scope="col">Review state</th><th scope="col">Scenario use</th><th scope="col">Independent review</th></tr></thead><tbody>
+{% for item in items %}<tr>
+  <td>{{ item.row.get_dimension_display }}</td>
+  <td><p dir="auto">{{ item.payload.content }}</p><small>{{ item.row.get_source_label_display }} · source date {{ item.row.source_date }}</small></td>
+  <td><span class="status-chip">{{ item.row.get_verification_status_display }}</span>{% if item.row.conflict_group %}<br><small>Conflict group {{ item.row.conflict_group }}</small>{% endif %}</td>
+  <td>{% if item.row.may_use_for_scenarios %}Eligible after policy checks{% else %}Excluded{% endif %}</td>
+  <td>{% if can_publish and profile.state != 'PUBLISHED' and profile.state != 'SUPERSEDED' and profile.state != 'REVOKED' %}
+    {% if item.row.author_id == request.user.id %}<p>Another authorized reviewer must review this contribution.</p>{% else %}
+    <form method="post" action="{% url 'care_profiles:profile_item_review' profile.id item.row.id %}" data-submit-once>{% csrf_token %}
+      <label for="verification-{{ item.row.id }}">Decision</label><select id="verification-{{ item.row.id }}" name="verification_status"><option value="VERIFIED"{% if item.row.verification_status == 'VERIFIED' %} selected{% endif %}>Verified source</option><option value="REJECTED"{% if item.row.verification_status == 'REJECTED' %} selected{% endif %}>Rejected after review</option><option value="CONFLICTED"{% if item.row.verification_status == 'CONFLICTED' %} selected{% endif %}>Unresolved conflict</option><option value="PENDING"{% if item.row.verification_status == 'PENDING' %} selected{% endif %}>Return to pending</option><option value="UNVERIFIED"{% if item.row.verification_status == 'UNVERIFIED' %} selected{% endif %}>Mark unverified</option></select>
+      <label for="conflict-{{ item.row.id }}">Conflict code <span>(optional unless conflicted)</span></label><input id="conflict-{{ item.row.id }}" name="conflict_group" maxlength="64" value="{{ item.row.conflict_group }}">
+      <label><input type="checkbox" name="may_use_for_scenarios"{% if item.row.may_use_for_scenarios %} checked{% endif %}> Eligible for reviewed scenario mapping</label>
+      <button type="submit" class="secondary">Save independent review</button>
+    </form>{% endif %}
+  {% elif item.row.reviewer_id %}Reviewed by an authorized human{% else %}Awaiting independent review{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>{% else %}<p>No source-labelled statements have been saved.</p>{% endif %}
+</section>
+
+<section aria-labelledby="conflicts-heading"><h2 id="conflicts-heading">Conflict view</h2>{% for code, conflicting_items in conflict_groups.items %}<article class="evidence-block"><h3>Unresolved group {{ code }}</h3><p>{{ conflicting_items|length }} account{{ conflicting_items|length|pluralize }} remain visible. Care4 never silently chooses one. Safety-relevant conflicts block publication.</p></article>{% empty %}<p>No declared conflict groups.</p>{% endfor %}</section>
+
+<section aria-labelledby="lifecycle-heading"><h2 id="lifecycle-heading">Review and publication</h2>{% if can_publish %}<form method="post" data-submit-once>{% csrf_token %}<input type="hidden" name="action" value="transition"><label for="target">Reviewed next state</label><select id="target" name="target">{% if profile.state == 'DRAFT' %}<option value="UNDER_REVIEW">Submit for independent review</option><option value="REVOKED">Revoke version</option>{% endif %}{% if profile.state == 'UNDER_REVIEW' %}<option value="PUBLISHED">Publish immutable version</option><option value="DRAFT">Return for correction</option><option value="REVOKED">Revoke version</option>{% endif %}</select><button type="submit">Apply reviewed transition</button></form>{% else %}<p>This is a read-only profile view for lifecycle decisions. Recipient and family contributors may correct a draft, but cannot verify their own statements or publish a version.</p>{% endif %}</section>
+
+{% if can_revise %}<section aria-labelledby="revision-heading"><h2 id="revision-heading">Create a correction or revision</h2><p>The published version remains immutable. A new draft copies exact source provenance and requires a different, currently effective contribution grant.</p>{% if not replacement_grants_exist %}<div class="notice"><p>Create and independently activate a replacement profile-contribution grant before revising.</p></div>{% endif %}{% if revision_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h3>Revision was not created</h3>{{ revision_form.non_field_errors }}</div>{% endif %}<form method="post" data-submit-once>{% csrf_token %}<input type="hidden" name="action" value="revise">{{ revision_form.as_div }}<button type="submit"{% if not replacement_grants_exist %} disabled{% endif %}>Create revision draft</button></form></section>{% endif %}
+<p><a href="{% url 'care_profiles:recipient_detail' profile.recipient.id %}">Back to recipient profile history</a></p>
+{% endblock %}

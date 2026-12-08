@@ -1,0 +1,442 @@
+{
+  "branch": "main",
+  "build_date": "2026-07-26",
+  "build_date_basis": "Original source archive build date retained from repository evidence.",
+  "capability_manifest_sha256": "dfc39a44c16c349ed79272044ca98dc4e1ad02b86dc46099d8d521bd58ba8680",
+  "dependency_lock_sha256": "c25e54e428f6a664ea8f2e1f724d1b2f0024370558c6331540c120a819789abe",
+  "implemented_operational_modes": [
+    "DEMO",
+    "TRAINING",
+    "SHADOW"
+  ],
+  "initial_dirty_state": [
+    "?? .editorconfig",
+    "?? .gitignore",
+    "?? \"Care4 Initialisation.md\"",
+    "?? NOTICE.md",
+    "?? README.md",
+    "?? apps/",
+    "?? care4.zip",
+    "?? care4/",
+    "?? docs/",
+    "?? manage.py",
+    "?? ontology/",
+    "?? policies/",
+    "?? pyproject.toml",
+    "?? requirements-dev.in",
+    "?? requirements.in",
+    "?? requirements.lock.txt",
+    "?? schemas/",
+    "?? scripts/",
+    "?? static/",
+    "?? templates/",
+    "?? tests/"
+  ],
+  "known_limitations": [
+    "Only the local demonstration gate can be evaluated by this build; all real deployment gates remain blocked.",
+    "Clinical, psychometric, predictive, fairness, legal, security, accessibility, and design-partner evidence has not been obtained.",
+    "The build sandbox denied loopback socket creation; runserver completed system checks but could not listen in this environment.",
+    "Browser speech synthesis, installed local-voice availability, localService accuracy, exact rendering, assistive-technology interaction, and absence of browser-vendor network behavior require a manual offline browser/device matrix; the server reports runtime support as UNAVAILABLE.",
+    "Python 3.14 is allowed by the canonical policy and covered by injected version-boundary tests, but no Python 3.14 interpreter was available for this remediation run.",
+    "Published speech-presentation variants require the exhaustive independent safety policy, exact digest bindings, policy-authored semantic atoms, and ordered factual signatures; these bounded checks do not prove complete natural-language semantic equivalence.",
+    "Node built-in tests exercise dependency-injected JavaScript state machines, not the complete browser, operating-system voice stack, media implementation, or assistive-technology matrix.",
+    "git diff --check covers tracked differences only while the original Care4 source tree remains untracked; the independent source-hygiene checker covers intended source paths.",
+    "If the filesystem refuses sensitive-file cleanup and the process is then lost, operator storage reconciliation remains required; the application reports an integrity failure rather than success.",
+    "Bounded no-follow reads use descriptor traversal on POSIX; the standard-library Windows reparse and file-identity branch still requires independent Windows filesystem and race testing and is not claimed equivalent to POSIX."
+  ],
+  "last_remediation_date": "2026-09-04",
+  "last_remediation_date_basis": "Most recent repository remediation date for this local MVP checkout.",
+  "migrations": [
+    "care_profiles.0001_initial",
+    "care_profiles.0002_initial",
+    "care_profiles.0003_alter_profileitem_verification_status",
+    "care_profiles.0004_familyrecipientaccess",
+    "care_profiles.0005_profileversion_contribution_consent_grant",
+    "care_profiles.0006_routineinteraction_retention_consent_grant",
+    "care_profiles.0007_communicationstyleprofile_and_more",
+    "care_profiles.0008_alter_communicationstyleprofileversion_content_record",
+    "care_profiles.0009_communication_style_schema_1_1",
+    "care_profiles.0010_recipient_self_access_and_capture_mode",
+    "governance.0001_initial",
+    "governance.0002_initial",
+    "governance.0003_consentgrant_audit_event_uuid_consentgrant_notice_id",
+    "governance.0004_vaultfilerotation",
+    "governance.0005_deletionrequest_execution_metadata",
+    "governance.0006_physicalfiledeletion_privacyexport_consent_grant",
+    "governance.0007_privacyexport_export_tracking",
+    "governance.0008_consent_metadata_codes",
+    "governance.0009_alter_consentgrant_purpose",
+    "governance.0010_consent_contract_matrix",
+    "governance.0011_subject_owned_privacy_exports",
+    "governance.0012_deletion_subject_review_and_lease",
+    "organizations.0001_initial",
+    "organizations.0002_organization_synthetic_speech_enabled",
+    "organizations.0003_alter_membership_role",
+    "simulations.0001_initial",
+    "simulations.0002_nullable_erased_content_references",
+    "simulations.0003_encrypted_turns_and_independent_review",
+    "simulations.0004_scenarioset_consent_grant",
+    "simulations.0005_syntheticutteranceplan",
+    "simulations.0006_utterance_plan_contract_v2",
+    "simulations.0007_session_retention_and_link_integrity",
+    "simulations.0008_candidate_participation_binding",
+    "simulations.0009_assessment_plans_drafts_and_package_lifecycle",
+    "simulations.0010_recipient_result_sharing",
+    "simulations.0011_simulation_session_control_requests",
+    "workforce.0001_initial",
+    "workforce.0002_nullable_erased_assignment_matrix",
+    "workforce.0003_encrypt_training_and_readiness_details",
+    "workforce.0004_purpose_consent_bindings",
+    "workforce.0005_training_progress_retests_and_readiness_basis",
+    "workforce.0006_outcome_subject_ownership",
+    "workforce.0007_reconcile_outcome_subject_ownership"
+  ],
+  "ontology_sha256": "ed34ea01544d8fead0fda7b2c018d1ecde7c398b31eae7d182c7c572bb87abcf",
+  "python_version": "3.13.2",
+  "repository_commit_before_work": "73b7ecd1e1309c1f5ede6cf509393913adcf8db1",
+  "root_agents_sha256": "67d02d8360aa97e43686dd14d12e29831fbeadff0454e7740ca969ea040478c7",
+  "rubric_sha256": "fc4985d5bf6a9d97f1ae05bdc831f22c8d9c166b2fcab57739915a11476aae3c",
+  "runtime_support_policy_sha256": "7182b17b0dc4c39eee5623903144faaee702fa87f31947337055b4c82fda9b3b",
+  "schema_digests": [
+    {
+      "path": "schemas/v1/aggregate-fairness-input.schema.json",
+      "sha256": "a7add418c21fe0063001855c2d9ba49ce5da877a4d92353327b56ec93f1ba343"
+    },
+    {
+      "path": "schemas/v1/assessment-comparison-details.schema.json",
+      "sha256": "daea928473314fa61c5073ef3e21d30dcf04d9e4f60ebcdb6a67c7a7c7a721bd"
+    },
+    {
+      "path": "schemas/v1/assessment-package.schema.json",
+      "sha256": "bba43658024d9a94419d5f23788653e41f2ee3f196c9cf3648d4276858e4e451"
+    },
+    {
+      "path": "schemas/v1/assessment-plan-snapshot.schema.json",
+      "sha256": "8c7138a02d731159d6feb9509ed31eed51f4a6bc5f2dc736b5530121cb0d58f4"
+    },
+    {
+      "path": "schemas/v1/assessment-reconciliation.schema.json",
+      "sha256": "8986d0f6b3ec2c66ffc425fcdae06dd7bab4abba83e8294b569bf3d652970425"
+    },
+    {
+      "path": "schemas/v1/assignment-support-review.schema.json",
+      "sha256": "cd80900d88eba533664d0cef1f02e1d7ba612e1e451856296127cac195d84949"
+    },
+    {
+      "path": "schemas/v1/audit-event.schema.json",
+      "sha256": "17d5f3b59c31f32cdf922ab306612886b349a86f75bef0a954cb85b0e02f891e"
+    },
+    {
+      "path": "schemas/v1/build-manifest.schema.json",
+      "sha256": "02ec6a96257a2b82cb63ee1ffd2901c48a95522bb9e936bfc37226fa0c3b2a12"
+    },
+    {
+      "path": "schemas/v1/candidate-assessment-export.schema.json",
+      "sha256": "2cb724b54c1316b4655357f340306e14175a4cba61a930022af58054222751f9"
+    },
+    {
+      "path": "schemas/v1/candidate-participation-export.schema.json",
+      "sha256": "0506e2034a7ffd14cf94354e3a86bb0835cc1df77403f03ba6d3e93c15cbfb37"
+    },
+    {
+      "path": "schemas/v1/candidate-readiness-export.schema.json",
+      "sha256": "b3f2a231085d07ce33dac9b59e0427ec4c1bcd836a71fffc9184a8f91d3f7bd8"
+    },
+    {
+      "path": "schemas/v1/candidate-retest-export.schema.json",
+      "sha256": "01aaf7e427fbcdc8481d3bcce7001161e05c6be2e31f9f1d870fd8843adbd7c6"
+    },
+    {
+      "path": "schemas/v1/candidate-training-export.schema.json",
+      "sha256": "cebd98fbf14241c604f150c4b18eb5409ac4291d4248233b7186e823a57a4e43"
+    },
+    {
+      "path": "schemas/v1/capability-manifest.schema.json",
+      "sha256": "a67a745addbb89393cbae3a1ddf29db9ecf88b30c01d633db1a8aee71d5f081f"
+    },
+    {
+      "path": "schemas/v1/care-recipient-profile.schema.json",
+      "sha256": "ba84a2055f96eeb7a50b188759f31f1b6e151e395cdbf034793df2c80702280c"
+    },
+    {
+      "path": "schemas/v1/common.schema.json",
+      "sha256": "51f67381e25d65ca8d1bef0a405ba30654a075dedb73cb79758540231e13020a"
+    },
+    {
+      "path": "schemas/v1/communication-style-profile.schema.json",
+      "sha256": "c43ed4b8883538890aa494789aaff430fb21946724926a8ba9f04290ea9da086"
+    },
+    {
+      "path": "schemas/v1/consent-grant.schema.json",
+      "sha256": "68b536fc46c9989ed4b3c92118983a865cd50e28e4017f92223e24573f6b63c4"
+    },
+    {
+      "path": "schemas/v1/data-inventory.schema.json",
+      "sha256": "2ee0542bf285182394a450f024d3e04bd08cd95093b15076fa20036fc0d4c767"
+    },
+    {
+      "path": "schemas/v1/deletion-authority-review.schema.json",
+      "sha256": "de298df164d11ad981fce0935009334817eee8ea02f17be3153ec0998139e09a"
+    },
+    {
+      "path": "schemas/v1/deletion-request-details.schema.json",
+      "sha256": "11f198fa1995cc482ad7416a28845c1bf4304dad1562a319364023f4e1f947a2"
+    },
+    {
+      "path": "schemas/v1/deletion-result.schema.json",
+      "sha256": "e2870db0a9bc96f177397db90b895873a6473eaf87ac4cee5bcc3b3be56bd7a8"
+    },
+    {
+      "path": "schemas/v1/generated-scenario-instance.schema.json",
+      "sha256": "bc8ef0c424ab6f8ab6b7c3cfe1c2001bc7db544267de82ebf0792193cf48ad69"
+    },
+    {
+      "path": "schemas/v1/media-metadata.schema.json",
+      "sha256": "33e21b33cb15dcc8d7b5e084cbbdaa9f0453da221d1e991b0ac879f043e4664a"
+    },
+    {
+      "path": "schemas/v1/ontology-version.schema.json",
+      "sha256": "8db28161b4903d86b24efb7b552eb97b76e9e633dca90fa8fcd6fa09ce88da93"
+    },
+    {
+      "path": "schemas/v1/outcome-observation.schema.json",
+      "sha256": "7c3420f5a32d51ed414deecfc214e76c4f28719dda4c369bd0bc1c4c9ca12afb"
+    },
+    {
+      "path": "schemas/v1/privacy-export.schema.json",
+      "sha256": "e8199cee46051998a2be2c2e9f8121bf1b6c1b42a8e9eca3d14c28878eceecbd"
+    },
+    {
+      "path": "schemas/v1/profile-source-item.schema.json",
+      "sha256": "ee4d7204f78b4d5968cc930d319b957a4fdf313fbafcbeaa1073b07bf61aa3ca"
+    },
+    {
+      "path": "schemas/v1/readiness-details.schema.json",
+      "sha256": "aa1e1e045ce2c5c80cac72cab4510aa8af2214b54921bf032bb6110d35d0ace4"
+    },
+    {
+      "path": "schemas/v1/readiness-record.schema.json",
+      "sha256": "86dc5893b67b449956f5faf65261b18ea765fa12530a9cb3035a8a0dd9359392"
+    },
+    {
+      "path": "schemas/v1/redacted-result-summary-export.schema.json",
+      "sha256": "5cc17c796b84a6824153d99a3de02e8046858675316baadf8dfa54a95fe07e14"
+    },
+    {
+      "path": "schemas/v1/redacted-result-summary.schema.json",
+      "sha256": "6c359e9c97fa8a1ca2ff4287bcd58b8416b9785498abbbdc4eea5f9d67cde0b6"
+    },
+    {
+      "path": "schemas/v1/routine-interaction-annotation.schema.json",
+      "sha256": "8831ea74290585566ac22920b8951b19c92cb2ca0fc95451cddc439b5774454d"
+    },
+    {
+      "path": "schemas/v1/routine-interaction-metadata-export.schema.json",
+      "sha256": "c507c78ef0f733fe1cbbfb5e96404c24886c7fd381d195461fe5eb6b8665acbf"
+    },
+    {
+      "path": "schemas/v1/rubric.schema.json",
+      "sha256": "523e4b744a4e042419be053b72edcb17c31e9cd492f2789db647b76367d5a5b6"
+    },
+    {
+      "path": "schemas/v1/runtime-support.schema.json",
+      "sha256": "3423fa3aa62619c6b757e62b3323f033e67af01a14a004928bb553300bec5435"
+    },
+    {
+      "path": "schemas/v1/scenario-set-export.schema.json",
+      "sha256": "78a00c2c610947530db774518c5280f83911a460e9ff08e3414775279dc9381b"
+    },
+    {
+      "path": "schemas/v1/scenario-template.schema.json",
+      "sha256": "87e9cd2acf8972aae5f984614720fa39f3879311ebcf1c488b72dca31fa19788"
+    },
+    {
+      "path": "schemas/v1/simulation-session.schema.json",
+      "sha256": "e185e331364ae5a757722bf4140121344fbed643d13c3a6ce1d1a795029f5e51"
+    },
+    {
+      "path": "schemas/v1/simulation-turn-response.schema.json",
+      "sha256": "f8a9b81f1c2146efea109271d7ffead7b8f5dced0064e447cd610b2ebcd728db"
+    },
+    {
+      "path": "schemas/v1/speech-presentation-safety.schema.json",
+      "sha256": "2ac10c464bbee26b9d7a82f6be181462b645a8eb61f2b76c950b2b3e22fa2904"
+    },
+    {
+      "path": "schemas/v1/speech-presentation-variant.schema.json",
+      "sha256": "234192bb165ab219a3e6694792ce365a66083492a196de739f60d9998de780ec"
+    },
+    {
+      "path": "schemas/v1/subject-consent-export.schema.json",
+      "sha256": "6a75cf8805105894f3ccce161cab246c5b65ead0f974d0a9f0f1f2a7def37601"
+    },
+    {
+      "path": "schemas/v1/synthetic-utterance-browser-plan.schema.json",
+      "sha256": "219f7608999500d0ad6342fd3bf7abb74da21677b1542c1e1dbe3df90fee9dcb"
+    },
+    {
+      "path": "schemas/v1/synthetic-utterance-plan.schema.json",
+      "sha256": "73534ba75963520d732aaabedcba454cb80fb941ffcfff37f2949b0619f00402"
+    },
+    {
+      "path": "schemas/v1/system-draft-disposition.schema.json",
+      "sha256": "19c024ee4af3998f2f5d838b41d084a6c4a42aaa4dda2606affacb088cb04c38"
+    },
+    {
+      "path": "schemas/v1/system-draft-observation.schema.json",
+      "sha256": "bfebb90a248c173dc520914eb3a234edaec2cf4b46f2e14fb43599fefb3e5fc3"
+    },
+    {
+      "path": "schemas/v1/training-module-catalog.schema.json",
+      "sha256": "869f6e21d1e57183a5306fed59a353a9f63ac63572c0269424318be0bbe8ee9a"
+    },
+    {
+      "path": "schemas/v1/training-plan-details.schema.json",
+      "sha256": "1f5832e34b5e1d9583a585a88baaa41bfe7953e2b23c09bd43add1a12ae3a0eb"
+    },
+    {
+      "path": "schemas/v1/training-plan.schema.json",
+      "sha256": "4c68b01594b0cc01d6daed7d2a5c7b57ecf12317e41992edab293bd18ec0bfee"
+    },
+    {
+      "path": "schemas/v1/verification-report.schema.json",
+      "sha256": "418a029c5cc07b7010b2daa6436ef6a380585256fe1e3fb2893da3cc1e2edd31"
+    }
+  ],
+  "schema_id": "https://care4.local/schemas/v1/build-manifest.schema.json",
+  "schema_version": "1.1",
+  "source_tree_fingerprint": {
+    "algorithm": "CARE4_SOURCE_TREE_SHA256_V1",
+    "excluded_paths": [
+      "policies/build_manifest.v1.json"
+    ],
+    "file_count": 640,
+    "scope": "DISTRIBUTABLE_SOURCE_ALLOWLIST_EXCLUDING_MANIFEST",
+    "sha256": "ebbb44dc885d569f40130259ce0b0bfa7de5418f821fa0300373555ea37de6de",
+    "uncompressed_bytes": 8739886
+  },
+  "speech_presentation_catalog_sha256": "f79d7f1d4f71553fade9b23670ea01cd1144a686d03d65f123ac94cae3085b46",
+  "speech_presentation_safety_policy_sha256": "79453d478c0eba33474538a5a1a3f40c223847f1b53c2fa1e1750460edf41482",
+  "verification_results": [
+    {
+      "command": ".venv/bin/python -m compileall -q care4 apps scripts",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python manage.py check",
+      "status": "PASS"
+    },
+    {
+      "command": "CARE4_ALLOWED_HOST=<verification-only> CARE4_DEBUG=false .venv/bin/python manage.py check --deploy --settings=care4.settings.production",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python manage.py makemigrations --check --dry-run",
+      "status": "PASS"
+    },
+    {
+      "command": "CARE4_DATA_ROOT=<isolated-private-temp> .venv/bin/python manage.py migrate --noinput",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python -m coverage erase",
+      "status": "PASS"
+    },
+    {
+      "command": "CARE4_DATA_ROOT=<isolated-test-inventory> CARE4_TEST_SHARD_ROOT=<four-isolated-private-shards> COVERAGE_FILE=<combined-private-temp> .venv/bin/python scripts/run_django_test_shards.py --shards=4 --settings=care4.settings.test",
+      "status": "TIMED_OUT"
+    },
+    {
+      "command": ".venv/bin/python -m coverage report --precision=2 --fail-under=80",
+      "status": "FAIL"
+    },
+    {
+      "command": ".venv/bin/python -m ruff format --check .",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python -m ruff check .",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python -m mypy care4 apps scripts",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python -m bandit -q -r care4 apps scripts",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python -m pip check",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_project_metadata.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_browser_js.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_source_hygiene.py",
+      "status": "FAIL"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_source_archive.py check",
+      "status": "FAIL"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_licenses.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_forbidden_capabilities.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_sensitive_data_policy.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_docs.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/care4.py doctor",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/demo_smoke.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python manage.py verify_audit",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python manage.py verify_package",
+      "status": "PASS"
+    },
+    {
+      "command": "CARE4_DATA_ROOT=<isolated-private-temp> .venv/bin/python scripts/privacy_smoke.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python manage.py enforce_retention",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/determinism_check.py",
+      "status": "PASS"
+    },
+    {
+      "command": ".venv/bin/python scripts/determinism_check.py",
+      "status": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ]
+}

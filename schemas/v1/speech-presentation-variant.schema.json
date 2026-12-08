@@ -1,0 +1,379 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/speech-presentation-variant.schema.json",
+  "title": "Care4 Expert-Authored Speech Presentation Variant Catalog 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "phraseField": {
+      "type": "string",
+      "enum": [
+        "preferred_vocabulary",
+        "forms_of_address",
+        "acknowledgement_phrases",
+        "permitted_repeated_questions"
+      ]
+    },
+    "enumField": {
+      "type": "string",
+      "enum": [
+        "preferred_language",
+        "common_sentence_length",
+        "conversational_turn_length",
+        "unfinished_sentence_presentation_mode",
+        "repetition_frequency"
+      ]
+    },
+    "predicate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/$defs/phraseField"
+            },
+            "operator": {
+              "type": "string",
+              "const": "CONTAINS_EXACT"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "field": {
+              "$ref": "#/$defs/enumField"
+            },
+            "operator": {
+              "type": "string",
+              "const": "EQUALS"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "const": "one_instruction_at_a_time"
+            },
+            "operator": {
+              "type": "string",
+              "const": "EQUALS"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "field",
+            "operator",
+            "value"
+          ],
+          "properties": {
+            "field": {
+              "type": "string",
+              "const": "repetition_maximum"
+            },
+            "operator": {
+              "type": "string",
+              "const": "EQUALS"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        }
+      ]
+    },
+    "reviewMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_role",
+        "reviewed_at",
+        "expert_safety_reviewed"
+      ],
+      "properties": {
+        "reviewer_role": {
+          "type": "string",
+          "enum": [
+            "CLINICAL_OR_SCENARIO_REVIEWER"
+          ]
+        },
+        "reviewed_at": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+        },
+        "expert_safety_reviewed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "variant_id",
+        "variant_version",
+        "scenario_template_id",
+        "base_dialogue_digest",
+        "scenario_template_version",
+        "language",
+        "review_state",
+        "review_metadata",
+        "risk_classification",
+        "rendered_visible_and_spoken_dialogue",
+        "applicability_predicates",
+        "protected_literals",
+        "semantic_constraints",
+        "policy_version",
+        "retirement_state",
+        "limitations"
+      ],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "variant_id": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+        },
+        "variant_version": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+        },
+        "scenario_template_id": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+        },
+        "base_dialogue_digest": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sha256"
+        },
+        "scenario_template_version": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?(?:-(?:[A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*(?:-x(?:-[A-Za-z0-9]{1,8})+)?$",
+          "maxLength": 64
+        },
+        "review_state": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "EXPERT_REVIEWED",
+            "PUBLISHED",
+            "RETIRED"
+          ]
+        },
+        "review_metadata": {
+          "$ref": "#/$defs/reviewMetadata"
+        },
+        "risk_classification": {
+          "type": "string",
+          "enum": [
+            "ORDINARY_NON_SAFETY_CRITICAL",
+            "SAFETY_CRITICAL"
+          ]
+        },
+        "rendered_visible_and_spoken_dialogue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "pattern": "^(?![\\s\\S]*(?:[<>]|&(?:#[0-9]{1,8}|#x[0-9A-Fa-f]{1,8}|[A-Za-z][A-Za-z0-9]{1,31});))[\\s\\S]+$"
+        },
+        "applicability_predicates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": {
+            "$ref": "#/$defs/predicate"
+          },
+          "contains": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "field",
+              "operator",
+              "value"
+            ],
+            "properties": {
+              "field": {
+                "const": "preferred_language"
+              },
+              "operator": {
+                "const": "EQUALS"
+              },
+              "value": {
+                "type": "string"
+              }
+            }
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "protected_literals": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "semantic_constraints": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PRESERVE_PROTECTED_LITERALS",
+              "PRESERVE_NUMERIC_INFORMATION",
+              "PRESERVE_NEGATION",
+              "PRESERVE_SAFETY_BOUNDARIES",
+              "PRESERVE_FACTUAL_UNCERTAINTY",
+              "ONE_INSTRUCTION_AT_A_TIME_REVIEWED"
+            ]
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "PRESERVE_PROTECTED_LITERALS"
+              }
+            },
+            {
+              "contains": {
+                "const": "PRESERVE_NUMERIC_INFORMATION"
+              }
+            },
+            {
+              "contains": {
+                "const": "PRESERVE_NEGATION"
+              }
+            },
+            {
+              "contains": {
+                "const": "PRESERVE_SAFETY_BOUNDARIES"
+              }
+            },
+            {
+              "contains": {
+                "const": "PRESERVE_FACTUAL_UNCERTAINTY"
+              }
+            },
+            {
+              "contains": {
+                "const": "ONE_INSTRUCTION_AT_A_TIME_REVIEWED"
+              }
+            }
+          ]
+        },
+        "policy_version": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+        },
+        "retirement_state": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "RETIRED"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "schema_id",
+    "catalog_id",
+    "catalog_version",
+    "policy_version",
+    "limitations",
+    "variants"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/speech-presentation-variant.schema.json"
+    },
+    "catalog_id": {
+      "type": "string",
+      "const": "care4_speech_presentation_variants"
+    },
+    "catalog_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "policy_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/variant"
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "mix": 0.78,
+  "source": "KittenTTS Nano 0.8 INT8",
+  "conditions": [
+    {
+      "condition": "original",
+      "accepted": true,
+      "rows": [
+        {
+          "sentence": "Please bring the blue cup.",
+          "stock": {
+            "envelopeDb": 1.9896519727344084,
+            "pitchSemitones": 4.268406409241565,
+            "durationMs": 975.0000000000001
+          },
+          "fitted": {
+            "envelopeDb": 0.2621620504350637,
+            "pitchSemitones": 0.47021906228201693,
+            "durationMs": 49.99999999999982
+          },
+          "fittedWithFilter": {
+            "envelopeDb": 0.2621620504350637,
+            "pitchSemitones": 0.47021906228201693,
+            "durationMs": 49.99999999999982
+          }
+        },
+        {
+          "sentence": "I would like some warm water.",
+          "stock": {
+            "envelopeDb": 2.0378582146072444,
+            "pitchSemitones": 3.7603090690434655,
+            "durationMs": 1049.9999999999998
+          },
+          "fitted": {
+            "envelopeDb": 0.2505135350031228,
+            "pitchSemitones": 0.5149485502291097,
+            "durationMs": 100.00000000000009
+          },
+          "fittedWithFilter": {
+            "envelopeDb": 0.2505135350031228,
+            "pitchSemitones": 0.5149485502291097,
+            "durationMs": 100.00000000000009
+          }
+        },
+        {
+          "sentence": "Could you open the red door?",
+          "stock": {
+            "envelopeDb": 1.7402696706940077,
+            "pitchSemitones": 3.9707978332993528,
+            "durationMs": 1025
+          },
+          "fitted": {
+            "envelopeDb": 0.2745902994399143,
+            "pitchSemitones": 0.3662434448236767,
+            "durationMs": 100.00000000000009
+          },
+          "fittedWithFilter": {
+            "envelopeDb": 0.2745902994399143,
+            "pitchSemitones": 0.3662434448236767,
+            "durationMs": 100.00000000000009
+          }
+        }
+      ]
+    },
+    {
+      "condition": "colored",
+      "accepted": true,
+      "rows": [
+        {
+          "sentence": "Please bring the blue cup.",
+          "stock": {
+            "envelopeDb": 5.941974717673059,
+            "pitchSemitones": 4.42436960052683,
+            "durationMs": 975.0000000000001
+          },
+          "fitted": {
+            "envelopeDb": 4.199099905918098,
+            "pitchSemitones": 0.30766364265724055,
+            "durationMs": 49.99999999999982
+          },
+          "fittedWithFilter": {
+            "envelopeDb": 4.037750846694088,
+            "pitchSemitones": 0.11856284598455483,
+            "durationMs": 49.99999999999982
+          }
+        },
+        {
+          "sentence": "I would like some warm water.",
+          "stock": {
+            "envelopeDb": 6.2704910759438315,
+            "pitchSemitones": 3.8842262074674827,
+            "durationMs": 1049.9999999999998
+          },
+          "fitted": {
+            "envelopeDb": 4.7585229584351865,
+            "pitchSemitones": 0.2589582310973809,
+            "durationMs": 125
+          },
+          "fittedWithFilter": {
+            "envelopeDb": 4.49671162586185,
+            "pitchSemitones": 0.11383014416094854,
+            "durationMs": 125
+          }
+        },
+        {
+          "sentence": "Could you open the red door?",
+          "stock": {
+            "envelopeDb": 5.115600073982251,
+            "pitchSemitones": 3.841631029088422,
+            "durationMs": 1025
+          },
+          "fitted": {
+            "envelopeDb": 3.7467964205170032,
+            "pitchSemitones": 0.9520677913363391,
+            "durationMs": 125
+          },
+          "fittedWithFilter": {
+            "envelopeDb": 3.4591143571413503,
+            "pitchSemitones": 0.97101238056972,
+            "durationMs": 125
+          }
+        }
+      ]
+    }
+  ]
+}

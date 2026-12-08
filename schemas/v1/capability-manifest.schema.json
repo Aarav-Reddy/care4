@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/capability-manifest.schema.json",
+  "title": "Care4 Capability Manifest 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_id",
+    "manifest_version",
+    "default_operational_mode",
+    "supported_operational_modes",
+    "unsupported_operational_modes",
+    "capabilities"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/capability-manifest.schema.json"
+    },
+    "manifest_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "default_operational_mode": {
+      "type": "string",
+      "const": "DEMO"
+    },
+    "supported_operational_modes": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/operationalMode"
+      }
+    },
+    "unsupported_operational_modes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "status",
+          "active",
+          "description",
+          "data_flow",
+          "governance_note"
+        ],
+        "properties": {
+          "code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ACTIVE_LOCAL",
+              "DISABLED",
+              "PROHIBITED",
+              "FUTURE_REVIEW_REQUIRED"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "description": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "data_flow": {
+            "type": "string",
+            "enum": [
+              "LOCAL_ONLY",
+              "NO_DATA_FLOW",
+              "NOT_IMPLEMENTED"
+            ]
+          },
+          "governance_note": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "runtime_support": {
+            "type": "string",
+            "enum": [
+              "SERVER_TESTABLE",
+              "UNAVAILABLE_SERVER_SIDE",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "fallback_capability": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ACTIVE_LOCAL"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "active": {
+                  "const": true
+                },
+                "data_flow": {
+                  "const": "LOCAL_ONLY"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "active": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "PROHIBITED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "data_flow": {
+                  "const": "NO_DATA_FLOW"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "FUTURE_REVIEW_REQUIRED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "data_flow": {
+                  "const": "NOT_IMPLEMENTED"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "code": {
+                      "const": "non_identifying_local_synthetic_speech"
+                    }
+                  }
+                },
+                {
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "candidate_microphone_capture",
+                        "local_speech_to_text"
+                      ]
+                    },
+                    "active": {
+                      "const": true
+                    }
+                  }
+                }
+              ]
+            },
+            "then": {
+              "required": [
+                "runtime_support",
+                "fallback_capability"
+              ],
+              "properties": {
+                "status": {
+                  "const": "ACTIVE_LOCAL"
+                },
+                "active": {
+                  "const": true
+                },
+                "data_flow": {
+                  "const": "LOCAL_ONLY"
+                },
+                "runtime_support": {
+                  "const": "UNAVAILABLE_SERVER_SIDE"
+                },
+                "fallback_capability": {
+                  "const": "text_simulation"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Deletion request{% endblock %}
+{% block content %}
+<h1>Request verified deletion</h1>
+<p>Choose one exact pseudonymous person and only data they own. A privacy administrator reviews authority and a content-free impact preview before anything is erased.</p>
+<div class="notice"><p>Shared records are redacted or invalidated where needed so deleting one person's data does not erase another person's evidence. Minimal audit and consent-state tombstones remain for accountability. External backups and manually copied exports require separate action.</p></div>
+{% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h2>Deletion was not requested</h2><p>Review the fields below. No deletion was performed.</p>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post" data-submit-once>{% csrf_token %}{{ form.as_div }}<button class="danger" type="submit">Submit for authority review</button></form>
+{% endblock %}

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/rubric.schema.json",
+  "title": "Care4 Observable Behaviour Rubric 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_id",
+    "rubric_id",
+    "rubric_version",
+    "name",
+    "status",
+    "effective_date",
+    "human_review_required",
+    "automatic_employment_decision",
+    "composite_score",
+    "allowed_findings",
+    "assessment_states",
+    "criteria",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/rubric.schema.json"
+    },
+    "rubric_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+    },
+    "rubric_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "name": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "EXPERT_REVIEWED",
+        "PUBLISHED",
+        "RETIRED"
+      ]
+    },
+    "effective_date": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/date"
+    },
+    "human_review_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "automatic_employment_decision": {
+      "type": "boolean",
+      "const": false
+    },
+    "composite_score": {
+      "type": "boolean",
+      "const": false
+    },
+    "allowed_findings": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "DEMONSTRATED",
+          "PARTIALLY_DEMONSTRATED",
+          "NOT_DEMONSTRATED",
+          "NOT_OBSERVABLE",
+          "REVIEW_REQUIRED"
+        ]
+      }
+    },
+    "assessment_states": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "DRAFT",
+          "REVIEW_PENDING",
+          "FINALIZED",
+          "APPEALED",
+          "AMENDED",
+          "SUSTAINED",
+          "VOIDED"
+        ]
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_code",
+          "title",
+          "definition",
+          "observable_actions",
+          "excluded_inferences",
+          "evidence_required",
+          "critical_review_related"
+        ],
+        "properties": {
+          "criterion_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "title": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+          },
+          "definition": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "observable_actions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+            }
+          },
+          "excluded_inferences": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+            }
+          },
+          "evidence_required": {
+            "type": "boolean",
+            "const": true
+          },
+          "critical_review_related": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+      }
+    }
+  }
+}

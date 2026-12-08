@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Simulation assignment{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div><p class="eyebrow">Human-controlled practice</p><h1>Assign representative scenarios</h1></div>
+  <p>One published recipient-specific set can be reused across fictional candidates. Every person receives an independent attempt; this never assigns work or controls an employment decision.</p>
+</header>
+{% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h2>Assignment was not created</h2><p>Review the highlighted fields. No attempt was created.</p>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post" data-submit-lock>{% csrf_token %}{{ form.as_div }}<button type="submit">Assign practice attempt{% if candidates|length > 1 %}s{% endif %}</button></form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "statusAtRegistration": "The first follow-up was known. The single alternate moved one spelling error to another word, and both arms kept every original. The next two seeds had not been rendered. This is a further post hoc follow-up.",
+  "panel": "preference",
+  "inputSha256": {
+    "preference-stimuli.json": "293555e60b273a0dadbd3b9760395446b21de08672bea97508b96dc55cdeeef2",
+    "preference-repairtwo-full.json": "6776403195f4105f3f45a46e103d5060db85f0a4d84365cbea920bc955bcc063",
+    "preference-repairsix-full.json": "1ca081124d2756af2a10578313c71317d4298d82cc08507737234d750e489d68",
+    "word-repair-decisions.json": "9e69d956692dea422d7643ec3dbad0779f0ebc80a86730c6b9d3627a6f027568"
+  },
+  "repairProtocolSha256": "bf518b0ba386ce659b46a0eef351ac1e1afe046408f2506ea0d2801b1dfc8d21",
+  "arms": {
+    "repairtwo": "boundedtwo",
+    "repairsix": "boundedsix"
+  },
+  "casesPerArm": 16,
+  "additionalRetries": [
+    {"offset": 20000, "suffix": "second"},
+    {"offset": 30000, "suffix": "third"}
+  ],
+  "render": "Reuse the original and the saved first alternate under the observed first-retry protocol. For every clip that still has at least one Wav2Vec2 word error, generate both further seeds in a single call. Keep the exact sentence, enrollment, deliberate two-passage context, speaker-vector pooling, model checkpoint, and decoder settings. Keep all generated waveforms.",
+  "selection": "Start with the original. Consider the first, second, and third alternates in that order. A candidate must introduce no new deleted target, introduce no new polarity edit, and lose no target negation under the original word-repair safeguards. Compare these safeguards with the original. Replace the current choice only for a strict decrease in Wav2Vec2 word errors. Keep the first exact choice, or the earliest choice with the lowest eligible error count. Record any later pre-rendered output as unused after an exact choice.",
+  "evaluation": "Use the same local quantized Wav2Vec2 base 960h recognizer and aligned word edits. A missing usable alternate transcript keeps the current choice. Speaker rankings, Whisper, and listening take no part in choosing output. Report paths and hashes of all candidates, all transcripts, the counts of generated and considered candidates, and independent results for all selected clips.",
+  "scope": "Use only the same fixed synthetic voices and sentences. Stop after this comparison, regardless of outcome."
+}

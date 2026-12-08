@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Authorized redacted result{% endblock %}
+{% block content %}
+{% if publisher_preview %}
+<p><a href="{% url 'simulations:package' share.package_id %}">← Signed result</a></p>
+{% else %}
+<p><a href="{% url 'simulations:recipient_results' %}">← Shared results</a></p>
+{% endif %}
+<header class="page-header"><div><p class="eyebrow">Human-reviewed result · fictional data</p><h1>{{ share.recipient.display_code }}</h1><p>{{ summary.availability_statement }}</p></div><span class="status-chip">{% if publisher_preview %}Publisher preview · {% endif %}Redacted</span></header>
+
+{% if publisher_preview %}<section class="notice"><h2>Publisher preview</h2><p>This is the exact redacted view available to an authorized recipient or family viewer. Preview permission does not grant recipient/family access.</p></section>{% endif %}
+
+<section class="card"><h2>{{ summary.candidate_display_code }}</h2><p>This view reports observable evidence from plausible synthetic scenarios. It is not a ranking, recommendation, prediction, or employment decision.</p><dl><dt>Finalized</dt><dd><time datetime="{{ summary.finalized_at }}">{{ summary.finalized_at }}</time></dd><dt>Correction and appeal</dt><dd>{{ summary.correction_and_appeal_status }}</dd></dl></section>
+
+<section><div class="section-heading"><div><p class="eyebrow">Scope</p><h2>Scenario coverage</h2></div></div><div class="card-grid">{% for item in summary.scenario_coverage %}<article class="card"><h3>{{ item.title }}</h3><p>{{ item.scenario_count }} representative scenario{{ item.scenario_count|pluralize }}</p></article>{% endfor %}</div></section>
+
+<section><div class="section-heading"><div><p class="eyebrow">Structured evidence</p><h2>Human-reviewed observations</h2></div></div><div class="card-grid">{% for item in summary.observations %}<article class="card"><span class="status-chip">{{ item.status_label }}</span><h3>{{ item.criterion_title }}</h3><p><strong>Structured action:</strong> {{ item.observed_action_summary }}</p><p>{{ item.reviewer_explanation }}</p><p><strong>Uncertainty:</strong> {{ item.uncertainty }}</p></article>{% endfor %}</div></section>
+
+<section class="card"><p class="eyebrow">Practice</p><h2>Reviewer-confirmed practice areas</h2>{% if summary.practice_areas %}<ul>{% for item in summary.practice_areas %}<li><strong>{{ item.title }}</strong> — {{ item.reviewer_confirmed_note }} {{ item.uncertainty }}</li>{% endfor %}</ul>{% else %}<p>No additional practice area was recorded in this result. This does not certify competence or suitability.</p>{% endif %}</section>
+
+<section class="card"><p class="eyebrow">Follow-through</p><h2>Training and practice again</h2><dl><dt>Training plan</dt><dd>{{ summary.training_and_retest.training_state }}</dd><dt>Module progress</dt><dd>{{ summary.training_and_retest.modules_worker_completed }} worker-completed; {{ summary.training_and_retest.modules_reviewer_approved }} reviewer-approved; {{ summary.training_and_retest.modules_total }} total</dd><dt>Linked practice retest</dt><dd>{{ summary.training_and_retest.retest_state }}</dd></dl></section>
+
+<section class="notice"><h2>Limitations</h2><ul>{% for item in summary.limitations %}<li>{{ item }}</li>{% endfor %}</ul><details><summary>Versions and excluded content</summary><dl><dt>Assessment result</dt><dd>{{ summary.versions.assessment_result }}</dd><dt>Profile</dt><dd>{{ summary.versions.profile }}</dd><dt>Scenario set</dt><dd>{{ summary.versions.scenario_set }}</dd><dt>Rubric</dt><dd>{{ summary.versions.rubric }}</dd><dt>Policy</dt><dd>{{ summary.versions.policy }}</dd><dt>Made available</dt><dd><time datetime="{{ summary.published_at }}">{{ summary.published_at }}</time></dd></dl><h3>Not included</h3><ul>{% for item in summary.excluded_content %}<li>{{ item }}</li>{% endfor %}</ul></details></section>
+{% endblock %}

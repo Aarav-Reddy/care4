@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Care workers{% endblock %}
+{% block content %}<h1>Care workers or candidates</h1><p>No protected traits, inferred personality, accent, appearance, or disability-linked speech features are collected here.</p>{% if workers %}<ul>{% for item in workers %}<li>{{ item.display_code }} · {{ item.active|yesno:"Active,Inactive" }}</li>{% endfor %}</ul>{% else %}<p>No care workers.</p>{% endif %}{% endblock %}
+

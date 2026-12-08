@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Consent draft{% endblock %}
+{% block content %}
+<h1>Create purpose-specific consent draft</h1>
+<div class="notice"><p>Care4 records a customer reviewer’s acceptance of claimed authority; it does not determine whether a representative is legally authorized. Consent for one purpose is not consent for training a general model, third-party sharing, voice cloning, unrelated analytics, or indefinite retention.</p></div>
+<p>Select a readable fictional recipient or candidate below. Internal identifiers remain hidden from this primary workflow.</p>
+{% if form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h2>Consent was not saved</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post" data-submit-once>{% csrf_token %}{{ form.as_div }}<button type="submit">Save draft without activating</button></form>
+{% endblock %}

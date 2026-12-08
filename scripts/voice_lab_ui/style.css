@@ -1,0 +1,14 @@
+:root { color-scheme: light; font: 1.08rem/1.55 system-ui, sans-serif; color: #17352f; background: #f3f6f3; }
+body { margin: 0; }
+main { max-width: 43rem; margin: 2rem auto; padding: 1rem 1.4rem 4rem; }
+h1, h2 { line-height: 1.2; }
+fieldset { background: #fff; border: 1px solid #687d73; border-radius: .5rem; padding: 1rem; }
+legend { font-weight: 700; padding: 0 .4rem; }
+label { display: block; margin: .6rem 0; }
+button { font: inherit; border: 1px solid #45665a; border-radius: .3rem; padding: .45rem .8rem; margin: .25rem .3rem .25rem 0; background: #fff; color: inherit; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #1f53ab; outline-offset: 2px; }
+#status { font-weight: 650; }
+#status[data-recording="true"] { color: #8f1911; }
+details { margin-top: 1rem; }
+summary { cursor: pointer; }

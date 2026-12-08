@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Scenario ontology{% endblock %}
+{% block content %}
+<h1>Scenario ontology library</h1>
+<p>Ontology {{ ontology.ontology_version }} · {{ ontology.status }}. Templates are conservative, non-validated, representative training structures—not medical advice or predictions.</p>
+<p>{% if can_generate %}<a class="button" href="{% url 'simulations:scenario_generate' %}">Generate deterministic scenario set</a>{% endif %}{% if can_view_sets %} <a href="{% url 'simulations:scenario_sets' %}">View scenario sets</a>{% endif %}</p>
+<div class="card-grid">{% for template in ontology.templates %}<article><h2>{{ template.title }}</h2><p>{{ template.intended_learning_or_observation_goal }}</p><p><strong>Status:</strong> {{ template.state }} · Version {{ template.scenario_version }}</p><p><strong>Safety boundary:</strong> {{ template.safety_boundary }}</p></article>{% endfor %}</div>
+{% endblock %}

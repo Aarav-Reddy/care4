@@ -1,0 +1,14 @@
+{
+  "version":1,
+  "candidate":"Apply a frozen smooth formant-frequency correction after the inverse-calibration and word-repair candidate. Estimate the warp from matching enrollment prompt recordings and generated renditions only. The synth agent does not see confirmation transcripts or results during development.",
+  "stage1":"Score the three-voice historical panel. Proceed to this new confirmation only if all 12 outputs exist, cross-text correct retrieval and Wav2Vec word error count do not regress against the unwarped candidate, and no extra meaning marker or negation is lost. Record every failure.",
+  "stage2":"Fixed three-speaker four-new-sentence paired trial. Use the same 48 kHz browser-worklet capture emitted at 16 kHz, and the same two and six reference profiles in all arms. Compare baseline two, baseline six, combined inverse/word repair, and combined plus formant warp. All 12 comparisons must be complete. Warp must beat two correct cross-text retrievals, equal or beat six and combined correct retrievals, have no higher word errors than any comparator, lose no negation and introduce no new marker loss against any comparator. It must also improve either correct retrievals or mean cross-text margin over the unwarped combined candidate.",
+  "scoring":"Use the frozen VoxCeleb ECAPA and the same Wav2Vec2 decoder/word alignment as the first browser trial. Aggregate the other three texts per speaker. Report matched and wrong cosine, margin, rank, every word edit, and reference-source controls. Keep outcome separate from the first primary study.",
+  "speakers":["Kokoro bf_isabella","Kitten expr-voice-3-f","Kitten expr-voice-5-f at its native speed"],
+  "sentences":[
+    {"text":"My left hand needs a warm towel.","ipa":"mI lˈɛft hˈænd nˈidz ə wˈɔːm tˈWəl.","meaning":["left","hand","needs","warm","towel"]},
+    {"text":"Do not open that blue door.","ipa":"du nˈɒt ˈQpən ðæt blˈu dˈɔː.","meaning":["not","open","blue","door"],"negation":"not"},
+    {"text":"Please call again in ten minutes.","ipa":"plˈiz kˈɔːl əɡˈɛn ɪn tˈɛn mˈɪnɪts.","meaning":["call","again","ten","minutes"]},
+    {"text":"I need water before dinner.","ipa":"I nˈid wˈɔːtə bɪfˈɔː dˈɪnə.","meaning":["need","water","before","dinner"]}
+  ]
+}

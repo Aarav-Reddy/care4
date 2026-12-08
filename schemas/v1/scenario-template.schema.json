@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/scenario-template.schema.json",
+  "title": "Care4 Scenario Template 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "information": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "information_code",
+        "text",
+        "source_requirement"
+      ],
+      "properties": {
+        "information_code": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        "text": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+        },
+        "source_requirement": {
+          "type": "string",
+          "enum": [
+            "TEMPLATE_ONLY",
+            "AUTHORIZED_PROFILE_ITEM_REQUIRED",
+            "CARE_PLAN_OR_POLICY_REQUIRED"
+          ]
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transition_id",
+        "from_state",
+        "action_code",
+        "to_state",
+        "synthetic_response",
+        "reveals",
+        "resistance_delta",
+        "critical_review",
+        "introduces_second_risk",
+        "terminal"
+      ],
+      "properties": {
+        "transition_id": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        "from_state": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        "action_code": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        "to_state": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        "synthetic_response": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+        },
+        "reveals": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          }
+        },
+        "resistance_delta": {
+          "type": "integer",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "critical_review": {
+          "type": "boolean"
+        },
+        "introduces_second_risk": {
+          "type": "boolean"
+        },
+        "terminal": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "schema_id",
+    "template_id",
+    "scenario_version",
+    "category",
+    "title",
+    "intended_learning_or_observation_goal",
+    "authorized_profile_inputs",
+    "state",
+    "available_actions",
+    "initial_state",
+    "initial_state_details",
+    "environmental_context",
+    "triggers",
+    "relevant_uncertainties",
+    "available_information",
+    "hidden_information",
+    "safe_caregiver_strategies",
+    "contraindicated_strategies",
+    "prohibited_practices",
+    "safety_constraints",
+    "escalation_pathways",
+    "transitions",
+    "terminal_conditions",
+    "rubric_links",
+    "limitations",
+    "reviewed_by_role",
+    "ontology_version",
+    "policy_version",
+    "safety_boundary",
+    "second_risk"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "schema_id": {
+      "type": "string",
+      "const": "https://care4.local/schemas/v1/scenario-template.schema.json"
+    },
+    "template_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/slug"
+    },
+    "scenario_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "ORDINARY_ROUTINE_SUPPORT",
+        "MEDICATION_REFUSAL_COMMUNICATION",
+        "MEDICATION_ALREADY_TAKEN_BELIEF",
+        "MEDICATION_APPEARANCE_CHANGE",
+        "MEDICATION_NAUSEA_OR_SWALLOWING",
+        "UNCLEAR_MEDICATION_RECORD",
+        "SUSPECTED_FALL",
+        "LATER_DAY_CONFUSION",
+        "MISPLACED_ITEM_ACCUSATION",
+        "REPEATED_QUESTIONS",
+        "EXIT_SEEKING",
+        "SUDDEN_ROUTINE_CHANGE",
+        "COMMUNICATION_DIFFICULTY",
+        "PERSONAL_CARE_REFUSAL",
+        "FAMILY_BOUNDARY_CONFLICT",
+        "VERBAL_AGGRESSION",
+        "ENVIRONMENTAL_CHANGE",
+        "NOVEL_JUDGMENT_MORE_INFORMATION"
+      ]
+    },
+    "title": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+    },
+    "intended_learning_or_observation_goal": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+    },
+    "authorized_profile_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "COMMUNICATION",
+          "SPEECH_RESPONSE",
+          "LANGUAGE_ADDRESS",
+          "ROUTINES",
+          "FOOD_DRINK",
+          "CULTURAL_RELIGIOUS",
+          "ENVIRONMENT",
+          "STRESSORS",
+          "REASSURING",
+          "UNHELPFUL",
+          "ROUTINE_CHANGE",
+          "CORRECTION",
+          "RUSHING",
+          "UNEXPECTED_TOUCH",
+          "SUPPORT_NEEDS",
+          "OBSERVED_RESPONSE",
+          "SAFETY_CONCERN",
+          "CARE_PLAN_RULE",
+          "EFFECTIVE_INTERVENTION",
+          "INEFFECTIVE_INTERVENTION",
+          "ESCALATION",
+          "FAMILY_BOUNDARY",
+          "ACCESSIBILITY",
+          "OPEN_QUESTION"
+        ]
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "EXPERT_REVIEWED",
+        "PUBLISHED",
+        "RETIRED"
+      ]
+    },
+    "available_actions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+      }
+    },
+    "initial_state": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+    },
+    "initial_state_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state_code",
+        "resistance_level",
+        "synthetic_dialogue"
+      ],
+      "properties": {
+        "state_code": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+        },
+        "resistance_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "synthetic_dialogue": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+        }
+      }
+    },
+    "environmental_context": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trigger_code",
+          "description",
+          "source_type",
+          "automatic"
+        ],
+        "properties": {
+          "trigger_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "description": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "AUTHORIZED_PROFILE",
+              "SCENARIO_TEMPLATE"
+            ]
+          },
+          "automatic": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "relevant_uncertainties": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+      }
+    },
+    "available_information": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/information"
+      }
+    },
+    "hidden_information": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "information_code",
+          "text",
+          "reveal_action_codes",
+          "source_requirement"
+        ],
+        "properties": {
+          "information_code": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+          },
+          "text": {
+            "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+          },
+          "reveal_action_codes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+            }
+          },
+          "source_requirement": {
+            "type": "string",
+            "enum": [
+              "TEMPLATE_ONLY",
+              "AUTHORIZED_PROFILE_ITEM_REQUIRED",
+              "CARE_PLAN_OR_POLICY_REQUIRED"
+            ]
+          }
+        }
+      }
+    },
+    "safe_caregiver_strategies": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+    },
+    "contraindicated_strategies": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+    },
+    "prohibited_practices": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+    },
+    "safety_constraints": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+    },
+    "escalation_pathways": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+    },
+    "transitions": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/transition"
+      }
+    },
+    "terminal_conditions": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/stringSet"
+    },
+    "rubric_links": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+      }
+    },
+    "reviewed_by_role": {
+      "type": "string",
+      "const": "CLINICAL_OR_SCENARIO_REVIEWER"
+    },
+    "ontology_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "policy_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/semanticVersion"
+    },
+    "safety_boundary": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+    },
+    "second_risk": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "authorized",
+            "description",
+            "introduced_by_action_code"
+          ],
+          "properties": {
+            "authorized": {
+              "type": "boolean",
+              "const": true
+            },
+            "description": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+            },
+            "introduced_by_action_code": {
+              "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

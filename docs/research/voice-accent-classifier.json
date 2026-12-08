@@ -1,0 +1,51 @@
+{
+  "model": "Jzuluaga/accent-id-commonaccent_ecapa",
+  "revision": "14bebf44b7e7a34204d0acc2c897935945fb5c51",
+  "comparedReadings": [
+    "The last task needs more care.",
+    "Please ask for more time after class."
+  ],
+  "syntheticOnly": true,
+  "humanSpeakers": 0,
+  "thresholds": {
+    "minimumTopCosine": 0.15,
+    "minimumCosineMargin": 0.035,
+    "matchingReadingsRequired": 2
+  },
+  "interpretation": "Reference-group agreement on synthetic audio. No human accent labels or population accuracy.",
+  "results": {
+    "kittenStock": {
+      "status": "match",
+      "readings": 2,
+      "label": "United States",
+      "reason": "Both readings were closest to the same group in the model's reference recordings."
+    },
+    "kittenChangedVowelsAndR": {
+      "status": "match",
+      "readings": 2,
+      "label": "United States",
+      "reason": "Both readings were closest to the same group in the model's reference recordings."
+    },
+    "kokoroIsabella": {
+      "status": "match",
+      "readings": 2,
+      "label": "England",
+      "reason": "Both readings were closest to the same group in the model's reference recordings."
+    },
+    "kokoroThenKitten": {
+      "status": "uncertain",
+      "readings": 2,
+      "reason": "The two readings matched different reference groups."
+    },
+    "kittenThenKokoro": {
+      "status": "uncertain",
+      "readings": 2,
+      "reason": "The two readings matched different reference groups."
+    },
+    "silenceThenKitten": {
+      "status": "uncertain",
+      "readings": 2,
+      "reason": "At least one reading did not separate a reference group clearly."
+    }
+  }
+}

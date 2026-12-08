@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/routine-interaction-metadata-export.schema.json",
+  "title": "Care4 Routine Interaction Metadata Privacy Export Record 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "interaction_id",
+    "organization_id",
+    "recipient_pseudonymous_id",
+    "routine_context",
+    "state",
+    "consent_grant_id",
+    "encrypted_raw_media_present",
+    "declared_content_type",
+    "declared_duration_seconds",
+    "uploaded_at",
+    "media_expires_at",
+    "privacy_hold_until",
+    "privacy_hold_reason_code",
+    "annotation_included",
+    "raw_media_included",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "interaction_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "recipient_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "routine_context": {
+      "type": "string",
+      "enum": [
+        "MORNING_GREETING",
+        "OFFERING_REFRESHMENT",
+        "MEDICATION_REMINDER",
+        "CHOOSING_ACTIVITY",
+        "PREPARING_TO_LEAVE",
+        "MISPLACED_OBJECT",
+        "TRANSITION",
+        "FAMILIAR_TASK",
+        "SMALL_INTERRUPTION",
+        "CHANGE_OF_PLAN"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "ANNOTATED",
+        "MEDIA_RETAINED",
+        "MEDIA_DELETED",
+        "REJECTED"
+      ]
+    },
+    "consent_grant_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "encrypted_raw_media_present": {
+      "type": "boolean"
+    },
+    "declared_content_type": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "audio/webm",
+            "video/webm",
+            "audio/ogg",
+            "audio/mp4",
+            "video/mp4"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "declared_duration_seconds": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "uploaded_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "media_expires_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "privacy_hold_until": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"
+    },
+    "privacy_hold_reason_code": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "annotation_included": {
+      "type": "boolean"
+    },
+    "raw_media_included": {
+      "type": "boolean",
+      "const": false
+    },
+    "created_at": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"
+    }
+  }
+}

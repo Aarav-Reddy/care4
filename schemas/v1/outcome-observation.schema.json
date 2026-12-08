@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/outcome-observation.schema.json",
+  "title": "Care4 Outcome Observation 1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "outcome_id",
+    "organization_id",
+    "assignment_pseudonymous_id",
+    "subject_kind",
+    "subject_pseudonymous_id",
+    "purpose",
+    "authority_basis",
+    "source",
+    "source_label",
+    "observed_on",
+    "observation_window",
+    "category",
+    "encrypted_details_reference",
+    "verification_status",
+    "reviewer_pseudonymous_id",
+    "causal_claim"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/schemaVersion"
+    },
+    "outcome_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "organization_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "assignment_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "subject_kind": {
+      "type": "string",
+      "enum": [
+        "CARE_RECIPIENT",
+        "CARE_WORKER_CANDIDATE"
+      ]
+    },
+    "subject_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"
+    },
+    "purpose": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+    },
+    "authority_basis": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/mediumText"
+    },
+    "source": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/shortText"
+    },
+    "source_label": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sourceLabel"
+    },
+    "observed_on": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/date"
+    },
+    "observation_window": {
+      "type": "string",
+      "enum": [
+        "FIRST_SHIFT",
+        "DAY_30",
+        "DAY_90",
+        "DAY_180"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "PLACEMENT_DURATION",
+        "CLIENT_COMPLAINT",
+        "FAMILY_SATISFACTION",
+        "CAREGIVER_SATISFACTION",
+        "MISSED_SHIFT",
+        "REASSIGNMENT",
+        "SAFETY_INCIDENT",
+        "SUPERVISOR_INTERVENTION",
+        "RETENTION",
+        "TRAINING_COMPLETION",
+        "FIRST_SHIFT_READINESS",
+        "PLACEMENT_CONTINUATION"
+      ]
+    },
+    "encrypted_details_reference": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,128}$",
+      "maxLength": 128
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PENDING",
+        "VERIFIED",
+        "DISPUTED"
+      ]
+    },
+    "reviewer_pseudonymous_id": {
+      "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+    },
+    "causal_claim": {
+      "type": "boolean",
+      "const": false
+    }
+  }
+}

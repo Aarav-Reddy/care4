@@ -1,0 +1,12 @@
+{
+  "version":1,
+  "why":"The two familiar baselines both achieved 16/16 cross-text rankings on the prior fresh panel. The strict-gain requirement remains in force there. This separately registered experiment asks which paired output is closer to the target on continuous independent speaker similarity. The fresh candidate endpoint was still unopened at registration.",
+  "scope":"Offline, synthetic only. This is an evaluator preference, not a blinded human preference. The candidate is already frozen. No training, model changes or selection use these sentences. Compare two readings with six-reading inverse calibration plus independent per-render word repair.",
+  "sentencesSource":"docs/research/voice-formant-confirmation-protocol.json",
+  "sentencesSourceSha256":"505ae94317c19430f7278368a12313ca9211f26f0d22518fc81b369b6c9fecc4",
+  "speakers":["Kokoro bf_isabella","Kitten expr-voice-3-f","Kitten expr-voice-5-f at its native speed","Kitten expr-voice-4-f"],
+  "selection":"Three separately published Kitten presets from one labeling series make the alternatives more similar in construction. All three lie outside the two synthesis anchors. Kokoro tests a second generator. Measure natural reference discrimination instead of presuming perceptual similarity.",
+  "endpoints":"For each of four unseen texts per source, compare mean output/reference cosine against the same source's OTHER three texts under frozen SpeechBrain ECAPA VoxCeleb. The two outputs share the tested wording; the reference templates exclude it. Same-text paired cosine is secondary. A win requires strictly positive candidate minus two; exact ties lose. Store per-item and speaker-wise changes, mean, median, count of wins, matched/wrong margins across the same and different texts, and every recognized word edit with its source control. Rank evaluations use mean cosine against three different-text references per source. This cannot establish exact replication or human preference.",
+  "gates":{"completePaired":16,"minimumWins":12,"positiveMeanSpeakers":3,"requirePositiveKokoroMean":true,"minMeanGain":0.02,"noDropInCrossTextFirsts":true,"noDropInAverageCrossTextMargin":true,"noHigherWordEditCount":true,"zeroLostNegativeWords":true},
+  "notes":"Report all secondary meaning-marker and polarity changes irrespective of aggregate pass. Human listening and a second recognizer remain separate evidence. The earlier tests keep their original gates. The registered three-speaker formant subset, if reached, retains its separate protocol."
+}

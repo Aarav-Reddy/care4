@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/communication-style-profile.schema.json",
+  "title": "Care4 Non-identifying Communication Style Profile 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_label",
+        "verification_state",
+        "reviewer_pseudonymous_id",
+        "may_use_in_simulation"
+      ],
+      "properties": {
+        "source_label": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/sourceLabel"
+        },
+        "verification_state": {
+          "type": "string",
+          "enum": [
+            "UNVERIFIED",
+            "PENDING",
+            "VERIFIED",
+            "REJECTED",
+            "CONFLICTED"
+          ]
+        },
+        "reviewer_pseudonymous_id": {
+          "$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUuid"
+        },
+        "may_use_in_simulation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "boundedPhraseSet": {
+      "type": "array",
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "profile_version",
+    "communication_style_version",
+    "preferred_language",
+    "speech_pace_category",
+    "playback_rate",
+    "initial_response_latency_ms",
+    "between_clause_pause_ms",
+    "between_sentence_pause_ms",
+    "repetition_frequency",
+    "repetition_maximum",
+    "permitted_repeated_phrases",
+    "permitted_repeated_questions",
+    "preferred_vocabulary",
+    "forms_of_address",
+    "common_sentence_length",
+    "observed_unfinished_sentence_pattern",
+    "conversational_turn_length",
+    "acknowledgement_phrases",
+    "one_instruction_at_a_time",
+    "characteristic_provenance",
+    "consent_scope",
+    "may_use_in_simulation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "communication_style_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "preferred_language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?(?:-(?:[A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*(?:-x(?:-[A-Za-z0-9]{1,8})+)?$",
+      "maxLength": 64
+    },
+    "speech_pace_category": {
+      "type": "string",
+      "enum": [
+        "SLOW",
+        "MODERATE",
+        "FAST"
+      ]
+    },
+    "playback_rate": {
+      "type": "number",
+      "minimum": 0.75,
+      "maximum": 1.25
+    },
+    "initial_response_latency_ms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "properties": {
+        "minimum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      }
+    },
+    "between_clause_pause_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1500
+    },
+    "between_sentence_pause_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3000
+    },
+    "repetition_frequency": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "OCCASIONAL",
+        "FREQUENT"
+      ]
+    },
+    "repetition_maximum": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "permitted_repeated_phrases": {
+      "$ref": "#/$defs/boundedPhraseSet"
+    },
+    "permitted_repeated_questions": {
+      "$ref": "#/$defs/boundedPhraseSet"
+    },
+    "preferred_vocabulary": {
+      "$ref": "#/$defs/boundedPhraseSet"
+    },
+    "forms_of_address": {
+      "$ref": "#/$defs/boundedPhraseSet"
+    },
+    "common_sentence_length": {
+      "type": "string",
+      "enum": [
+        "SHORT",
+        "MEDIUM",
+        "LONG",
+        "VARIED"
+      ]
+    },
+    "observed_unfinished_sentence_pattern": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "unfinished_sentence_presentation_mode": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "TRAILING_OFF",
+        "SELF_INTERRUPTION",
+        "SHORT_RESTART"
+      ]
+    },
+    "conversational_turn_length": {
+      "type": "string",
+      "enum": [
+        "BRIEF",
+        "MODERATE",
+        "EXTENDED",
+        "VARIED"
+      ]
+    },
+    "acknowledgement_phrases": {
+      "$ref": "#/$defs/boundedPhraseSet"
+    },
+    "one_instruction_at_a_time": {
+      "type": "boolean"
+    },
+    "characteristic_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preferred_language",
+        "speech_pace_category",
+        "playback_rate",
+        "initial_response_latency_ms",
+        "between_clause_pause_ms",
+        "between_sentence_pause_ms",
+        "repetition_frequency",
+        "repetition_maximum",
+        "permitted_repeated_phrases",
+        "permitted_repeated_questions",
+        "preferred_vocabulary",
+        "forms_of_address",
+        "common_sentence_length",
+        "observed_unfinished_sentence_pattern",
+        "conversational_turn_length",
+        "acknowledgement_phrases",
+        "one_instruction_at_a_time"
+      ],
+      "properties": {
+        "preferred_language": {
+          "$ref": "#/$defs/provenance"
+        },
+        "speech_pace_category": {
+          "$ref": "#/$defs/provenance"
+        },
+        "playback_rate": {
+          "$ref": "#/$defs/provenance"
+        },
+        "initial_response_latency_ms": {
+          "$ref": "#/$defs/provenance"
+        },
+        "between_clause_pause_ms": {
+          "$ref": "#/$defs/provenance"
+        },
+        "between_sentence_pause_ms": {
+          "$ref": "#/$defs/provenance"
+        },
+        "repetition_frequency": {
+          "$ref": "#/$defs/provenance"
+        },
+        "repetition_maximum": {
+          "$ref": "#/$defs/provenance"
+        },
+        "permitted_repeated_phrases": {
+          "$ref": "#/$defs/provenance"
+        },
+        "permitted_repeated_questions": {
+          "$ref": "#/$defs/provenance"
+        },
+        "preferred_vocabulary": {
+          "$ref": "#/$defs/provenance"
+        },
+        "forms_of_address": {
+          "$ref": "#/$defs/provenance"
+        },
+        "common_sentence_length": {
+          "$ref": "#/$defs/provenance"
+        },
+        "observed_unfinished_sentence_pattern": {
+          "$ref": "#/$defs/provenance"
+        },
+        "unfinished_sentence_presentation_mode": {
+          "$ref": "#/$defs/provenance"
+        },
+        "conversational_turn_length": {
+          "$ref": "#/$defs/provenance"
+        },
+        "acknowledgement_phrases": {
+          "$ref": "#/$defs/provenance"
+        },
+        "one_instruction_at_a_time": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "consent_scope": {
+      "type": "string",
+      "enum": [
+        "PURPOSE_SPECIFIC_MINIMUM",
+        "CUSTOMER_REVIEWED_LIMITED_SCOPE",
+        "CUSTOMER_POLICY_SCOPE"
+      ]
+    },
+    "may_use_in_simulation": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.0"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "unfinished_sentence_presentation_mode"
+          ]
+        },
+        "properties": {
+          "characteristic_provenance": {
+            "not": {
+              "required": [
+                "unfinished_sentence_presentation_mode"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "unfinished_sentence_presentation_mode"
+        ],
+        "properties": {
+          "characteristic_provenance": {
+            "required": [
+              "unfinished_sentence_presentation_mode"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

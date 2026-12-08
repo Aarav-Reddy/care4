@@ -1,0 +1,546 @@
+{
+  "speaker": 3,
+  "text": 1,
+  "source": "Kitten expr-voice-4-f",
+  "sentence": "Do not open that blue door.",
+  "seeds": [
+    83301,
+    93301,
+    103301,
+    113301
+  ],
+  "reason": "The only recovered first place on the original nine-candidate two-passage comparison.",
+  "sourceManifestSha256": "293555e60b273a0dadbd3b9760395446b21de08672bea97508b96dc55cdeeef2",
+  "expandedManifestSha256": "526306b0c80254db0d7e37bc50b8f8ddb8b13d4c9106252b8fc720233a7593e5",
+  "audioDirectory": ".care4/voice-evaluation/ranking-repeat-zGPu1B",
+  "rows": [
+    {
+      "seed": 83301,
+      "arm": "ctxtwo",
+      "rank": {
+        "rank": 1,
+        "matched": 0.4286319712797801,
+        "nearest": 5,
+        "margin": 0.07924071947733563,
+        "scores": [
+          0.19141937295595804,
+          0.2580284873644511,
+          0.1568906307220459,
+          0.4286319712797801,
+          0.19589698314666748,
+          0.34939125180244446,
+          0.1417186881105105,
+          0.11966180180509885,
+          0.0998539924621582
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 7.6,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxtwo",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "c5128649c9540927fb8e35369435629c77324a1f6853e328835c70a5dfd1a251",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxtwo-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 182400,
+        "sha256": "699d3bb77a72b8fef5ab3546c8a84da5a26f6c4b135b7250b15136645f561ea7"
+      },
+      "low": {
+        "name": "preference-ctxtwo-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 121600,
+        "sha256": "c5128649c9540927fb8e35369435629c77324a1f6853e328835c70a5dfd1a251"
+      }
+    },
+    {
+      "seed": 83301,
+      "arm": "ctxsix",
+      "rank": {
+        "rank": 1,
+        "matched": 0.4776553014914195,
+        "nearest": 5,
+        "margin": 0.09588818748792016,
+        "scores": [
+          0.08185877154270808,
+          0.294330358505249,
+          0.09387753282984097,
+          0.4776553014914195,
+          0.24544776479403177,
+          0.38176711400349933,
+          0.17258687317371368,
+          0.09821410477161407,
+          0.11418882012367249
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 3.44,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxsix",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "d04898924eea8b63dd69902ed1deffa6df8fc9bfe3d3de468ce31e9d38d1c1ed",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxsix-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 82560,
+        "sha256": "9a0195dfe8f4b8742c356f29353206a85e5b153df2ee70cf482e4b6d978117a6"
+      },
+      "low": {
+        "name": "preference-ctxsix-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 55040,
+        "sha256": "d04898924eea8b63dd69902ed1deffa6df8fc9bfe3d3de468ce31e9d38d1c1ed"
+      }
+    },
+    {
+      "seed": 93301,
+      "arm": "ctxtwo",
+      "rank": {
+        "rank": 1,
+        "matched": 0.5950532555580139,
+        "nearest": 5,
+        "margin": 0.11987198392550152,
+        "scores": [
+          0.11767253776391347,
+          0.35385579864184064,
+          0.14686296383539835,
+          0.5950532555580139,
+          0.18272127707799277,
+          0.4751812716325124,
+          0.2294984608888626,
+          0.12406529982884724,
+          0.12405308336019516
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 1.76,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxtwo",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "1a1c3a8ac1147b9801e2db62ac8a0214f8755bf1e149faa0e54e910cb3060f6b",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxtwo-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 42240,
+        "sha256": "3dae7f64c9cdeca5bbce37348e55638ae59344008d3efd1c75565a447aa0bf2c"
+      },
+      "low": {
+        "name": "preference-ctxtwo-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 28160,
+        "sha256": "1a1c3a8ac1147b9801e2db62ac8a0214f8755bf1e149faa0e54e910cb3060f6b"
+      }
+    },
+    {
+      "seed": 93301,
+      "arm": "ctxsix",
+      "rank": {
+        "rank": 1,
+        "matched": 0.5082551538944244,
+        "nearest": 5,
+        "margin": 0.07236254215240479,
+        "scores": [
+          0.0781196045378844,
+          0.22178932030995688,
+          0.13072746992111206,
+          0.5082551538944244,
+          0.2130042016506195,
+          0.43589261174201965,
+          0.14190273731946945,
+          0.07682125332454841,
+          0.20719859500726065
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 7.6,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxsix",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "90a408510903444c5188de19b831d25e0e4039b88add51b74461512bac05ec5e",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxsix-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 182400,
+        "sha256": "80188a20a003287b977572e749c864c51ffbc1bf5cd11dd4a1af5798a0ac2d83"
+      },
+      "low": {
+        "name": "preference-ctxsix-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 121600,
+        "sha256": "90a408510903444c5188de19b831d25e0e4039b88add51b74461512bac05ec5e"
+      }
+    },
+    {
+      "seed": 103301,
+      "arm": "ctxtwo",
+      "rank": {
+        "rank": 1,
+        "matched": 0.5921907822291056,
+        "nearest": 5,
+        "margin": 0.1437800029913584,
+        "scores": [
+          0.21710732579231262,
+          0.32126771410306293,
+          0.20453682045141855,
+          0.5921907822291056,
+          0.21070251862208048,
+          0.4484107792377472,
+          0.20172146459420523,
+          0.10184056187669437,
+          0.12260870138804118
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 2.32,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxtwo",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "25daffdf7a05808cf25b5266be4161df3d5e7ac948133ee8711784a67694f830",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxtwo-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 55680,
+        "sha256": "e6cae40e47ef11559ffe0393093b49347d2bfe8a5c34ae13e93c28fd21d29dd4"
+      },
+      "low": {
+        "name": "preference-ctxtwo-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 37120,
+        "sha256": "25daffdf7a05808cf25b5266be4161df3d5e7ac948133ee8711784a67694f830"
+      }
+    },
+    {
+      "seed": 103301,
+      "arm": "ctxsix",
+      "rank": {
+        "rank": 2,
+        "matched": 0.42496416966120404,
+        "nearest": 5,
+        "margin": -0.000059038400650024414,
+        "scores": [
+          0.21897733211517334,
+          0.2867320030927658,
+          0.19368406881888708,
+          0.42496416966120404,
+          0.3745326101779938,
+          0.42502320806185406,
+          0.18434001505374908,
+          0.20956790447235107,
+          0.1668580323457718
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 2.96,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxsix",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "c8e33e69355bc7fb8d88a609533f414183333b847cebb598a3cc5a3ec2bdd22d",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxsix-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 71040,
+        "sha256": "b0c8920d0fd0f8013f285054c53be8b815e6132dd373e5896861e081549221af"
+      },
+      "low": {
+        "name": "preference-ctxsix-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 47360,
+        "sha256": "c8e33e69355bc7fb8d88a609533f414183333b847cebb598a3cc5a3ec2bdd22d"
+      }
+    },
+    {
+      "seed": 113301,
+      "arm": "ctxtwo",
+      "rank": {
+        "rank": 1,
+        "matched": 0.3273418645064036,
+        "nearest": 5,
+        "margin": 0.022382517655690548,
+        "scores": [
+          0.219935675462087,
+          0.2674790173768997,
+          0.1618999963005384,
+          0.3273418645064036,
+          0.26933353145917255,
+          0.3049593468507131,
+          0.21166338523228964,
+          0.20826313644647598,
+          0.14231422046820322
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 7.6,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxtwo",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "8e86f14f515f59909b8f0b6e64854df9aa10fee29c7749e6da16a2eb96097967",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxtwo-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 182400,
+        "sha256": "d7a46d1ad0aca6f2d39b545195211c3bb451e4365238d132243130f2887cd174"
+      },
+      "low": {
+        "name": "preference-ctxtwo-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 121600,
+        "sha256": "8e86f14f515f59909b8f0b6e64854df9aa10fee29c7749e6da16a2eb96097967"
+      }
+    },
+    {
+      "seed": 113301,
+      "arm": "ctxsix",
+      "rank": {
+        "rank": 1,
+        "matched": 0.4465664029121399,
+        "nearest": 5,
+        "margin": 0.07757681608200073,
+        "scores": [
+          0.2419485698143641,
+          0.3101888795693715,
+          0.11505745599667232,
+          0.4465664029121399,
+          0.31232884526252747,
+          0.36898958683013916,
+          0.20583962897459665,
+          0.2597578912973404,
+          0.17085787653923035
+        ]
+      },
+      "wav2vec": {
+        "speaker": 3,
+        "text": 1,
+        "seconds": 3.92,
+        "heard": "do not open that blue door",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "whisper": {
+        "kind": "ctxsix",
+        "speaker": 3,
+        "text": 1,
+        "sha256": "1aed647d5d12b1fb16bfc21672fd84362afe7bf906ddad8e877cc53eb4dd1527",
+        "expected": "Do not open that blue door.",
+        "raw": "Do not open that blue door.",
+        "heard": "do not open that blue door.",
+        "words": 6,
+        "errors": 0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "edits": [],
+        "lostMeaningMarkers": [],
+        "lostNegation": false,
+        "polarityEdits": []
+      },
+      "high": {
+        "name": "preference-ctxsix-3-1-24.f32",
+        "sampleRate": 24000,
+        "samples": 94080,
+        "sha256": "067bf0d84590a0d62463949acd91ad137db5120a0b9552fad08e016b34eb77a2"
+      },
+      "low": {
+        "name": "preference-ctxsix-3-1-16.f32",
+        "sampleRate": 16000,
+        "samples": 62720,
+        "sha256": "1aed647d5d12b1fb16bfc21672fd84362afe7bf906ddad8e877cc53eb4dd1527"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/candidate-participation-export.schema.json",
+  "title": "Care4 Candidate-Owned Participation Export 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "organization_id",
+    "candidate_pseudonymous_id",
+    "state",
+    "notice_version",
+    "notice_accepted_at",
+    "accommodation_requested",
+    "requested_adjustment",
+    "turns",
+    "started_at",
+    "completed_at",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "session_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "organization_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "candidate_pseudonymous_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+    "state": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+    "notice_version": {
+      "oneOf": [
+        {"type": "string", "minLength": 1, "maxLength": 32},
+        {"type": "null"}
+      ]
+    },
+    "notice_accepted_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "accommodation_requested": {"type": "boolean"},
+    "requested_adjustment": {
+      "oneOf": [
+        {"type": "string", "minLength": 1, "maxLength": 2000},
+        {"type": "null"}
+      ]
+    },
+    "turns": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "turn_id",
+          "sequence",
+          "action_codes",
+          "question_code",
+          "state_before",
+          "state_after",
+          "transition_code",
+          "critical_review",
+          "rationale_present"
+        ],
+        "properties": {
+          "turn_id": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/uuid"},
+          "sequence": {"type": "integer", "minimum": 1, "maximum": 100},
+          "action_codes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"}
+          },
+          "question_code": {
+            "oneOf": [
+              {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/safeCode"},
+              {"type": "null"}
+            ]
+          },
+          "state_before": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}$", "maxLength": 80},
+          "state_after": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}$", "maxLength": 80},
+          "transition_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,79}:[A-Z][A-Z0-9_]{1,79}$", "maxLength": 161},
+          "critical_review": {"type": "boolean"},
+          "rationale_present": {"type": "boolean"}
+        }
+      }
+    },
+    "started_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "completed_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/nullableUtcTimestamp"},
+    "created_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"},
+    "updated_at": {"$ref": "https://care4.local/schemas/v1/common.schema.json#/$defs/utcTimestamp"}
+  }
+}

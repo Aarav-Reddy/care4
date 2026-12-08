@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Representative simulation{% endblock %}
+{% block content %}
+<header class="page-header simulation-header">
+  <div>
+    <p class="eyebrow">Untimed practice · fictional data</p>
+    <h1>Representative simulation</h1>
+    <p class="lede"><strong>This person is simulated.</strong> The scenario is plausible, not an exact prediction. Your structured choices become reviewable evidence; optional written rationale is not automatically scored.</p>
+  </div>
+  <a class="button button-secondary" href="{% url 'governance:candidate_privacy_requests' %}">My privacy choices</a>
+</header>
+
+<section class="simulation-progress" aria-labelledby="progress-heading">
+  <div>
+    <p class="eyebrow">Your place</p>
+    <h2 id="progress-heading">Scenario {{ session.current_ordinal }} of {{ scenario_total }}</h2>
+  </div>
+  <progress value="{{ session.current_ordinal }}" max="{{ scenario_total }}">{{ session.current_ordinal }} of {{ scenario_total }}</progress>
+  <span class="status-chip" role="status">{{ session.get_state_display }}</span>
+</section>
+
+{% if session.state == 'NOT_STARTED' %}
+  <section class="start-card">
+    <h2>Ready when you are</h2>
+    <p>There is no countdown and no speed score. You can pause, leave, request an accommodation, or use the complete text-only route.</p>
+    <form method="post" data-submit-once>
+      {% csrf_token %}
+      {{ start_form.expected_revision }}
+      {{ start_form.request_token }}
+      <button name="action" value="start" type="submit">Start untimed simulation</button>
+    </form>
+    <form method="post" data-submit-once>
+      {% csrf_token %}
+      {{ abandon_form.expected_revision }}
+      {{ abandon_form.request_token }}
+      <button class="button button-quiet" name="action" value="abandon" type="submit">Leave without starting</button>
+    </form>
+  </section>
+{% endif %}
+
+{% if session.state == 'IN_PROGRESS' and instance %}
+  <div class="simulation-layout">
+    <section class="conversation-panel" aria-labelledby="turn-heading">
+      <div class="scenario-kicker">Current plausible synthetic scenario</div>
+      <h2 id="turn-heading">{{ instance.prompt }}</h2>
+      <div class="chat-bubble simulated-person">
+        <span class="chat-speaker">Simulated person</span>
+        {% if synthetic_speech_plan %}
+          <p id="current-simulated-dialogue" data-synthetic-speech-display dir="auto" lang="{{ synthetic_speech_plan.language }}">{{ synthetic_speech_plan.rendered_display_dialogue }}</p>
+        {% else %}
+          <p id="current-simulated-dialogue" data-synthetic-speech-display dir="auto">{{ current_synthetic_dialogue }}</p>
+        {% endif %}
+      </div>
+
+      <details class="speech-disclosure">
+        <summary>Optional non-identifying local synthetic speech</summary>
+        <aside
+          class="synthetic-speech-panel"
+          data-synthetic-speech-controller
+          data-capability-code="non_identifying_local_synthetic_speech"
+          data-synthetic-speech-plan-id="care4-local-synthetic-speech-plan"
+          {% if open_voice_available and synthetic_speech_plan %}data-open-voice-root="/local-voice/" data-presentation-style="{{ open_voice_style }}"{% endif %}
+          aria-labelledby="synthetic-speech-heading"
+          aria-describedby="synthetic-speech-disclosure"
+        >
+          <h3 id="synthetic-speech-heading">Listen to the exact visible text</h3>
+          {% if open_voice_character %}<p>{{ open_voice_character }}</p>{% endif %}
+          <p class="status-chip">{{ synthetic_speech_status }}</p>
+          <div id="synthetic-speech-disclosure">
+            <p><strong>The visible dialogue is authoritative.</strong> Speech is optional presentation only and is never assessment evidence.</p>
+            <p>Care4 uses a generic synthetic voice. Speech plays on this device.</p>
+            <p><strong>Audible disclosure:</strong> “This is a synthetic simulation. It is not the care recipient’s real voice and does not exactly reproduce how the person will speak or behave.”</p>
+          </div>
+          <fieldset class="synthetic-speech-options">
+            <legend>Speech preferences</legend>
+            <label><input type="checkbox" data-synthetic-speech-control="text-only" checked> Use text only (default)</label>
+            {% if open_voice_available and synthetic_speech_plan %}
+              <label for="speech-engine">Voice source</label>
+              <select id="speech-engine" data-synthetic-speech-engine>
+                <option value="model">Local English voice model</option>
+                <option value="device">Installed device voice</option>
+              </select>
+            {% endif %}
+            <label><input type="checkbox" data-synthetic-speech-control="mute"> Mute synthetic speech</label>
+            <label for="synthetic-speech-rate">Playback rate</label>
+            <input id="synthetic-speech-rate" class="synthetic-speech-rate" data-synthetic-speech-control="rate" type="range" min="0.75" max="1.25" step="0.05" value="1" disabled>
+            <output for="synthetic-speech-rate" data-synthetic-speech-rate-output>1.00×</output>
+          </fieldset>
+          <div class="synthetic-speech-actions" role="group" aria-label="Synthetic speech playback">
+            <button type="button" data-synthetic-speech-action="play" disabled>Play current synthetic turn</button>
+            <button type="button" data-synthetic-speech-action="pause" disabled>Pause</button>
+            <button type="button" data-synthetic-speech-action="resume" disabled>Resume</button>
+            <button type="button" data-synthetic-speech-action="stop" disabled>Stop</button>
+            <button type="button" data-synthetic-speech-action="replay" disabled>Replay</button>
+          </div>
+          <p class="speech-status" data-synthetic-speech-status role="status" aria-live="polite">Text-only mode is active. No synthetic speech has started.</p>
+          <noscript><p>Speech is unavailable because scripting is disabled. The complete simulation remains available as text.</p></noscript>
+        </aside>
+      </details>
+      {% if synthetic_speech_plan %}{{ synthetic_speech_plan|json_script:"care4-local-synthetic-speech-plan" }}{% endif %}
+
+      <section class="response-composer" aria-labelledby="response-heading">
+        <h2 id="response-heading">How would you respond?</h2>
+        <p>Select one structured action. The next simulated message follows a fixed, deterministic branch.</p>
+        {% if local_dictation_available %}
+          <details data-candidate-dictation>
+            <summary>Speak a practice response</summary>
+            <p>Your microphone captures up to 12 seconds after you select Start. Only speak fictional practice dialogue.</p>
+            <p>This device turns your words into text. Care4 discards the audio and transcript. Only the action you confirm becomes part of the simulation.</p>
+            <label><input data-dictation-consent type="checkbox" autocomplete="off"> I agree to use my microphone for this turn.</label>
+            <p data-dictation-examples></p>
+            <div class="action-row">
+              <button type="button" data-dictation-start disabled>Start microphone</button>
+              <button type="button" data-dictation-stop disabled>Stop and transcribe</button>
+              <button type="button" data-dictation-discard disabled>Discard</button>
+            </div>
+            <p role="status" aria-live="polite" data-dictation-status>Microphone off.</p>
+            <div data-dictation-review hidden>
+              <label for="practice-spoken-words">Review or edit the words heard</label>
+              <textarea id="practice-spoken-words" data-dictation-text maxlength="500" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea>
+              <p data-dictation-suggestion aria-live="polite"></p>
+              <button type="button" data-dictation-use disabled>Select this action</button>
+            </div>
+          </details>
+        {% endif %}
+        {% if turn_form.errors %}
+          <div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+            <h3>Review your response</h3>
+            {{ turn_form.non_field_errors }}
+            {{ turn_form.action_codes.errors }}
+            {{ turn_form.question_code.errors }}
+            {{ turn_form.rationale.errors }}
+          </div>
+        {% endif %}
+        <form method="post" data-submit-once>
+          {% csrf_token %}
+          <fieldset class="action-card-list">
+            <legend>Select one response <span class="required-label">Required</span></legend>
+            {% for option in action_presentations %}
+              <label class="action-card" for="action-{{ forloop.counter }}">
+                <input id="action-{{ forloop.counter }}" type="radio" name="action_codes" value="{{ option.code }}" required{% if turn_form.action_codes.value == option.code %} checked{% endif %}>
+                <span><strong>{{ option.label }}</strong><small>{{ option.rationale }}</small></span>
+              </label>
+            {% endfor %}
+          </fieldset>
+          {{ turn_form.question_code.as_field_group }}
+          <div class="field">
+            <label for="{{ turn_form.rationale.id_for_label }}">Optional written rationale <span class="optional-label">Not automatically scored</span></label>
+            {{ turn_form.rationale }}
+            <span class="helptext">Encrypted reviewer context only. Writing style, speed, and content are not automatically evaluated.</span>
+          </div>
+          {{ turn_form.expected_revision }}
+          {{ turn_form.request_token }}
+          <button type="submit" name="action" value="turn">Save response and continue</button>
+        </form>
+      </section>
+    </section>
+
+    <aside class="session-tools" aria-labelledby="session-tools-heading">
+      <h2 id="session-tools-heading">Session controls</h2>
+      <p>No timer. Progress is saved after each valid response.</p>
+      <form method="post" data-submit-once>{% csrf_token %}{{ pause_form.expected_revision }}{{ pause_form.request_token }}<button class="button button-secondary" type="submit" name="action" value="pause">Pause and save</button></form>
+      <form method="post" data-submit-once>{% csrf_token %}{{ abandon_form.expected_revision }}{{ abandon_form.request_token }}<button class="button button-quiet" type="submit" name="action" value="abandon">Leave this attempt</button></form>
+      <details>
+        <summary>Request an accommodation</summary>
+        <p>A diagnosis is not required. This request is private and is not assessment evidence.</p>
+        {% if accommodation_form.errors %}<div class="error-summary" role="alert" tabindex="-1" data-error-summary><h3>Request not saved</h3>{{ accommodation_form.non_field_errors }}</div>{% endif %}
+        <form method="post" data-submit-once>
+          {% csrf_token %}
+          {{ accommodation_form.as_div }}
+          <button type="submit" name="action" value="accommodation">Send private request</button>
+        </form>
+      </details>
+      <details>
+        <summary>Technical details</summary>
+        <dl>
+          <dt>Attempt reference</dt><dd><code>{{ session.id }}</code></dd>
+          <dt>Engine state</dt><dd><code>{{ session.engine_state }}</code></dd>
+          <dt>Revision</dt><dd>{{ session.revision }}</dd>
+        </dl>
+      </details>
+    </aside>
+  </div>
+{% endif %}
+
+{% if session.state == 'PAUSED' %}
+  <section class="paused-card">
+    <p class="eyebrow">Saved safely</p>
+    <h2>Your session is paused</h2>
+    <p>Return when ready. There is no punitive timer and no speed-based scoring.</p>
+    <div class="action-row">
+      <form method="post" data-submit-once>{% csrf_token %}{{ resume_form.expected_revision }}{{ resume_form.request_token }}<button name="action" value="resume" type="submit">Resume from saved place</button></form>
+      <form method="post" data-submit-once>{% csrf_token %}{{ abandon_form.expected_revision }}{{ abandon_form.request_token }}<button class="button button-secondary" name="action" value="abandon" type="submit">Leave this attempt</button></form>
+    </div>
+  </section>
+{% endif %}
+
+{% if session.state == 'ABANDONED' %}
+  <section class="empty-state" role="status">
+    <h2>This attempt is closed</h2>
+    <p>No completion or result was fabricated. Ask a coordinator for a new eligible attempt if you want to participate later.</p>
+    <p><a class="button button-secondary" href="{% url 'simulations:sessions' %}">Back to my attempts</a></p>
+  </section>
+{% elif session.state == 'INVALIDATED' %}
+  <section class="prerequisite-guidance" role="status">
+    <h2>This attempt is no longer available</h2>
+    <p>A required scenario or purpose-specific permission changed. No further response can be saved; ask a coordinator for a new eligible attempt.</p>
+    <p><a class="button button-secondary" href="{% url 'simulations:sessions' %}">Back to my attempts</a></p>
+  </section>
+{% endif %}
+
+{% if prior_turns %}
+  <section class="interaction-history" aria-labelledby="history-heading">
+    <div class="section-heading"><div><p class="eyebrow">Reviewable record</p><h2 id="history-heading">Interaction history</h2></div></div>
+    <ol class="history-list">
+      {% for item in prior_turns %}
+        <li>
+          <div class="chat-bubble candidate-choice">
+            <span class="chat-speaker">Your structured response</span>
+            {% for action in item.action_presentations %}<p>{{ action.label }}</p>{% empty %}<p>Response erased under an approved privacy request.</p>{% endfor %}
+            {% if item.response.rationale %}<details><summary>Optional rationale (not automatically scored)</summary><p dir="auto">{{ item.response.rationale }}</p></details>{% endif %}
+          </div>
+          <div class="chat-bubble simulated-person">
+            <span class="chat-speaker">Simulated person</span>
+            <p dir="auto">{{ item.dialogue.synthetic_response }}</p>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+{% endif %}
+
+<aside class="callout compact-disclosure">
+  {% if local_dictation_available %}<strong>Optional voice input</strong> uses this device only. Care4 evaluates structured choices. You can select every action by keyboard or pointer.{% else %}<strong>Boundaries:</strong> no camera, microphone, candidate voice analysis, facial or emotion inference, accent or fluency-style scoring, personality inference, hidden timer, or automatic free-text evaluation.{% endif %} Human review, correction, accommodation, and appeal remain available.
+</aside>
+{% endblock %}
+{% block scripts %}
+  {% if session.state == 'IN_PROGRESS' %}
+    <script src="{% static 'js/synthetic-speech-core.js' %}" defer></script>
+    {% if open_voice_available and synthetic_speech_plan %}<script src="{% static 'js/open-voice-playback.js' %}" defer></script>{% endif %}
+    <script src="{% static 'js/local-synthetic-speech.js' %}" defer></script>
+    {% if local_dictation_available %}<script src="{% static 'js/candidate-push-to-talk.js' %}" defer></script>{% endif %}
+  {% endif %}
+{% endblock %}

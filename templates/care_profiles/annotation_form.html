@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Manual interaction annotation{% endblock %}
+{% block content %}
+<h1>Manual interaction annotation</h1>
+<p>{{ interaction.recipient.display_code }} · {{ interaction.get_context_display }}</p>
+<p>Keep objective observation, reported cause, verified care-plan fact, and speculation separate. Do not infer emotion, intent, diagnosis, honesty, personality, or protected characteristics.</p>
+{% if current_annotation %}<div class="notice"><p>The current encrypted annotation is available under its exact bound routine-retention grant. Saving updates that same record and never substitutes a different grant.</p></div>{% elif annotation_unavailable %}<div class="error-summary" role="alert"><p>Existing annotation unavailable: {{ annotation_unavailable }}</p></div>{% endif %}
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Annotation was not saved</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Encrypt and save annotation</button></form>
+{% endblock %}

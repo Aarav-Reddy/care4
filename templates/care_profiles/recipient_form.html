@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}New care recipient{% endblock %}
+{% block content %}
+<h1>Create a care-recipient shell</h1>
+<p>Use a pseudonymous code only. Do not enter a name, diagnosis, contact detail, or biography.</p>
+{% if form.errors %}<div class="error-summary" role="alert"><h2>Recipient was not created</h2>{{ form.non_field_errors }}</div>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_div }}<button type="submit">Create recipient</button></form>
+{% endblock %}
+

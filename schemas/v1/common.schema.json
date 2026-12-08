@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://care4.local/schemas/v1/common.schema.json",
+  "title": "Care4 Common Contract Definitions",
+  "description": "Shared closed definitions for Care4 version 1.0 machine-readable contracts.",
+  "$defs": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "semanticVersion": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]*\\.[0-9]+(?:\\.[0-9]+)?$",
+      "maxLength": 32
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "maxLength": 36
+    },
+    "nullableUuid": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "maxLength": 32
+    },
+    "nullableUtcTimestamp": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "maxLength": 10
+    },
+    "shortText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "mediumText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "longText": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "safeCode": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,63}$",
+      "maxLength": 64
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "sourceLabel": {
+      "type": "string",
+      "enum": [
+        "OBSERVED",
+        "RECIPIENT_REPORTED",
+        "FAMILY_REPORTED",
+        "CARE_WORKER_REPORTED",
+        "CLINICAL_OR_CARE_PLAN_FACT",
+        "POLICY_OR_SAFETY_RULE",
+        "INTERPRETATION",
+        "SPECULATION"
+      ]
+    },
+    "operationalMode": {
+      "type": "string",
+      "enum": [
+        "DEMO",
+        "TRAINING",
+        "SHADOW"
+      ]
+    },
+    "stringSet": {
+      "type": "array",
+      "maxItems": 128,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/shortText"
+      }
+    }
+  }
+}

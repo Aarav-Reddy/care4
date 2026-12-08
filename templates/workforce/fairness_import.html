@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Import aggregate fairness counts{% endblock %}
+{% block content %}
+<h1>Import pre-aggregated fairness-review counts</h1>
+<div class="notice">
+  <p>Only strict, versioned aggregate JSON is accepted. Person-level identifiers and links to ordinary candidate records are prohibited. Descriptive calculations do not prove legal compliance, validated fairness, or absence of discrimination.</p>
+</div>
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1">
+  <h2>The aggregate document was not imported</h2>
+  <p>Nothing was persisted. Review the strict schema, study linkage, declared groups and metrics, and minimum cell size.</p>
+  {{ form.non_field_errors }}
+</div>
+{% endif %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_div }}
+  <button type="submit">Validate and encrypt aggregate counts</button>
+</form>
+<p><a href="{% url 'workforce:fairness' %}">Cancel and return to the registry</a></p>
+{% endblock %}

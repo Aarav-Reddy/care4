@@ -1,0 +1,463 @@
+{
+  "description": "Fixed-source conversion across three synthetic speakers. Lower target error and higher competitor margin are better.",
+  "speakerNames": [
+    "Kitten mix 0.12, -3 semitones",
+    "Kitten mix 0.88, +3 semitones",
+    "Kokoro Isabella"
+  ],
+  "sentences": [
+    "The little clock is near the lamp.",
+    "My friend would like the green coat.",
+    "Please stay here and keep talking."
+  ],
+  "summary": {
+    "two": {
+      "cases": 9,
+      "targetErrorDb": 1.9686912647072556,
+      "pitchErrorSemitones": 1.068341837538343,
+      "nextSpeakerMarginDb": -0.2535219350995178,
+      "targetFirst": 4
+    },
+    "sixMean": {
+      "cases": 9,
+      "targetErrorDb": 1.4706495698146074,
+      "pitchErrorSemitones": 0.852886598777951,
+      "nextSpeakerMarginDb": 0.18816623266546795,
+      "targetFirst": 5
+    },
+    "sixConsensus": {
+      "cases": 9,
+      "targetErrorDb": 1.4706495698146074,
+      "pitchErrorSemitones": 0.852886598777951,
+      "nextSpeakerMarginDb": 0.18816623266546795,
+      "targetFirst": 5
+    },
+    "oneWrongMean": {
+      "cases": 9,
+      "targetErrorDb": 1.4981114873260362,
+      "pitchErrorSemitones": 1.2697132252227512,
+      "nextSpeakerMarginDb": 0.08671340840656756,
+      "targetFirst": 5
+    },
+    "oneWrongConsensus": {
+      "cases": 9,
+      "targetErrorDb": 1.471958496952747,
+      "pitchErrorSemitones": 0.7996949666655843,
+      "nextSpeakerMarginDb": 0.13068919755048292,
+      "targetFirst": 5
+    }
+  },
+  "selection": {
+    "cleanErrorLimitRatio": 1.01,
+    "cleanWithinLimit": true,
+    "contaminatedErrorImproved": true,
+    "contaminatedMarginImproved": true
+  },
+  "rows": [
+    {
+      "condition": "two",
+      "speaker": 0,
+      "sentence": 0,
+      "targetErrorDb": 2.106246243762839,
+      "pitchErrorSemitones": 1.162683255194691,
+      "nextSpeakerMarginDb": 0.5879455444079382,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "two",
+      "speaker": 0,
+      "sentence": 1,
+      "targetErrorDb": 2.02457974925321,
+      "pitchErrorSemitones": 2.195688553304249,
+      "nextSpeakerMarginDb": 0.3016274480054615,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "two",
+      "speaker": 0,
+      "sentence": 2,
+      "targetErrorDb": 1.3645473113521271,
+      "pitchErrorSemitones": 4.068684212962722,
+      "nextSpeakerMarginDb": 0.7643199349967431,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "two",
+      "speaker": 1,
+      "sentence": 0,
+      "targetErrorDb": 1.978596666443147,
+      "pitchErrorSemitones": 0.12446211911532143,
+      "nextSpeakerMarginDb": -0.33892929965666063,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "two",
+      "speaker": 1,
+      "sentence": 1,
+      "targetErrorDb": 2.8511392615544544,
+      "pitchErrorSemitones": 0.9257569857565405,
+      "nextSpeakerMarginDb": -1.6811545481362276,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "two",
+      "speaker": 1,
+      "sentence": 2,
+      "targetErrorDb": 1.2075505215553122,
+      "pitchErrorSemitones": 0.5551008195871466,
+      "nextSpeakerMarginDb": 0.3630869022489378,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "two",
+      "speaker": 2,
+      "sentence": 0,
+      "targetErrorDb": 2.4165020255650114,
+      "pitchErrorSemitones": 0.03223578815210093,
+      "nextSpeakerMarginDb": -0.9579397517179686,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "two",
+      "speaker": 2,
+      "sentence": 1,
+      "targetErrorDb": 2.512077664708526,
+      "pitchErrorSemitones": 0.22775121460925696,
+      "nextSpeakerMarginDb": -0.7749507380327749,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "two",
+      "speaker": 2,
+      "sentence": 2,
+      "targetErrorDb": 1.2569819381706766,
+      "pitchErrorSemitones": 0.3227135891630575,
+      "nextSpeakerMarginDb": -0.5457029080111093,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 0,
+      "sentence": 0,
+      "targetErrorDb": 1.5591304597253928,
+      "pitchErrorSemitones": 2.041076400898104,
+      "nextSpeakerMarginDb": 0.9007985980131508,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 0,
+      "sentence": 1,
+      "targetErrorDb": 1.8025178521929142,
+      "pitchErrorSemitones": 1.3508543814900378,
+      "nextSpeakerMarginDb": 0.4072146448568448,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 0,
+      "sentence": 2,
+      "targetErrorDb": 0.6751876706150777,
+      "pitchErrorSemitones": 1.4692108233461785,
+      "nextSpeakerMarginDb": 1.0523518931771163,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 1,
+      "sentence": 0,
+      "targetErrorDb": 1.2848257422515854,
+      "pitchErrorSemitones": 0.13638276221687815,
+      "nextSpeakerMarginDb": 0.10648922378068826,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 1,
+      "sentence": 1,
+      "targetErrorDb": 1.8667621611470624,
+      "pitchErrorSemitones": 0.9823787067133067,
+      "nextSpeakerMarginDb": -0.39852083160422835,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 1,
+      "sentence": 2,
+      "targetErrorDb": 0.6460394042079375,
+      "pitchErrorSemitones": 0.574269684063196,
+      "nextSpeakerMarginDb": 0.9504309080564027,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 2,
+      "sentence": 0,
+      "targetErrorDb": 1.99223337032945,
+      "pitchErrorSemitones": 0.3906293495708797,
+      "nextSpeakerMarginDb": -0.33034060779007146,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 2,
+      "sentence": 1,
+      "targetErrorDb": 2.1920450857334184,
+      "pitchErrorSemitones": 0.16753909824247581,
+      "nextSpeakerMarginDb": -0.4701545468112982,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixMean",
+      "speaker": 2,
+      "sentence": 2,
+      "targetErrorDb": 1.2171043821286285,
+      "pitchErrorSemitones": 0.563638182460502,
+      "nextSpeakerMarginDb": -0.5247731876893929,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 0,
+      "sentence": 0,
+      "targetErrorDb": 1.5591304597253928,
+      "pitchErrorSemitones": 2.041076400898104,
+      "nextSpeakerMarginDb": 0.9007985980131508,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 0,
+      "sentence": 1,
+      "targetErrorDb": 1.8025178521929142,
+      "pitchErrorSemitones": 1.3508543814900378,
+      "nextSpeakerMarginDb": 0.4072146448568448,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 0,
+      "sentence": 2,
+      "targetErrorDb": 0.6751876706150777,
+      "pitchErrorSemitones": 1.4692108233461785,
+      "nextSpeakerMarginDb": 1.0523518931771163,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 1,
+      "sentence": 0,
+      "targetErrorDb": 1.2848257422515854,
+      "pitchErrorSemitones": 0.13638276221687815,
+      "nextSpeakerMarginDb": 0.10648922378068826,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 1,
+      "sentence": 1,
+      "targetErrorDb": 1.8667621611470624,
+      "pitchErrorSemitones": 0.9823787067133067,
+      "nextSpeakerMarginDb": -0.39852083160422835,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 1,
+      "sentence": 2,
+      "targetErrorDb": 0.6460394042079375,
+      "pitchErrorSemitones": 0.574269684063196,
+      "nextSpeakerMarginDb": 0.9504309080564027,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 2,
+      "sentence": 0,
+      "targetErrorDb": 1.99223337032945,
+      "pitchErrorSemitones": 0.3906293495708797,
+      "nextSpeakerMarginDb": -0.33034060779007146,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 2,
+      "sentence": 1,
+      "targetErrorDb": 2.1920450857334184,
+      "pitchErrorSemitones": 0.16753909824247581,
+      "nextSpeakerMarginDb": -0.4701545468112982,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "sixConsensus",
+      "speaker": 2,
+      "sentence": 2,
+      "targetErrorDb": 1.2171043821286285,
+      "pitchErrorSemitones": 0.563638182460502,
+      "nextSpeakerMarginDb": -0.5247731876893929,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 0,
+      "sentence": 0,
+      "targetErrorDb": 1.0858022972794563,
+      "pitchErrorSemitones": 1.8059182394873239,
+      "nextSpeakerMarginDb": 1.3208790362333085,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 0,
+      "sentence": 1,
+      "targetErrorDb": 1.6384655771295904,
+      "pitchErrorSemitones": 2.6406205095841555,
+      "nextSpeakerMarginDb": 0.466888613584691,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 0,
+      "sentence": 2,
+      "targetErrorDb": 0.6942616751223004,
+      "pitchErrorSemitones": 0.43894296239034136,
+      "nextSpeakerMarginDb": 0.8282943161929631,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 1,
+      "sentence": 0,
+      "targetErrorDb": 1.2106384608622436,
+      "pitchErrorSemitones": 0.6771252550135851,
+      "nextSpeakerMarginDb": 0.2864369182555888,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 1,
+      "sentence": 1,
+      "targetErrorDb": 1.9762799392072221,
+      "pitchErrorSemitones": 1.7697388441878679,
+      "nextSpeakerMarginDb": -0.5992154283679489,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 1,
+      "sentence": 2,
+      "targetErrorDb": 0.6528628670394775,
+      "pitchErrorSemitones": 1.6104549260318661,
+      "nextSpeakerMarginDb": 0.8791054945521836,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 2,
+      "sentence": 0,
+      "targetErrorDb": 2.162647054902319,
+      "pitchErrorSemitones": 0.7854759276923029,
+      "nextSpeakerMarginDb": -0.6392760925365826,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 2,
+      "sentence": 1,
+      "targetErrorDb": 2.5013616910479057,
+      "pitchErrorSemitones": 0.7770618165902174,
+      "nextSpeakerMarginDb": -0.8287674964104423,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongMean",
+      "speaker": 2,
+      "sentence": 2,
+      "targetErrorDb": 1.5606838233438125,
+      "pitchErrorSemitones": 0.9220805460271007,
+      "nextSpeakerMarginDb": -0.9339246858446526,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 0,
+      "sentence": 0,
+      "targetErrorDb": 1.2794187981862377,
+      "pitchErrorSemitones": 1.351709081255392,
+      "nextSpeakerMarginDb": 1.129565945319511,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 0,
+      "sentence": 1,
+      "targetErrorDb": 1.695165153974923,
+      "pitchErrorSemitones": 1.6006212616161013,
+      "nextSpeakerMarginDb": 0.47798457025646246,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 0,
+      "sentence": 2,
+      "targetErrorDb": 0.7047237638154927,
+      "pitchErrorSemitones": 0.5261923327872521,
+      "nextSpeakerMarginDb": 0.9157335078752152,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 1,
+      "sentence": 0,
+      "targetErrorDb": 1.2543994351674244,
+      "pitchErrorSemitones": 0.24695454107731568,
+      "nextSpeakerMarginDb": 0.14178279983713105,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 1,
+      "sentence": 1,
+      "targetErrorDb": 2.072057400770721,
+      "pitchErrorSemitones": 1.1087746634547988,
+      "nextSpeakerMarginDb": -0.7600548168410957,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 1,
+      "sentence": 2,
+      "targetErrorDb": 0.6416595032479214,
+      "pitchErrorSemitones": 1.3422894305076338,
+      "nextSpeakerMarginDb": 0.9218239943024044,
+      "ranksTargetFirst": true
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 2,
+      "sentence": 0,
+      "targetErrorDb": 2.0654563439626346,
+      "pitchErrorSemitones": 0.3842573817028278,
+      "nextSpeakerMarginDb": -0.43763656873824663,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 2,
+      "sentence": 1,
+      "targetErrorDb": 2.2737516092008137,
+      "pitchErrorSemitones": 0.23887421129873213,
+      "nextSpeakerMarginDb": -0.6001345485760932,
+      "ranksTargetFirst": false
+    },
+    {
+      "condition": "oneWrongConsensus",
+      "speaker": 2,
+      "sentence": 2,
+      "targetErrorDb": 1.260994464248555,
+      "pitchErrorSemitones": 0.3975817962902048,
+      "nextSpeakerMarginDb": -0.6128621054809426,
+      "ranksTargetFirst": false
+    }
+  ]
+}

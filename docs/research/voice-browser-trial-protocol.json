@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "design": "Paired synthetic speech only. Generate and archive the stimuli independently. Freeze candidate implementations before opening fresh output scores. Report every arm and every rejected enrollment.",
+  "enrollment": "All arms get the same deterministic real-worklet 48 kHz to 16 kHz microphone PCM for a speaker. First two core clips versus the first two plus four extra clips. Verification and rejection stay active.",
+  "scoring": "Rank a clone against each voice using the mean of its three reference cosines from different sentences. A tie for first counts as a failure. Same-text matched/wrong cosines and reference-only cross-text controls are also reported. No thresholds infer personal identity.",
+  "accuracy": "Word error counts use minimum word edit distance. Store the expected and decoded text, substitutions, deletions and insertions. Track ordered action, timing, object, number and negation words prospectively. These lexical checks flag possible meaning changes. They cannot replace a listener's judgment.",
+  "gates": "Fresh: all 16 outputs, strictly more correct cross-text retrievals than two, at least as many as six. Historical: all 12 outputs, no fewer correct than either baseline. Each panel: no higher word error count than either baseline, zero decoded negations lost, and no newly lost predefined meaning marker on any case compared with either baseline. Any missed condition rejects the candidate. Report missing outputs using all planned trials as denominator. Both panels must pass.",
+  "arms": ["two", "six", "candidate"],
+  "optionalIndependentChecks": "A separate predeclared cloning model and Whisper decoder may be added if explicitly approved and available before the fresh check. Declare their files, flags, policy and gates before measuring. No data from the fresh panel are used in implementation.",
+  "panels": {
+    "historical": {
+      "speakers": ["Kokoro bf_isabella", "Kitten mixture 0.81 at minus three semitones", "Kitten expr-voice-3-m"],
+      "sentences": [
+        {"text":"Leave the green coat on the chair.","ipa":"lˈiv ðə ɡɹˈin kˈQt ɒn ðə tʃˈɛə.","meaning":["leave","green","coat","chair"]},
+        {"text":"I would like to rest before lunch.","ipa":"I wʊd lˈIk tə ɹˈɛst bɪfˈɔː lˈʌntʃ.","meaning":["rest","before","lunch"]},
+        {"text":"Do not move my red bag.","ipa":"du nˈɒt mˈuv mI ɹˈɛd bˈæɡ.","meaning":["not","move","red","bag"],"negation":"not"},
+        {"text":"Can you bring the phone upstairs?","ipa":"kæn ju bɹˈɪŋ ðə fˈQn ʌpstˈɛəz?","meaning":["bring","phone","upstairs"]}
+      ]
+    },
+    "fresh": {
+      "speakers": ["Kokoro bf_isabella", "Kitten expr-voice-4-f", "Kitten expr-voice-5-m", "Kitten expr-voice-5-f with 1.08 times faster waveform playback"],
+      "sentences": [
+        {"text":"Please put my glasses on the desk.","ipa":"plˈiz pʊt mI ɡlˈɑːsɪz ɒn ðə dˈɛsk.","meaning":["put","glasses","desk"]},
+        {"text":"Do not stand up yet.","ipa":"du nˈɒt stˈænd ʌp jˈɛt.","meaning":["not","stand","up","yet"],"negation":"not"},
+        {"text":"Never give me two pills.","ipa":"nˈɛvə ɡˈɪv mi tˈu pˈɪlz.","meaning":["never","give","two","pills"],"negation":"never"},
+        {"text":"Call the nurse before I walk.","ipa":"kˈɔːl ðə nˈɜːs bɪfˈɔː I wˈɔːk.","meaning":["call","nurse","before","walk"]}
+      ],
+      "listening": {"speakers":[0,1],"sentence":0,"order":["reference","two","candidate"],"format":"24000 Hz mono RIFF PCM16, 0.6 s between clips"}
+    }
+  }
+}

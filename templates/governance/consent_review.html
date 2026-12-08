@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Consent and authority review{% endblock %}
+{% block content %}
+<h1>Consent and authority review</h1>
+<dl><dt>Purpose</dt><dd>{{ grant.get_purpose_display }}</dd><dt>Status</dt><dd>{{ grant.get_status_display }}</dd><dt>Claimed basis</dt><dd>{{ grant.claimed_authority_basis }}</dd><dt>Authority status</dt><dd>{{ grant.get_authority_status_display }}</dd><dt>Notice</dt><dd>{{ grant.notice_version }}</dd><dt>Scope</dt><dd>{{ grant.scope_code }}</dd></dl>
+{% if can_review %}
+<p>Do not accept claimed authority without the customer’s external review. This software does not verify legal authority.</p>
+<form method="post">{% csrf_token %}
+  <label for="authority_status">Customer authority-review result</label>
+  <select name="authority_status" id="authority_status"><option value="ACCEPTED">Accepted by customer reviewer</option><option value="REJECTED">Rejected by customer reviewer</option></select>
+  <label for="target">Consent state</label>
+  <select name="target" id="target">
+    {% if grant.status == 'DRAFT' %}<option value="PENDING_REVIEW">Submit for review</option><option value="REJECTED">Reject</option>{% endif %}
+    {% if grant.status == 'PENDING_REVIEW' %}<option value="ACTIVE">Activate after accepted review</option><option value="REJECTED">Reject</option>{% endif %}
+    {% if grant.status == 'ACTIVE' %}<option value="REVOKED">Revoke future use</option><option value="EXPIRED">Mark expired</option>{% endif %}
+  </select>
+  <button type="submit">Apply reviewed transition</button>
+</form>
+{% else %}
+<p>This is a read-only view. Care4 records the customer’s authority decision; it does not determine legal authority.</p>
+{% endif %}
+{% endblock %}
